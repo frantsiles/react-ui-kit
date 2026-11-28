@@ -20,6 +20,8 @@ export interface Messages {
   'combobox.showOptions': string;
   /** Botón para cerrar un `Dialog`. */
   'dialog.close': string;
+  /** Nombre de la navegación de `Footer`. */
+  'footer.label': string;
   /** Etiqueta del campo opcional en `Label` / `Field`. */
   'label.optional': string;
   /** Texto de `ListBox` cuando no tiene opciones. */
@@ -71,6 +73,7 @@ const es: Messages = {
   'combobox.empty': 'Sin resultados',
   'combobox.showOptions': 'Mostrar opciones',
   'dialog.close': 'Cerrar',
+  'footer.label': 'Pie de página',
   'label.optional': '(opcional)',
   'listBox.empty': 'Sin opciones',
   'link.newTab': '(se abre en una pestaña nueva)',
@@ -102,6 +105,7 @@ const en: Messages = {
   'combobox.empty': 'No results',
   'combobox.showOptions': 'Show options',
   'dialog.close': 'Close',
+  'footer.label': 'Footer',
   'label.optional': '(optional)',
   'listBox.empty': 'No options',
   'link.newTab': '(opens in a new tab)',

@@ -60,6 +60,14 @@ export {
 export { ErrorMessage, type ErrorMessageProps } from './lib/fundamentos/error-message';
 export { Field, useFieldControl, useFieldLabelId, type FieldProps } from './lib/fundamentos/field';
 export {
+  Footer,
+  FooterLink,
+  FooterSection,
+  type FooterLinkProps,
+  type FooterProps,
+  type FooterSectionProps,
+} from './lib/shell/footer';
+export {
   Grid,
   type ContainerSize,
   type GridColumns,

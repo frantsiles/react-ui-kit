@@ -129,7 +129,7 @@ Los bloques se adaptan al ancho de **su contenedor** (container queries), no al 
 | Componente | Depende de | Estado |
 | --- | --- | --- |
 | Header | NavBar, Menu, IconButton, Avatar, Drawer (menú en móvil) | 🚧 |
-| Footer | Link, Stack, Grid | ⏳ |
+| Footer | Link, Stack, Grid | 🚧 |
 | AppShell: Header + SideNav + Main + Footer | Todo lo anterior + enlace "Saltar al contenido" + regiones semánticas (`header`, `nav`, `main`, `footer`) | ⏳ |
 | PageHeader (título, breadcrumbs, acciones) | Heading, Breadcrumbs, Button | ⏳ |
 
