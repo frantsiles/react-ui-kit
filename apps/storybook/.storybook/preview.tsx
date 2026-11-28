@@ -110,6 +110,8 @@ const preview: Preview = {
           ['ListBox', 'Select', 'Combobox', 'Multiselect', 'Menu', 'Menú contextual'],
           'Navegación',
           ['Tabs', 'Accordion', 'Disclosure', 'Breadcrumbs', 'Pagination', 'NavBar', 'SideNav', 'Stepper'],
+          'Shell',
+          ['Header'],
           'Avisos',
           'Carga',
           ['Spinner', 'Skeleton'],
