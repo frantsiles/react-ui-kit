@@ -12,6 +12,12 @@ export {
 } from './lib/overlays/alert-dialog';
 export { Avatar, type AvatarProps } from './lib/acciones/avatar';
 export { Badge, type BadgeProps } from './lib/fundamentos/badge';
+export {
+  BreadcrumbItem,
+  Breadcrumbs,
+  type BreadcrumbItemProps,
+  type BreadcrumbsProps,
+} from './lib/navegacion/breadcrumbs';
 export { Button, type ButtonProps, type ButtonVariant } from './lib/acciones/button';
 export { ButtonGroup, type ButtonGroupProps } from './lib/acciones/button-group';
 export {
