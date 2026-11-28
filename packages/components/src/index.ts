@@ -105,6 +105,14 @@ export {
 export type { Messages } from './lib/fundamentos/messages';
 export { Multiselect, type MultiselectProps } from './lib/colecciones/multiselect';
 export { NativeSelect, type NativeSelectProps } from './lib/acciones/native-select';
+export {
+  NavBar,
+  NavBarLink,
+  NavBarMenu,
+  type NavBarLinkProps,
+  type NavBarMenuProps,
+  type NavBarProps,
+} from './lib/navegacion/navbar';
 export { Pagination, type PaginationProps } from './lib/navegacion/pagination';
 export { PasswordInput, type PasswordInputProps } from './lib/fundamentos/password-input';
 export {

@@ -49,6 +49,7 @@ const ICONS = [
   'loader-circle',
   'lock',
   'mail',
+  'menu',
   'minus',
   'pencil',
   'plus',

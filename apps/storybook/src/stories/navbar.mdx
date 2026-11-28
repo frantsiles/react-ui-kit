@@ -1,0 +1,60 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as NavBarStories from './navbar.stories';
+
+<Meta of={NavBarStories} />
+
+# NavBar
+
+Navegación principal del sitio en horizontal: enlaces y grupos de enlaces que se despliegan bajo un botón.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** la navegación principal de un sitio con pocas secciones (hasta 6–7 elementos arriba).
+- **No:**
+  - **Acciones** (Editar, Duplicar, Eliminar): `Menu`. Un NavBar solo lleva enlaces.
+  - **Muchas secciones o varios niveles:** `SideNav` (Fase 5).
+  - **Cambiar de vista dentro de una página:** `Tabs`.
+
+## Uso
+
+```tsx
+<NavBar brand={<Logo />}>
+  <NavBarLink href="/" current>Inicio</NavBarLink>
+  <NavBarMenu label="Productos">
+    <NavBarLink href="/herramientas">Herramientas</NavBarLink>
+    <NavBarLink href="/pinturas">Pinturas</NavBarLink>
+  </NavBarMenu>
+  <NavBarLink href="/contacto">Contacto</NavBarLink>
+</NavBar>
+```
+
+- **`current`** marca la página actual (`aria-current="page"`), también dentro de un grupo.
+- **`NavBarMenu`:** un botón que muestra sus enlaces. Solo hay un grupo abierto a la vez; se cierra con Escape, al hacer clic fuera, al salir con Tab o al elegir un enlace. El botón no navega: si la sección tiene página propia, agrégala como primer enlace del grupo.
+- **En pantallas angostas** (menos de `ui-md`) los enlaces se esconden tras el botón "Menú" y los grupos se abren debajo, con sangría.
+- **Nombre:** "Principal" (de `useMessages()`); cámbialo con `aria-label` si hay otro `nav` en la página. El texto del botón se cambia con `toggleLabel`.
+
+### Hacer y evitar
+
+- **Hacer:** textos cortos y conocidos ("Productos", no "Descubre nuestro catálogo").
+- **Hacer:** el mismo NavBar en todas las páginas, en el mismo orden (WCAG 3.2.3).
+- **Evitar:** grupos dentro de grupos. Para más niveles, `SideNav`.
+- **Evitar:** abrir los grupos al pasar el mouse: se abren por clic, así funcionan igual con teclado y en pantallas táctiles.
+
+## Accesibilidad
+
+Patrón: [Disclosure Navigation de WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/). No usa `role="menu"`: los lectores de pantalla lo tratarían como un menú de aplicación y cambiarían el modo de navegación.
+
+- **Región:** `<nav>` con nombre y una lista de enlaces (`<ul>`).
+- **Grupos:** botón nativo con `aria-expanded` y `aria-controls`. La flecha es decorativa.
+- **Teclado:**
+  - `Tab` recorre todo, en orden.
+  - `←` `→` (o `↑` `↓`), `Inicio` y `Fin` se mueven entre los elementos de arriba; en RTL las flechas se invierten.
+  - `↓` sobre un grupo abierto entra a sus enlaces; ahí `↑` `↓` se mueven entre ellos.
+  - `Escape` cierra el grupo y vuelve a su botón. En pantallas angostas, cierra la lista y vuelve a "Menú".
+- **Página actual:** `aria-current="page"`, marcada con subrayado grueso y peso de letra, no solo con color.
+- **Táctil:** cada elemento mide al menos 40 px de alto.
+
+<Stories />
