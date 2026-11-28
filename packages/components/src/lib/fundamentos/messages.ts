@@ -44,6 +44,8 @@ export interface Messages {
   'searchInput.clear': string;
   /** Texto de `Select` sin opción elegida. */
   'select.placeholder': string;
+  /** Nombre de la región de `SideNav`. */
+  'sideNav.label': string;
   /** Nombre de `Spinner` y texto de `Button` mientras carga. */
   'spinner.label': string;
   /** Botón para quitar un `Tag`, con su texto. */
@@ -77,6 +79,7 @@ const es: Messages = {
   'passwordInput.show': 'Mostrar contraseña',
   'searchInput.clear': 'Limpiar búsqueda',
   'select.placeholder': 'Elige una opción',
+  'sideNav.label': 'Secciones',
   'spinner.label': 'Cargando',
   'tag.remove': (text) => `Quitar ${text}`,
   'tag.removeUnnamed': 'Quitar',
@@ -105,6 +108,7 @@ const en: Messages = {
   'passwordInput.show': 'Show password',
   'searchInput.clear': 'Clear search',
   'select.placeholder': 'Select an option',
+  'sideNav.label': 'Sections',
   'spinner.label': 'Loading',
   'tag.remove': (text) => `Remove ${text}`,
   'tag.removeUnnamed': 'Remove',
