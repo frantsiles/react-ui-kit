@@ -1,0 +1,56 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as PaginationStories from './pagination.stories';
+
+<Meta of={PaginationStories} />
+
+# Pagination
+
+Navegación entre las páginas de una lista larga: resultados de búsqueda, facturas, registros.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** listas con muchas filas donde importa saber en qué página se está o volver a una concreta.
+- **No:**
+  - **Pocas filas** (una o dos páginas): muéstralas todas.
+  - **Pasos de un proceso:** `Stepper` (Fase 5).
+  - **Contenido que se lee de corrido** (un feed): un botón "Cargar más" suele ser mejor.
+
+## Uso
+
+```tsx
+const [page, setPage] = useState(1);
+
+<Pagination page={page} totalPages={20} onChange={setPage} />
+
+// Con enlaces: se pueden abrir en otra pestaña y compartir
+<Pagination page={page} totalPages={20} getHref={(p) => `?pagina=${p}`} />
+```
+
+- **`page`** empieza en 1. El componente es siempre controlado: la página actual la decide quien lo usa.
+- **Botones o enlaces:** sin `getHref` son botones que llaman a `onChange`; con `getHref` son enlaces (y `onChange` se llama igual al hacer clic). Usa enlaces cuando la página está en la dirección.
+- **Páginas visibles:** la primera, la última y la actual con `siblings` vecinas a cada lado (por defecto 1). Los "…" marcan los saltos; siempre ocupan los mismos lugares, así los botones no se mueven al avanzar.
+- **En pantallas angostas** "Anterior" y "Siguiente" muestran solo la flecha, pero conservan su nombre.
+- **Nombre:** "Paginación" (de `useMessages()`); se cambia con `aria-label` si hay más de una en la página.
+
+### Hacer y evitar
+
+- **Hacer:** mostrar cerca el total ("Mostrando 21–30 de 194").
+- **Hacer:** al cambiar de página, llevar el foco o el scroll al inicio de la lista.
+- **Evitar:** paginar listas cortas o usarla para pasos de un formulario.
+
+## Accesibilidad
+
+No hay un patrón APG específico; sigue las técnicas de [puntos de referencia de navegación](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html). Solo usa elementos nativos.
+
+- **Región:** `<nav>` con nombre, así aparece entre los puntos de referencia del lector de pantalla.
+- **Lista** (`<ul>`): el lector anuncia cuántos elementos hay.
+- **Páginas:** cada una se llama "Página 3", no solo "3". La actual lleva `aria-current="page"` y se distingue por el borde y el peso de la letra, no solo por el color.
+- **Extremos:** en la primera página "Anterior" está deshabilitado (botón `disabled`, o enlace sin `href` con `aria-disabled`).
+- **"…":** decorativos (`aria-hidden`).
+- **Flechas:** decorativas y se dan vuelta en RTL.
+- **Táctil:** cada botón mide 40 px de alto y al menos 36 px de ancho (WCAG 2.5.8 pide 24).
+
+<Stories />

@@ -109,7 +109,7 @@ const preview: Preview = {
           'Colecciones',
           ['ListBox', 'Select', 'Combobox', 'Multiselect', 'Menu', 'Menú contextual'],
           'Navegación',
-          ['Tabs', 'Accordion', 'Disclosure', 'Breadcrumbs'],
+          ['Tabs', 'Accordion', 'Disclosure', 'Breadcrumbs', 'Pagination'],
           'Avisos',
           'Carga',
           ['Spinner', 'Skeleton'],

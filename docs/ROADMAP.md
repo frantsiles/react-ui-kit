@@ -119,7 +119,7 @@ Los bloques se adaptan al ancho de **su contenedor** (container queries), no al 
 | Tabs | Tabs | 🚧 |
 | Accordion / Disclosure | Accordion, Disclosure | 🚧 |
 | Breadcrumbs | Breadcrumb | 🚧 |
-| Pagination | Landmark `nav` | ⏳ |
+| Pagination | Landmark `nav` | 🚧 |
 | NavBar (menú horizontal) | Disclosure Navigation | ⏳ |
 | SideNav (menú lateral con niveles) | Disclosure Navigation | ⏳ |
 | Stepper | — | ⏳ |
