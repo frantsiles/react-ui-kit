@@ -1,0 +1,62 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as SideNavStories from './sidenav.stories';
+
+<Meta of={SideNavStories} />
+
+# SideNav
+
+Navegación vertical con grupos que se abren y cierran, en varios niveles: el menú lateral de una aplicación o el índice de una documentación.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** aplicaciones con muchas secciones o con subsecciones (Facturación › Reportes › Mensual).
+- **No:**
+  - **Pocas secciones de un sitio:** `NavBar`.
+  - **Acciones** (Editar, Eliminar): `Menu`. Un SideNav solo lleva enlaces.
+  - **Secciones de una misma página** que se muestran y ocultan: `Accordion`.
+
+## Uso
+
+```tsx
+<SideNav>
+  <SideNavLink href="/" icon={<IconInfo />}>Resumen</SideNavLink>
+  <SideNavGroup label="Facturación" icon={<IconPencil />}>
+    <SideNavLink href="/facturas">Facturas</SideNavLink>
+    <SideNavGroup label="Reportes">
+      <SideNavLink href="/reportes/mensual" current>Mensual</SideNavLink>
+    </SideNavGroup>
+  </SideNavGroup>
+</SideNav>
+```
+
+- **`current`** marca la página actual (`aria-current="page"`). Los grupos que la contienen empiezan abiertos, a cualquier profundidad (si los enlaces van directo como hijos; si los envuelves en otro componente, usa `defaultOpen`).
+- **`SideNavGroup`:** un botón que abre y cierra sus enlaces. Pueden estar varios abiertos a la vez. No controlado (`defaultOpen`) o controlado (`open` + `onOpenChange`), por ejemplo para recordar qué grupos dejó abiertos la persona.
+- **Niveles:** un `SideNavGroup` dentro de otro. Cada nivel tiene sangría y una línea guía.
+- **Íconos:** decorativos, con `icon`. Úsalos en todos los elementos del primer nivel o en ninguno.
+- **Nombre:** "Secciones" (de `useMessages()`); cámbialo con `aria-label` si hay otro `nav` en la página.
+- **Ancho:** ocupa el de su contenedor; los textos largos pasan a otra línea.
+
+### Hacer y evitar
+
+- **Hacer:** máximo tres niveles. Más es difícil de recorrer, con o sin lector de pantalla.
+- **Hacer:** si la sección del grupo tiene página propia, agrégala como primer enlace del grupo ("Facturación" › "Resumen"). El botón del grupo no navega.
+- **Evitar:** grupos de un solo enlace: pon el enlace en el nivel de arriba.
+
+## Accesibilidad
+
+Patrón: [Disclosure Navigation de WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/). No usa `role="menu"` ni `role="tree"`: los lectores de pantalla cambiarían su modo de navegación y los enlaces dejarían de anunciarse como enlaces.
+
+- **Región:** `<nav>` con nombre y listas anidadas (`<ul>`): el lector anuncia el nivel y cuántos elementos hay.
+- **Grupos:** botón nativo con `aria-expanded` y `aria-controls`. La flecha es decorativa.
+- **Teclado:**
+  - `Tab` recorre todo lo visible, en orden.
+  - `↑` `↓`, `Inicio` y `Fin` se mueven entre los elementos visibles.
+  - `→` abre un grupo cerrado; en uno abierto, entra a su primer elemento.
+  - `←` cierra un grupo abierto; dentro de un grupo, vuelve a su botón. En RTL se invierten.
+- **Página actual:** `aria-current="page"`, marcada con fondo, peso de letra y una barra al inicio, no solo con color.
+- **Táctil:** cada elemento mide al menos 40 px de alto.
+
+<Stories />

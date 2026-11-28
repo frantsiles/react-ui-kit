@@ -131,6 +131,14 @@ export {
 } from './lib/layout/scroll-area';
 export { SearchInput, type SearchInputProps } from './lib/fundamentos/search-input';
 export { Select, type SelectProps } from './lib/colecciones/select';
+export {
+  SideNav,
+  SideNavGroup,
+  SideNavLink,
+  type SideNavGroupProps,
+  type SideNavLinkProps,
+  type SideNavProps,
+} from './lib/navegacion/sidenav';
 export { Skeleton, type SkeletonProps, type SkeletonShape } from './lib/acciones/skeleton';
 export { Spinner, type SpinnerProps } from './lib/acciones/spinner';
 export { Stack, type StackProps } from './lib/layout/stack';
