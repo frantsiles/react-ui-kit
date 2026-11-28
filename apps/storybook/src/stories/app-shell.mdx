@@ -1,0 +1,54 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as AppShellStories from './app-shell.stories';
+
+<Meta of={AppShellStories} />
+
+# AppShell
+
+Esqueleto de la página: encabezado, barra lateral, contenido principal y pie, con las regiones que recorren los lectores de pantalla y un enlace para saltar al contenido.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** una vez, en la raíz de la aplicación, alrededor de cada página.
+- **No:**
+  - **Dentro de otra página o de un diálogo.**
+  - **Para acomodar contenido** dentro de una página: `Stack`, `Grid`, `Container`.
+
+## Uso
+
+```tsx
+<AppShell
+  header={<Header brand={<Logo />} actions={<Cuenta />} />}
+  sidebar={
+    <SideNav>
+      <SideNavLink href="/" current>Resumen</SideNavLink>
+    </SideNav>
+  }
+  footer={<Footer legal="© 2026 Ferretería El Clavo" />}
+>
+  <Heading level={1}>Resumen</Heading>
+</AppShell>
+```
+
+- **`header`**, **`sidebar`** y **`footer`** son opcionales. Normalmente [`Header`](?path=/docs/shell-header--docs), [`SideNav`](?path=/docs/navegación-sidenav--docs) y [`Footer`](?path=/docs/shell-footer--docs).
+- **Pantallas angostas** (menos de `ui-md`): la barra lateral se esconde y el `Header` muestra su botón "Menú", que la abre en un `Drawer` (junto con la navegación del `Header`, si la tiene). Elegir un enlace cierra el panel. Si usas `sidebar`, pon también un `Header`: es quien la muestra en pantallas angostas.
+- **`children`** va dentro de `<main>`. Empieza cada página con un `Heading` de nivel 1.
+- **Alto:** ocupa al menos toda la pantalla; el pie queda abajo aunque haya poco contenido.
+
+### Hacer y evitar
+
+- **Hacer:** un solo `h1` por página, dentro del contenido.
+- **Evitar:** poner contenido de la página fuera de `children`: el lector de pantalla no lo encontrará en la región principal.
+
+## Accesibilidad
+
+Usa regiones de [WAI-ARIA Landmarks](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/) y la técnica [G1 de WCAG](https://www.w3.org/WAI/WCAG22/Techniques/general/G1) (enlace para saltar al contenido).
+
+- **"Saltar al contenido":** el primer elemento que recibe el foco. Está oculto hasta que se llega con `Tab` y lleva al `<main>` (WCAG 2.4.1).
+- **Regiones:** `<header>` (banner), `<nav>` de la barra lateral, `<main>` y `<footer>` (contentinfo), una de cada.
+- **Orden del foco:** saltar al contenido → encabezado → barra lateral → contenido → pie, igual al orden visual.
+
+<Stories />
