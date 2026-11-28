@@ -26,6 +26,14 @@ export interface Messages {
   'listBox.empty': string;
   /** Aviso de `Link` con `external`, después del texto del enlace. */
   'link.newTab': string;
+  /** Nombre de la región de `Pagination`. */
+  'pagination.label': string;
+  /** Botón de `Pagination` a la página siguiente. */
+  'pagination.next': string;
+  /** Nombre de cada página de `Pagination` ("Página 3"). */
+  'pagination.page': (page: number) => string;
+  /** Botón de `Pagination` a la página anterior. */
+  'pagination.previous': string;
   /** Botón para mostrar la contraseña en `PasswordInput`. */
   'passwordInput.show': string;
   /** Botón para limpiar en `SearchInput`. */
@@ -56,6 +64,10 @@ const es: Messages = {
   'label.optional': '(opcional)',
   'listBox.empty': 'Sin opciones',
   'link.newTab': '(se abre en una pestaña nueva)',
+  'pagination.label': 'Paginación',
+  'pagination.next': 'Siguiente',
+  'pagination.page': (page) => `Página ${page}`,
+  'pagination.previous': 'Anterior',
   'passwordInput.show': 'Mostrar contraseña',
   'searchInput.clear': 'Limpiar búsqueda',
   'select.placeholder': 'Elige una opción',
@@ -78,6 +90,10 @@ const en: Messages = {
   'label.optional': '(optional)',
   'listBox.empty': 'No options',
   'link.newTab': '(opens in a new tab)',
+  'pagination.label': 'Pagination',
+  'pagination.next': 'Next',
+  'pagination.page': (page) => `Page ${page}`,
+  'pagination.previous': 'Previous',
   'passwordInput.show': 'Show password',
   'searchInput.clear': 'Clear search',
   'select.placeholder': 'Select an option',
