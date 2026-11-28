@@ -1,0 +1,56 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as FooterStories from './footer.stories';
+
+<Meta of={FooterStories} />
+
+# Footer
+
+Pie del sitio: columnas de enlaces secundarios, datos de la empresa y aviso legal.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** una vez por página, al final, igual en todas las páginas.
+- **No:**
+  - **Navegación principal:** `Header` o `SideNav`. El pie repite enlaces secundarios (ayuda, legales, contacto), no los reemplaza.
+  - **Pie de una tarjeta o de un diálogo:** `CardFooter`, `DialogFooter`.
+
+## Uso
+
+```tsx
+<Footer
+  brand={<Text weight="semibold">Ferretería El Clavo</Text>}
+  legal="© 2026 Ferretería El Clavo"
+>
+  <FooterSection title="Ayuda">
+    <FooterLink href="/envios">Envíos</FooterLink>
+    <FooterLink href="https://blog.example.com" external>Blog</FooterLink>
+  </FooterSection>
+</Footer>
+```
+
+- **`FooterSection`:** una columna con título (`h2` por defecto; cámbialo con `headingLevel` si la página lo pide) y una lista de enlaces.
+- **Columnas:** usan [`Grid`](?path=/docs/layout-grid--docs) con `minItemWidth`: entran tantas como quepan (de al menos 10rem) y bajan solas a la fila siguiente, sin breakpoints.
+- **`FooterLink`:** un [`Link`](?path=/docs/acciones-link--docs) en tono neutro dentro de la lista; acepta `external`, que avisa que se abre en otra pestaña.
+- **`brand`:** logo o nombre con una frase. En pantallas anchas va a la izquierda de las columnas.
+- **`legal`:** la última línea, separada por un borde.
+- **Nombre:** la navegación de las columnas se llama "Pie de página" (`navigationLabel`).
+
+### Hacer y evitar
+
+- **Hacer:** de 2 a 5 columnas con títulos cortos.
+- **Evitar:** repetir toda la navegación principal en el pie.
+- **Evitar:** información importante solo en el pie (horarios, avisos): mucha gente no llega hasta abajo.
+
+## Accesibilidad
+
+No hay un patrón APG propio; usa regiones de [WAI-ARIA Landmarks](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/).
+
+- **Región:** `<footer>` fuera de `<main>`, que el lector de pantalla anuncia como "contentinfo" (información del sitio).
+- **Navegación:** las columnas van en un `<nav>` con nombre, distinto de la navegación principal.
+- **Títulos de columna** como encabezados reales: se puede saltar de uno a otro con el lector.
+- **Enlaces:** subrayados (no dependen del color) y con área táctil de al menos 24 px de alto.
+
+<Stories />
