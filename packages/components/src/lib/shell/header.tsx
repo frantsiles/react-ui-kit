@@ -1,4 +1,4 @@
-import { useState, type ComponentProps, type ReactNode } from 'react';
+import { use, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@my-ui/core';
 import { IconMenu } from '@my-ui/icons';
 import { IconButton } from '../acciones/icon-button';
@@ -6,6 +6,7 @@ import { useMessages } from '../fundamentos/locale-provider';
 import { NavBar } from '../navegacion/navbar';
 import { DialogBody } from '../overlays/dialog';
 import { Drawer } from '../overlays/drawer';
+import { AppShellContext } from './app-shell-context';
 
 export interface HeaderProps extends Omit<
   ComponentProps<'header'>,
@@ -16,7 +17,8 @@ export interface HeaderProps extends Omit<
   /**
    * `NavBarLink` y `NavBarMenu` de la navegación principal. En pantallas
    * anchas, un `NavBar` horizontal; en angostas, el mismo en un `Drawer` que
-   * se abre con el botón "Menú".
+   * se abre con el botón "Menú". Dentro de un `AppShell`, ese `Drawer` también
+   * muestra la barra lateral.
    */
   navigation?: ReactNode | undefined;
   /** Nombre de la navegación. Por defecto el de `NavBar` ("Principal"). */
@@ -47,6 +49,9 @@ export function Header({
   const messages = useMessages();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const label = menuLabel ?? messages['navBar.toggle'];
+  // Dentro de un AppShell con barra lateral, el Drawer también la muestra
+  const sidebar = use(AppShellContext)?.sidebar;
+  const hasDrawer = Boolean(navigation || sidebar);
 
   return (
     <header
@@ -58,7 +63,7 @@ export function Header({
       {...props}
     >
       <div className="flex min-h-16 items-center gap-ui-md px-ui-md">
-        {navigation && (
+        {hasDrawer && (
           <>
             <IconButton
               label={label}
@@ -75,13 +80,21 @@ export function Header({
               onOpenChange={setDrawerOpen}
             >
               <DialogBody>
-                <NavBar
-                  orientation="vertical"
-                  aria-label={navigationLabel}
-                  onNavigate={() => setDrawerOpen(false)}
+                {/* Elegir cualquier enlace del panel lo cierra */}
+                <div
+                  className="flex flex-col gap-ui-lg"
+                  onClick={(event) => {
+                    if ((event.target as HTMLElement).closest('a[href]'))
+                      setDrawerOpen(false);
+                  }}
                 >
-                  {navigation}
-                </NavBar>
+                  {navigation && (
+                    <NavBar orientation="vertical" aria-label={navigationLabel}>
+                      {navigation}
+                    </NavBar>
+                  )}
+                  {sidebar}
+                </div>
               </DialogBody>
             </Drawer>
           </>

@@ -10,6 +10,7 @@ export {
   type AlertDialogProps,
   type AlertDialogTone,
 } from './lib/overlays/alert-dialog';
+export { AppShell, type AppShellProps } from './lib/shell/app-shell';
 export { Avatar, type AvatarProps } from './lib/acciones/avatar';
 export { Badge, type BadgeProps } from './lib/fundamentos/badge';
 export {
