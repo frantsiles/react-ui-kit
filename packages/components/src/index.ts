@@ -66,6 +66,7 @@ export {
   type GridProps,
   type ResponsiveColumns,
 } from './lib/layout/grid';
+export { Header, type HeaderProps } from './lib/shell/header';
 export {
   Heading,
   type HeadingLevel,

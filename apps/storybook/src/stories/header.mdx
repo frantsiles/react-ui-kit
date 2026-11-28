@@ -1,0 +1,67 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as HeaderStories from './header.stories';
+
+<Meta of={HeaderStories} />
+
+# Header
+
+Encabezado del sitio o de la aplicación: logo, navegación principal y acciones globales (búsqueda, notificaciones, cuenta).
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** una sola vez por página, arriba de todo, igual en todas las páginas.
+- **No:**
+  - **Encabezado de una sección o de una página** (título, migas de pan, acciones): `PageHeader` (Fase 6).
+  - **Encabezado de una tarjeta o de un diálogo:** sus propios títulos.
+
+## Uso
+
+```tsx
+<Header
+  sticky
+  brand={<a href="/">Ferretería El Clavo</a>}
+  navigation={
+    <>
+      <NavBarLink href="/" current>Inicio</NavBarLink>
+      <NavBarMenu label="Productos">
+        <NavBarLink href="/herramientas">Herramientas</NavBarLink>
+      </NavBarMenu>
+    </>
+  }
+  actions={
+    <MenuTrigger>
+      <IconButton label="Cuenta">
+        <IconUser />
+      </IconButton>
+      <Menu placement="bottom end">…</Menu>
+    </MenuTrigger>
+  }
+/>
+```
+
+- **`brand`:** logo o nombre, normalmente un enlace al inicio. Si es una imagen, con `alt` del nombre del sitio.
+- **`navigation`:** los `NavBarLink` y `NavBarMenu` de [`NavBar`](?path=/docs/navegación-navbar--docs). En pantallas anchas van en una barra horizontal; en angostas (menos de `ui-md`), en un [`Drawer`](?path=/docs/overlays-drawer--docs) que se abre con el botón "Menú". Elegir un enlace cierra el panel.
+- **`actions`:** siempre visibles, al final. Usa `IconButton` con nombre y, para la cuenta, un `Menu` con el nombre de la persona dentro.
+- **`Avatar` en el botón de la cuenta:** solo con foto (`src`). Con iniciales, el texto visible ("AS") no estaría en el nombre del botón ("Cuenta") y fallaría WCAG 2.5.3 (nombre visible en el nombre accesible). Si quieres iniciales, usa un `Button` con el nombre visible al lado.
+- **`sticky`:** queda fijo arriba al desplazarse (capa `--ui-z-sticky`).
+- **Textos:** el botón y el panel se llaman "Menú" (`menuLabel`); la navegación, "Principal" (`navigationLabel`).
+
+### Hacer y evitar
+
+- **Hacer:** pocas acciones (2 o 3). Lo demás, en el menú de la cuenta.
+- **Evitar:** dos `Header` en la misma página.
+- **Evitar:** un Header muy alto o fijo en pantallas pequeñas si tapa el contenido al hacer zoom (WCAG 1.4.10): prueba con zoom al 200 %.
+
+## Accesibilidad
+
+No hay un patrón APG propio; usa regiones de [WAI-ARIA Landmarks](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/).
+
+- **Región:** `<header>` fuera de `<main>`, que el lector de pantalla anuncia como "banner". Dentro, la navegación es un `<nav>` con nombre.
+- **Pantallas angostas:** el botón "Menú" abre un `Drawer` modal: el foco queda dentro, `Escape` lo cierra y el foco vuelve al botón.
+- **Una sola navegación a la vez:** la barra horizontal está oculta en pantallas angostas (no la leen los lectores), y la del panel solo existe mientras está abierto.
+- **Acciones con solo ícono:** siempre con `label`.
+
+<Stories />
