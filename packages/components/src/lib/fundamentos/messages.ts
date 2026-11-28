@@ -48,6 +48,10 @@ export interface Messages {
   'sideNav.label': string;
   /** Nombre de `Spinner` y texto de `Button` mientras carga. */
   'spinner.label': string;
+  /** Nombre de la lista de pasos de `Stepper`. */
+  'stepper.label': string;
+  /** Estado oculto de un paso de `Stepper`, después de su nombre. */
+  'stepper.status': (status: 'complete' | 'invalid' | 'upcoming') => string;
   /** Botón para quitar un `Tag`, con su texto. */
   'tag.remove': (text: string) => string;
   /** Botón para quitar un `Tag` cuyo contenido no es texto (sin `removeLabel`). */
@@ -81,6 +85,8 @@ const es: Messages = {
   'select.placeholder': 'Elige una opción',
   'sideNav.label': 'Secciones',
   'spinner.label': 'Cargando',
+  'stepper.label': 'Progreso',
+  'stepper.status': (status) => ({ complete: 'completado', invalid: 'con errores', upcoming: 'pendiente' })[status],
   'tag.remove': (text) => `Quitar ${text}`,
   'tag.removeUnnamed': 'Quitar',
   'toast.close': 'Cerrar notificación',
@@ -110,6 +116,8 @@ const en: Messages = {
   'select.placeholder': 'Select an option',
   'sideNav.label': 'Sections',
   'spinner.label': 'Loading',
+  'stepper.label': 'Progress',
+  'stepper.status': (status) => ({ complete: 'completed', invalid: 'has errors', upcoming: 'not started' })[status],
   'tag.remove': (text) => `Remove ${text}`,
   'tag.removeUnnamed': 'Remove',
   'toast.close': 'Close notification',
