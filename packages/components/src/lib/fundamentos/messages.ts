@@ -12,6 +12,8 @@ export interface Messages {
   'alert.tone': (tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger') => string;
   /** Botón para cancelar un `AlertDialog`. */
   'alertDialog.cancel': string;
+  /** Nombre de la región de `Breadcrumbs`. */
+  'breadcrumbs.label': string;
   /** Texto de `Combobox` cuando lo escrito no coincide con ninguna opción. */
   'combobox.empty': string;
   /** Botón de `Combobox` que muestra todas las opciones. */
@@ -47,6 +49,7 @@ const es: Messages = {
   'alert.tone': (tone) =>
     ({ neutral: 'Nota', primary: 'Información', success: 'Listo', warning: 'Advertencia', danger: 'Error' })[tone],
   'alertDialog.cancel': 'Cancelar',
+  'breadcrumbs.label': 'Ruta de navegación',
   'combobox.empty': 'Sin resultados',
   'combobox.showOptions': 'Mostrar opciones',
   'dialog.close': 'Cerrar',
@@ -68,6 +71,7 @@ const en: Messages = {
   'alert.tone': (tone) =>
     ({ neutral: 'Note', primary: 'Info', success: 'Success', warning: 'Warning', danger: 'Error' })[tone],
   'alertDialog.cancel': 'Cancel',
+  'breadcrumbs.label': 'Breadcrumb',
   'combobox.empty': 'No results',
   'combobox.showOptions': 'Show options',
   'dialog.close': 'Close',

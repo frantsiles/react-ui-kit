@@ -1,0 +1,51 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as BreadcrumbsStories from './breadcrumbs.stories';
+
+<Meta of={BreadcrumbsStories} />
+
+# Breadcrumbs
+
+Ruta de páginas desde el inicio hasta la actual: muestra dónde se está y permite subir de nivel.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** sitios con jerarquía de más de dos niveles ("Inicio › Clientes › Ferretería El Clavo › Facturas").
+- **No:**
+  - **Sitios planos o de un solo nivel:** no aportan nada.
+  - **Pasos de un proceso** (carrito, envío, pago): `Stepper` (Fase 5). Los breadcrumbs reflejan la jerarquía, no el historial ni el progreso.
+  - **Como navegación principal:** acompañan al `NavBar` o al `SideNav`, no los reemplazan.
+
+## Uso
+
+```tsx
+<Breadcrumbs>
+  <BreadcrumbItem href="/">Inicio</BreadcrumbItem>
+  <BreadcrumbItem href="/facturas">Facturas</BreadcrumbItem>
+  <BreadcrumbItem>Factura 2041</BreadcrumbItem>
+</Breadcrumbs>
+```
+
+- **El último ítem** es la página actual: se muestra como texto (aunque tenga `href`) con `aria-current="page"`. Un ítem sin `href` en otra posición también es texto: úsalo para niveles que no tienen página propia.
+- **Nombre:** "Ruta de navegación" (de `useMessages()`); se cambia con `aria-label` si hay más de una en la página.
+- **Enlaces:** los ítems anteriores usan [`Link`](?path=/docs/acciones-link--docs) en tono neutro, subrayados.
+- **En poco ancho,** la ruta pasa a la línea siguiente; un nombre muy largo se corta con "…".
+
+### Hacer y evitar
+
+- **Hacer:** usar los mismos nombres que el título de cada página.
+- **Evitar:** incluir la página actual dos veces (en los breadcrumbs y como enlace).
+
+## Accesibilidad
+
+Patrón: [Breadcrumb de WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/). Solo usa elementos nativos.
+
+- **Región:** `<nav>` con nombre, así aparece entre los puntos de referencia del lector de pantalla.
+- **Lista ordenada** (`<ol>`): el lector anuncia cuántos niveles hay.
+- **Página actual:** `aria-current="page"`, sin enlace a sí misma.
+- **Separadores:** íconos decorativos (`aria-hidden`), que se dan vuelta en RTL.
+- **Táctil:** cada enlace mide al menos 24 px de alto (WCAG 2.5.8).
+
+<Stories />
