@@ -63,7 +63,14 @@ export function Footer({
           </div>
         )}
         {legal && (
-          <div className="border-t border-ui-border-subtle pt-ui-md text-ui-caption text-ui-fg-muted">
+          <div
+            className={cn(
+              'text-ui-caption text-ui-fg-muted',
+              // Separado por un borde solo si hay algo arriba
+              (brand || children) &&
+                'border-t border-ui-border-subtle pt-ui-md',
+            )}
+          >
             {legal}
           </div>
         )}
