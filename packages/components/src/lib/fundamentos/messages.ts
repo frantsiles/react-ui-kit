@@ -26,6 +26,10 @@ export interface Messages {
   'listBox.empty': string;
   /** Aviso de `Link` con `external`, después del texto del enlace. */
   'link.newTab': string;
+  /** Nombre de la región de `NavBar`. */
+  'navBar.label': string;
+  /** Botón de `NavBar` que muestra los enlaces en pantallas angostas. */
+  'navBar.toggle': string;
   /** Nombre de la región de `Pagination`. */
   'pagination.label': string;
   /** Botón de `Pagination` a la página siguiente. */
@@ -64,6 +68,8 @@ const es: Messages = {
   'label.optional': '(opcional)',
   'listBox.empty': 'Sin opciones',
   'link.newTab': '(se abre en una pestaña nueva)',
+  'navBar.label': 'Principal',
+  'navBar.toggle': 'Menú',
   'pagination.label': 'Paginación',
   'pagination.next': 'Siguiente',
   'pagination.page': (page) => `Página ${page}`,
@@ -90,6 +96,8 @@ const en: Messages = {
   'label.optional': '(optional)',
   'listBox.empty': 'No options',
   'link.newTab': '(opens in a new tab)',
+  'navBar.label': 'Main',
+  'navBar.toggle': 'Menu',
   'pagination.label': 'Pagination',
   'pagination.next': 'Next',
   'pagination.page': (page) => `Page ${page}`,

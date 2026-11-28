@@ -21,6 +21,7 @@ export const IconInfo = /* @__PURE__ */ createIcon('Info', [["circle",{"cx":"12"
 export const IconLoaderCircle = /* @__PURE__ */ createIcon('LoaderCircle', [["path",{"d":"M21 12a9 9 0 1 1-6.219-8.56"}]]);
 export const IconLock = /* @__PURE__ */ createIcon('Lock', [["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4"}]]);
 export const IconMail = /* @__PURE__ */ createIcon('Mail', [["path",{"d":"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"}],["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2"}]]);
+export const IconMenu = /* @__PURE__ */ createIcon('Menu', [["path",{"d":"M4 5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 19h16"}]]);
 export const IconMinus = /* @__PURE__ */ createIcon('Minus', [["path",{"d":"M5 12h14"}]]);
 export const IconPencil = /* @__PURE__ */ createIcon('Pencil', [["path",{"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],["path",{"d":"m15 5 4 4"}]]);
 export const IconPlus = /* @__PURE__ */ createIcon('Plus', [["path",{"d":"M5 12h14"}],["path",{"d":"M12 5v14"}]]);
