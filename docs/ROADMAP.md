@@ -122,7 +122,7 @@ Los bloques se adaptan al ancho de **su contenedor** (container queries), no al 
 | Pagination | Landmark `nav` | 🚧 |
 | NavBar (menú horizontal) | Disclosure Navigation | 🚧 |
 | SideNav (menú lateral con niveles) | Disclosure Navigation | 🚧 |
-| Stepper | — | ⏳ |
+| Stepper | — | 🚧 |
 
 ### Fase 6 · Esqueleto de la app (app shell)
 

@@ -1,0 +1,57 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as StepperStories from './stepper.stories';
+
+<Meta of={StepperStories} />
+
+# Stepper
+
+Muestra en qué paso de un proceso se está (Carrito › Envío › Pago) y cuáles faltan.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** procesos de 3 a 6 pasos en orden: compra, alta de cliente, asistente de configuración.
+- **No:**
+  - **Dos pasos:** basta con un título ("Paso 2 de 2: Pago").
+  - **Secciones sin orden** que se visitan en cualquier momento: `Tabs`.
+  - **Jerarquía de páginas:** `Breadcrumbs`.
+  - **Progreso de una carga o tarea:** `Spinner`.
+
+## Uso
+
+```tsx
+const [step, setStep] = useState(0);
+
+<Stepper current={step} onChange={setStep}>
+  <Step label="Carrito" />
+  <Step label="Envío" description="Dirección y fecha" />
+  <Step label="Pago" invalid={pagoConErrores} />
+  <Step label="Confirmación" />
+</Stepper>
+```
+
+- **`current`** es el paso actual, empezando en 0. Los anteriores se muestran completos y los siguientes, pendientes.
+- **`onChange`** (opcional) convierte los pasos completos en botones para volver a ellos. Los pendientes no se pueden elegir: se llega a ellos con el botón "Siguiente" del formulario, que valida antes de avanzar.
+- **`invalid`** marca un paso con errores por corregir, con ícono y texto.
+- **`orientation="vertical"`** para muchos pasos, pasos con `description` o poco ancho. En horizontal los nombres largos pasan a otra línea.
+- **Nombre:** "Progreso" (de `useMessages()`); cámbialo con `aria-label`.
+
+### Hacer y evitar
+
+- **Hacer:** nombres de una o dos palabras.
+- **Hacer:** al cambiar de paso, mover el foco al título del contenido nuevo.
+- **Evitar:** usar el Stepper como única forma de avanzar: siempre acompáñalo de botones "Anterior" y "Siguiente".
+
+## Accesibilidad
+
+No hay patrón APG para este componente; sigue las técnicas de [WAI sobre formularios de varios pasos](https://www.w3.org/WAI/tutorials/forms/multi-page/).
+
+- **Lista ordenada** (`<ol>`) con nombre: el lector anuncia "1 de 4", así el número del círculo es decorativo.
+- **Paso actual:** `aria-current="step"`.
+- **Estado de cada paso** como texto oculto tras el nombre ("Carrito, completado", "Pago, pendiente", "Pago, con errores"). Visualmente: marca, círculo lleno o vacío e ícono, no solo color.
+- **Pasos completos con `onChange`:** botones nativos, con su nombre y estado.
+- **Líneas entre pasos:** decorativas (`aria-hidden`).
+
+<Stories />

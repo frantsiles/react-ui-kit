@@ -142,6 +142,7 @@ export {
 export { Skeleton, type SkeletonProps, type SkeletonShape } from './lib/acciones/skeleton';
 export { Spinner, type SpinnerProps } from './lib/acciones/spinner';
 export { Stack, type StackProps } from './lib/layout/stack';
+export { Step, Stepper, type StepProps, type StepperProps } from './lib/navegacion/stepper';
 export { Switch, type SwitchProps } from './lib/acciones/switch';
 export {
   Tab,
