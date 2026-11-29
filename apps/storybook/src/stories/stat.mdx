@@ -1,0 +1,53 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as StatStories from './stat.stories';
+
+<Meta of={StatStories} />
+
+# Stat
+
+Indicador: una cifra destacada con su etiqueta, la variación y el contexto. Para paneles y resúmenes.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** las cifras clave de un panel (ventas, clientes, pedidos) o el resumen de una ficha.
+- **No:**
+  - **Una medida dentro de un rango conocido** (uso de cuota): [`Meter`](?path=/docs/carga-meter--docs).
+  - **Muchos números para comparar:** [`Table`](?path=/docs/datos-table--docs).
+  - **Tendencias en el tiempo:** un gráfico, con una tabla de respaldo.
+
+## Uso
+
+```tsx
+<Stat
+  label="Ventas del mes"
+  value={colones(ventas)}
+  change="12 % más que en octubre"
+  trend="up"
+  description="Del 1 al 28 de noviembre"
+/>
+```
+
+- **`value`:** la cifra ya formateada, con `Intl.NumberFormat` en el idioma de la app.
+- **`change`:** la variación **en palabras**, que se entienda sin la flecha ni el color: "12 % más que en octubre", no "▲ 12 %".
+- **`trend`:** `up`, `down` o `neutral`. Decide la flecha.
+- **`trendTone`:** si la variación es buena (`success`) o mala (`danger`). Por defecto, subir es bueno. En métricas donde bajar es bueno (reclamos, tiempo de espera), pasa `trendTone="success"` con `trend="down"`.
+- **`variant`:** `card` (por defecto) con borde y fondo; `plain` para ponerlo dentro de una `Card`.
+
+### Hacer y evitar
+
+- **Hacer:** decir contra qué se compara ("que en octubre", "que la semana pasada").
+- **Hacer:** una fila de tres o cuatro indicadores como mucho. Más que eso es una tabla.
+- **Evitar:** el color o la flecha como única señal de si es bueno o malo.
+
+## Accesibilidad
+
+No hay patrón APG: es contenido.
+
+- **Un solo bloque:** un `group` nombrado por la etiqueta. Con lector de pantalla se lee "Ventas del mes, grupo" y luego la cifra, la variación y el contexto, en ese orden.
+- **No solo color:** la variación va en palabras. La flecha es decorativa (`aria-hidden`) y el color, de apoyo.
+- **Texto:** la cifra es texto, no imagen, así se agranda con el zoom y se puede copiar.
+
+<Stories />

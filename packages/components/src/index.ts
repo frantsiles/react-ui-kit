@@ -258,6 +258,11 @@ export {
 export { Spinner, type SpinnerProps } from './lib/acciones/spinner';
 export { Stack, type StackProps } from './lib/layout/stack';
 export {
+  Stat,
+  type StatProps,
+  type StatTrend,
+} from './lib/complementos/stat';
+export {
   Step,
   Stepper,
   type StepProps,
