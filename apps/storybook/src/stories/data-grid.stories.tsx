@@ -7,6 +7,7 @@ import {
   DataGridBody,
   DataGridCell,
   DataGridColumn,
+  DataGridEditableCell,
   DataGridHeader,
   DataGridRow,
   Text,
@@ -248,4 +249,67 @@ export const AltoMaximo: Story = {
 /** Sin filas: un mensaje en lugar de la tabla vacía. */
 export const SinDatos: Story = {
   render: (args) => <Grid {...(args as Partial<DataGridProps>)} items={[]} />,
+};
+
+function EditableDemo(props: Partial<DataGridProps>) {
+  const [items, setItems] = useState(invoices);
+  const update = (id: string, client: string) =>
+    setItems((current) =>
+      current.map((item) => (item.id === id ? { ...item, client } : item)),
+    );
+  return (
+    <DataGrid aria-label="Facturas de noviembre" {...(props as object)}>
+      <DataGridHeader>
+        <DataGridColumn id="id" rowHeader>
+          Factura
+        </DataGridColumn>
+        <DataGridColumn id="client">Cliente</DataGridColumn>
+        <DataGridColumn id="total" align="end">
+          Total
+        </DataGridColumn>
+      </DataGridHeader>
+      <DataGridBody items={items}>
+        {(invoice) => (
+          <DataGridRow id={invoice.id}>
+            <DataGridCell>{invoice.id}</DataGridCell>
+            <DataGridEditableCell
+              label="Cliente"
+              value={invoice.client}
+              validate={(value) =>
+                value.trim() === ''
+                  ? 'Escribe el nombre del cliente.'
+                  : undefined
+              }
+              onChange={(value) => update(invoice.id, value)}
+            />
+            <DataGridCell align="end">
+              {money.format(invoice.total)}
+            </DataGridCell>
+          </DataGridRow>
+        )}
+      </DataGridBody>
+    </DataGrid>
+  );
+}
+
+/**
+ * Celdas editables: `Enter`, `F2` o doble clic abren un panel con el campo.
+ * `Enter` guarda, `Escape` descarta, y el foco vuelve a la celda. Si el valor
+ * no es válido, el panel muestra el error y no se cierra.
+ */
+export const Edicion: Story = {
+  render: (args) => <EditableDemo {...(args as Partial<DataGridProps>)} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.dblClick(
+      canvas.getByRole('gridcell', { name: /Carlos Vega/ }),
+    );
+    const body = within(canvasElement.ownerDocument.body);
+    const input = await body.findByRole('textbox', { name: 'Cliente' });
+    await userEvent.clear(input);
+    await userEvent.type(input, 'Carla Vega{Enter}');
+    await expect(
+      canvas.getByRole('gridcell', { name: /Carla Vega/ }),
+    ).toBeInTheDocument();
+  },
 };

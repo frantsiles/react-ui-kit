@@ -1,7 +1,10 @@
 import {
   createContext,
   use,
+  useCallback,
+  useEffect,
   useRef,
+  useState,
   type CSSProperties,
   type ReactNode,
   type Ref,
@@ -10,6 +13,8 @@ import {
   Cell as AriaCell,
   Checkbox as AriaCheckbox,
   Column as AriaColumn,
+  Dialog as AriaDialog,
+  Popover as AriaPopover,
   Row as AriaRow,
   Table as AriaTable,
   TableBody as AriaTableBody,
@@ -25,10 +30,15 @@ import {
   IconArrowUpDown,
   IconCheck,
   IconMinus,
+  IconPencil,
 } from '@my-ui/icons';
+import { Button } from '../acciones/button';
+import { Field } from '../fundamentos/field';
+import { Input } from '../fundamentos/input';
 import { useMessages } from '../fundamentos/locale-provider';
 import type { ControlSize } from '../fundamentos/types';
 import { mergeRefs } from '../internal/merge-refs';
+import { popoverSurfaceClasses } from '../overlays/popover';
 import type { SortDescriptor, TableAlign } from './table';
 
 /** Nombre obligatorio: el lector de pantalla lo anuncia al entrar a la grilla. */
@@ -462,6 +472,192 @@ export function DataGridCell({
       )}
     >
       {children}
+    </AriaCell>
+  );
+}
+
+export interface DataGridEditableCellProps {
+  /** Valor actual (texto). */
+  value: string;
+  /** Se llama al guardar, solo si el valor cambió. */
+  onChange: (value: string) => void;
+  /** Etiqueta del campo de edición; normalmente el nombre de la columna. */
+  label: string;
+  /** Cómo se muestra el valor en la celda. Por defecto, `value`. */
+  children?: ReactNode;
+  /**
+   * Valida antes de guardar: devuelve el mensaje de error, o `undefined` si
+   * está bien. Con error, el panel no se cierra.
+   */
+  validate?: ((value: string) => string | undefined) | undefined;
+  /** Alineación. La misma que su `DataGridColumn`. */
+  align?: TableAlign | undefined;
+  className?: string | undefined;
+}
+
+/**
+ * Corta la propagación (por el árbol de React) de los eventos que nacen en el
+ * panel: el panel está en un portal, pero sin esto la celda y la grilla los
+ * recibirían y tomarían las flechas, las letras o el foco.
+ */
+const stop = (event: { stopPropagation: () => void }) =>
+  event.stopPropagation();
+
+/**
+ * Celda que se edita en un panel junto a ella: `Enter`, `F2` o doble clic lo
+ * abren con un campo; `Enter` guarda y `Escape` descarta. El foco vuelve a la
+ * celda. Va en lugar de un `DataGridCell`.
+ */
+export function DataGridEditableCell({
+  value,
+  onChange,
+  label,
+  children,
+  validate,
+  align = 'start',
+  className,
+}: DataGridEditableCellProps) {
+  const { size } = use(DataGridContext);
+  const messages = useMessages();
+  const cellRef = useRef<HTMLTableCellElement>(null);
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState(value);
+  const [error, setError] = useState<string | undefined>(undefined);
+
+  const openEditor = () => {
+    setDraft(value);
+    setError(undefined);
+    setOpen(true);
+  };
+
+  const save = () => {
+    const message = validate?.(draft);
+    if (message) {
+      setError(message);
+      return;
+    }
+    if (draft !== value) onChange(draft);
+    setOpen(false);
+    // Al cambiar los datos, la grilla suelta el foco al cerrar el panel:
+    // lo devolvemos a la celda, salvo que el usuario ya lo haya movido
+    const started = performance.now();
+    const restore = () => {
+      const cell = cellRef.current;
+      const active = document.activeElement;
+      if (!cell || active === cell) return;
+      if (!active || active === document.body) {
+        cell.focus();
+        return;
+      }
+      if (performance.now() - started < 1000) requestAnimationFrame(restore);
+    };
+    requestAnimationFrame(restore);
+  };
+
+  // La celda de React Aria no acepta onKeyDown: lo escuchamos en el DOM. Al
+  // detenerlo aquí no llega a la grilla, que usaría Enter para elegir la fila.
+  // Ref de función: React Aria monta la celda real después de esta instancia.
+  const openEditorRef = useRef(openEditor);
+  useEffect(() => {
+    openEditorRef.current = openEditor;
+  });
+  const listenKeys = useCallback((cell: HTMLTableCellElement | null) => {
+    cellRef.current = cell;
+    if (!cell) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target !== cell) return;
+      if (event.key === 'Enter' || event.key === 'F2') {
+        event.preventDefault();
+        event.stopPropagation();
+        openEditorRef.current();
+      }
+    };
+    cell.addEventListener('keydown', onKeyDown);
+    return () => {
+      cell.removeEventListener('keydown', onKeyDown);
+      cellRef.current = null;
+    };
+  }, []);
+
+  return (
+    <AriaCell
+      ref={listenKeys}
+      textValue={value}
+      onDoubleClick={openEditor}
+      className={cn(
+        'group/cell cursor-text',
+        cellBorder,
+        'align-middle',
+        paddingClasses[size],
+        alignClasses[align],
+        insetFocusRing,
+        className,
+      )}
+    >
+      <span
+        className={cn(
+          'inline-flex items-center gap-ui-xs',
+          align === 'end' && 'flex-row-reverse',
+        )}
+      >
+        {children ?? value}
+        {/* Pista visual al pasar o enfocar; para el lector, el texto oculto */}
+        <IconPencil className="size-3.5 shrink-0 opacity-0 group-data-focus-visible/cell:opacity-60 group-data-hovered/cell:opacity-60" />
+      </span>
+      {/* El espacio separa la pista del valor en el nombre de la celda */}{' '}
+      <span className="sr-only">{messages['dataGrid.editHint']}</span>
+      <span
+        className="contents"
+        onKeyDown={stop}
+        onKeyUp={stop}
+        onPointerDown={stop}
+        onPointerUp={stop}
+        onMouseDown={stop}
+        onMouseUp={stop}
+        onClick={stop}
+        onDoubleClick={stop}
+        onFocus={stop}
+        onBlur={stop}
+      >
+        <AriaPopover
+          triggerRef={cellRef}
+          isOpen={open}
+          onOpenChange={setOpen}
+          placement="bottom start"
+          offset={4}
+          className={cn(popoverSurfaceClasses, 'w-72 max-w-[90vw]')}
+        >
+          <AriaDialog aria-label={label} className="p-ui-md outline-hidden">
+            <form
+              className="flex flex-col gap-ui-sm"
+              onSubmit={(event) => {
+                event.preventDefault();
+                save();
+              }}
+            >
+              <Field label={label} error={error} size="sm">
+                <Input
+                  autoFocus
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                />
+              </Field>
+              <div className="flex justify-end gap-ui-xs">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setOpen(false)}
+                >
+                  {messages['dataGrid.cancel']}
+                </Button>
+                <Button size="sm" type="submit">
+                  {messages['dataGrid.save']}
+                </Button>
+              </div>
+            </form>
+          </AriaDialog>
+        </AriaPopover>
+      </span>
     </AriaCell>
   );
 }

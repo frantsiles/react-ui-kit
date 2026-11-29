@@ -22,8 +22,14 @@ export interface Messages {
   'combobox.empty': string;
   /** Botón de `Combobox` que muestra todas las opciones. */
   'combobox.showOptions': string;
+  /** Botón que descarta lo escrito en una celda editable de `DataGrid`. */
+  'dataGrid.cancel': string;
+  /** Pista (oculta) de una celda editable de `DataGrid`. */
+  'dataGrid.editHint': string;
   /** Texto de `DataGrid` cuando no hay filas. */
   'dataGrid.empty': string;
+  /** Botón que guarda una celda editable de `DataGrid`. */
+  'dataGrid.save': string;
   /** Casilla de `DataGrid` que elige todas las filas. */
   'dataGrid.selectAll': string;
   /** Casilla de cada fila de `DataGrid`; se lee junto al encabezado de la fila. */
@@ -91,7 +97,10 @@ const es: Messages = {
   'breadcrumbs.label': 'Ruta de navegación',
   'combobox.empty': 'Sin resultados',
   'combobox.showOptions': 'Mostrar opciones',
+  'dataGrid.cancel': 'Cancelar',
+  'dataGrid.editHint': 'Enter para editar',
   'dataGrid.empty': 'Sin datos',
+  'dataGrid.save': 'Guardar',
   'dataGrid.selectAll': 'Seleccionar todo',
   'dataGrid.selectRow': 'Seleccionar',
   'dataGrid.selection': 'Selección',
@@ -137,7 +146,10 @@ const en: Messages = {
   'breadcrumbs.label': 'Breadcrumb',
   'combobox.empty': 'No results',
   'combobox.showOptions': 'Show options',
+  'dataGrid.cancel': 'Cancel',
+  'dataGrid.editHint': 'Press Enter to edit',
   'dataGrid.empty': 'No data',
+  'dataGrid.save': 'Save',
   'dataGrid.selectAll': 'Select all',
   'dataGrid.selectRow': 'Select',
   'dataGrid.selection': 'Selection',
