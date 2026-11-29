@@ -98,6 +98,10 @@ export {
   type DrawerSize,
 } from './lib/overlays/drawer';
 export {
+  EmptyState,
+  type EmptyStateProps,
+} from './lib/complementos/empty-state';
+export {
   ErrorMessage,
   type ErrorMessageProps,
 } from './lib/fundamentos/error-message';

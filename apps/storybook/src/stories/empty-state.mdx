@@ -1,0 +1,54 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as EmptyStateStories from './empty-state.stories';
+
+<Meta of={EmptyStateStories} />
+
+# EmptyState
+
+Estado vacío: una lista sin datos, una búsqueda sin resultados o una sección que todavía no se usó. Dice qué pasa y qué se puede hacer.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** en lugar de una tabla, lista o tarjeta vacía. También para una búsqueda sin resultados o una sección sin permisos.
+- **No:**
+  - **Un error al cargar:** [`Alert`](?path=/docs/avisos-alert--docs) con `tone="danger"` y una acción para reintentar.
+  - **Mientras carga:** [`Skeleton`](?path=/docs/carga-skeleton--docs) o [`Spinner`](?path=/docs/carga-spinner--docs). El estado vacío va solo cuando ya se sabe que no hay datos.
+  - **`DataGrid` y `Table`:** tienen su propio mensaje para cuando no hay filas. Puedes pasarles un `EmptyState` con `size="sm"`.
+
+## Uso
+
+```tsx
+<EmptyState
+  icon={<IconUser />}
+  title="Todavía no tienes clientes"
+  description="Cuando agregues uno, aparecerá aquí."
+  actions={<Button>Agregar cliente</Button>}
+/>
+```
+
+- **`title`:** qué pasa, en una frase. Es un encabezado (`h2` por defecto, o el de `headingLevel`).
+- **`description`:** por qué está vacío o qué hacer.
+- **`icon`:** decorativo. Usa un ícono del kit o una ilustración simple.
+- **`actions`:** una o dos acciones para salir del estado vacío: crear el primero, quitar filtros.
+- **`size`:** `md` para una página o sección; `sm` dentro de una tarjeta, un panel o una tabla.
+
+### Hacer y evitar
+
+- **Hacer:** distinguir "todavía no hay nada" (invita a crear) de "no hay resultados" (invita a cambiar la búsqueda).
+- **Hacer:** si aparece después de buscar o filtrar, anunciar los resultados en una región viva (por ejemplo, "0 resultados" con `role="status"`).
+- **Evitar:** solo "No hay datos". Di qué datos y qué hacer.
+- **Evitar:** más de dos acciones.
+
+## Accesibilidad
+
+No hay patrón APG: es contenido.
+
+- **Estructura:** un encabezado con el título, para que se encuentre al navegar por encabezados. Ajusta `headingLevel` a la jerarquía de la página.
+- **Ícono decorativo:** va con `aria-hidden`, porque el título ya dice lo que pasa.
+- **Anuncios:** no anuncia nada solo. Si aparece después de una acción (buscar, filtrar, borrar el último elemento), pásale `role="status"` o avisa con otra región viva.
+- **No solo color:** todo lo dice el texto. El ícono y el color son de apoyo.
+
+<Stories />
