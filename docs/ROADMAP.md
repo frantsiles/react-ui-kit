@@ -15,7 +15,7 @@ Estas reglas existen porque en kits anteriores el crecimiento sin orden terminó
 | Componentes que se importan entre sí en cualquier dirección | **Capas con dirección única**: un componente solo usa capas inferiores                             | Lint: etiquetas de Nx entre paquetes y una carpeta por fase dentro de components ([ADR 0007](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0007-capas.md)) |
 | Componentes "dios" con decenas de props                     | **Composición sobre configuración**: piezas pequeñas que se combinan (`<Menu><MenuItem /></Menu>`) | Guía de convenciones de API y revisión de PRs                                                                                                                              |
 | Cada overlay con su propio posicionamiento y foco           | **Primitivas compartidas primero** (Popover, ListBox, capa que se cierra)                          | El orden de las fases: no hay Menu sin Popover                                                                                                                             |
-| Props con nombres distintos para lo mismo                   | **API consistente**: `size`, `tone`, `variant`… iguales en todo el kit                             | Guía de convenciones y tipos compartidos en `@frantsiles/core`                                                                                                                  |
+| Props con nombres distintos para lo mismo                   | **API consistente**: `size`, `tone`, `variant`… iguales en todo el kit                             | Guía de convenciones y tipos compartidos en `@frantsiles/core`                                                                                                             |
 | Colores sueltos                                             | **Solo tokens semánticos**                                                                         | Tokens `--ui-*` (ver ADR 0001)                                                                                                                                             |
 | "Lo documento después"                                      | **Definición de terminado**: sin docs, tests y accesibilidad no se mergea                          | Checklist de PR (abajo)                                                                                                                                                    |
 
@@ -144,6 +144,31 @@ En móvil, el SideNav pasa a Drawer y el NavBar se colapsa en un botón de menú
 | Tree                                                              | Tree View             | 🚧     |
 | Calendar / DatePicker                                             | Date Picker Dialog    | 🚧     |
 | FileUpload                                                        | —                     | 🚧     |
+
+### Fase 8 · Lo que pidió la demo
+
+Sale de armar pantallas reales con el kit publicado en la [demo](https://frantsiles.github.io/react-ui-kit-demo/) ([lista con la alternativa usada en cada caso](https://frantsiles.github.io/react-ui-kit-demo/#/faltantes)). Cada componente que se agregue aquí se quita de esa lista. Van en orden de prioridad. La carpeta de la capa y su regla de lint (ADR 0007) se crean con el primer componente.
+
+| Componente                                                           | Patrón APG          | Depende de              | Prioridad | Estado |
+| -------------------------------------------------------------------- | ------------------- | ----------------------- | --------- | ------ |
+| Corrección: `DatePicker` enfocable por el `id` del `Field`           | —                   | DatePicker              | Alta      | ⏳     |
+| NumberInput (sumar/restar, mín./máx., formato del idioma)            | Spinbutton          | Field, IconButton       | Alta      | ⏳     |
+| ErrorSummary (resumen de errores con enlaces y foco)                 | —                   | Alert, Link             | Alta      | ⏳     |
+| ProgressBar y Meter                                                  | Meter               | Tokens                  | Alta      | ⏳     |
+| EmptyState                                                           | —                   | Heading, Text, Button   | Alta      | ⏳     |
+| Íconos: ajustes, notificaciones, filtro, inicio, salir, tema, idioma | —                   | Icon                    | Media     | ⏳     |
+| InputGroup (prefijo y sufijo de texto)                               | —                   | Input                   | Media     | ⏳     |
+| DateRangePicker                                                      | Date Picker Dialog  | Calendar, DatePicker    | Media     | ⏳     |
+| Slider / RangeSlider                                                 | Slider, Multi-Thumb | Field                   | Media     | ⏳     |
+| ToggleButtonGroup (control segmentado)                               | Button (toggle)     | ButtonGroup             | Media     | ⏳     |
+| Stat (indicador)                                                     | —                   | Card, Text, Badge       | Media     | ⏳     |
+| Toolbar                                                              | Toolbar             | Button, ButtonGroup     | Media     | ⏳     |
+| DescriptionList                                                      | —                   | Text, Grid              | Media     | ⏳     |
+| Timeline / ActivityFeed                                              | —                   | Avatar, Text, Badge     | Baja      | ⏳     |
+| TimeField                                                            | Spinbutton          | Field (como DatePicker) | Baja      | ⏳     |
+| FilterChip                                                           | Button (toggle)     | Tag                     | Baja      | ⏳     |
+
+Descartado: PinInput/OTP. Un solo `Input` con `autoComplete="one-time-code"` es más accesible y el sistema autocompleta el código.
 
 ## Cómo se actualiza
 
