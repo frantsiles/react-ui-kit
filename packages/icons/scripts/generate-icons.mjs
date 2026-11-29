@@ -48,6 +48,8 @@ const ICONS = [
   'external-link',
   'eye',
   'eye-off',
+  'file',
+  'folder',
   'info',
   'loader-circle',
   'lock',

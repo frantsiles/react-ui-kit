@@ -269,6 +269,12 @@ export {
   type TooltipProps,
 } from './lib/overlays/tooltip';
 export {
+  Tree,
+  TreeItem,
+  type TreeItemProps,
+  type TreeProps,
+} from './lib/datos/tree';
+export {
   VisuallyHidden,
   type VisuallyHiddenProps,
 } from './lib/fundamentos/visually-hidden';
