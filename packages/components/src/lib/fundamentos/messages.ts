@@ -9,7 +9,9 @@ export interface Messages {
   /** Botón para cerrar un `Alert`. */
   'alert.dismiss': string;
   /** Prefijo oculto de `Alert` según su tono, para no depender del color ni del ícono. */
-  'alert.tone': (tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger') => string;
+  'alert.tone': (
+    tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger',
+  ) => string;
   /** Botón para cancelar un `AlertDialog`. */
   'alertDialog.cancel': string;
   /** Enlace de `AppShell` que salta al contenido principal. */
@@ -20,6 +22,14 @@ export interface Messages {
   'combobox.empty': string;
   /** Botón de `Combobox` que muestra todas las opciones. */
   'combobox.showOptions': string;
+  /** Texto de `DataGrid` cuando no hay filas. */
+  'dataGrid.empty': string;
+  /** Casilla de `DataGrid` que elige todas las filas. */
+  'dataGrid.selectAll': string;
+  /** Casilla de cada fila de `DataGrid`; se lee junto al encabezado de la fila. */
+  'dataGrid.selectRow': string;
+  /** Encabezado (oculto) de la columna de selección simple de `DataGrid`. */
+  'dataGrid.selection': string;
   /** Botón para cerrar un `Dialog`. */
   'dialog.close': string;
   /** Nombre de la navegación de `Footer`. */
@@ -69,12 +79,22 @@ export interface Messages {
 const es: Messages = {
   'alert.dismiss': 'Cerrar aviso',
   'alert.tone': (tone) =>
-    ({ neutral: 'Nota', primary: 'Información', success: 'Listo', warning: 'Advertencia', danger: 'Error' })[tone],
+    ({
+      neutral: 'Nota',
+      primary: 'Información',
+      success: 'Listo',
+      warning: 'Advertencia',
+      danger: 'Error',
+    })[tone],
   'alertDialog.cancel': 'Cancelar',
   'appShell.skipLink': 'Saltar al contenido',
   'breadcrumbs.label': 'Ruta de navegación',
   'combobox.empty': 'Sin resultados',
   'combobox.showOptions': 'Mostrar opciones',
+  'dataGrid.empty': 'Sin datos',
+  'dataGrid.selectAll': 'Seleccionar todo',
+  'dataGrid.selectRow': 'Seleccionar',
+  'dataGrid.selection': 'Selección',
   'dialog.close': 'Cerrar',
   'footer.label': 'Pie de página',
   'label.optional': '(opcional)',
@@ -92,7 +112,10 @@ const es: Messages = {
   'sideNav.label': 'Secciones',
   'spinner.label': 'Cargando',
   'stepper.label': 'Progreso',
-  'stepper.status': (status) => ({ complete: 'completado', invalid: 'con errores', upcoming: 'pendiente' })[status],
+  'stepper.status': (status) =>
+    ({ complete: 'completado', invalid: 'con errores', upcoming: 'pendiente' })[
+      status
+    ],
   'tag.remove': (text) => `Quitar ${text}`,
   'tag.removeUnnamed': 'Quitar',
   'toast.close': 'Cerrar notificación',
@@ -102,12 +125,22 @@ const es: Messages = {
 const en: Messages = {
   'alert.dismiss': 'Dismiss',
   'alert.tone': (tone) =>
-    ({ neutral: 'Note', primary: 'Info', success: 'Success', warning: 'Warning', danger: 'Error' })[tone],
+    ({
+      neutral: 'Note',
+      primary: 'Info',
+      success: 'Success',
+      warning: 'Warning',
+      danger: 'Error',
+    })[tone],
   'alertDialog.cancel': 'Cancel',
   'appShell.skipLink': 'Skip to content',
   'breadcrumbs.label': 'Breadcrumb',
   'combobox.empty': 'No results',
   'combobox.showOptions': 'Show options',
+  'dataGrid.empty': 'No data',
+  'dataGrid.selectAll': 'Select all',
+  'dataGrid.selectRow': 'Select',
+  'dataGrid.selection': 'Selection',
   'dialog.close': 'Close',
   'footer.label': 'Footer',
   'label.optional': '(optional)',
@@ -125,7 +158,10 @@ const en: Messages = {
   'sideNav.label': 'Sections',
   'spinner.label': 'Loading',
   'stepper.label': 'Progress',
-  'stepper.status': (status) => ({ complete: 'completed', invalid: 'has errors', upcoming: 'not started' })[status],
+  'stepper.status': (status) =>
+    ({ complete: 'completed', invalid: 'has errors', upcoming: 'not started' })[
+      status
+    ],
   'tag.remove': (text) => `Remove ${text}`,
   'tag.removeUnnamed': 'Remove',
   'toast.close': 'Close notification',
@@ -148,7 +184,19 @@ export function messagesFor(locale: string): Messages {
 }
 
 /** Idiomas que se escriben de derecha a izquierda. */
-const rtlLanguages = new Set(['ar', 'arc', 'ckb', 'dv', 'fa', 'he', 'ps', 'sd', 'ug', 'ur', 'yi']);
+const rtlLanguages = new Set([
+  'ar',
+  'arc',
+  'ckb',
+  'dv',
+  'fa',
+  'he',
+  'ps',
+  'sd',
+  'ug',
+  'ur',
+  'yi',
+]);
 
 /** Dirección del texto de un idioma (`ar-EG` → `rtl`). */
 export function directionFor(locale: string): 'ltr' | 'rtl' {
