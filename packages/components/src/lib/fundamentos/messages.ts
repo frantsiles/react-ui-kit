@@ -80,6 +80,14 @@ export interface Messages {
   'toast.close': string;
   /** Nombre de la región donde aparecen los toasts (se llega con F6). */
   'toast.region': string;
+  /** Botón para cerrar un elemento de `Tree`; se lee junto con su nombre. */
+  'tree.collapse': string;
+  /** Qué muestra un `Tree` sin elementos. */
+  'tree.empty': string;
+  /** Botón para abrir un elemento de `Tree`; se lee junto con su nombre. */
+  'tree.expand': string;
+  /** Casilla para elegir un elemento de `Tree`; se lee junto con su nombre. */
+  'tree.select': string;
 }
 
 const es: Messages = {
@@ -129,6 +137,10 @@ const es: Messages = {
   'tag.removeUnnamed': 'Quitar',
   'toast.close': 'Cerrar notificación',
   'toast.region': 'Notificaciones',
+  'tree.collapse': 'Contraer',
+  'tree.empty': 'Sin elementos',
+  'tree.expand': 'Expandir',
+  'tree.select': 'Seleccionar',
 };
 
 const en: Messages = {
@@ -178,6 +190,10 @@ const en: Messages = {
   'tag.removeUnnamed': 'Remove',
   'toast.close': 'Close notification',
   'toast.region': 'Notifications',
+  'tree.collapse': 'Collapse',
+  'tree.empty': 'No items',
+  'tree.expand': 'Expand',
+  'tree.select': 'Select',
 };
 
 /** Idiomas con textos incluidos en el kit. Para otros, pasa `messages`. */

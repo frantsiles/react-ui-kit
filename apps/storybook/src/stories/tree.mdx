@@ -1,0 +1,72 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as TreeStories from './tree.stories';
+
+<Meta of={TreeStories} />
+
+# Tree
+
+Lista jerárquica que se abre y se cierra: carpetas y archivos, categorías anidadas, el índice de un documento.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** cuando los elementos tienen **padres e hijos** y conviene ver solo una parte a la vez: explorador de archivos, árbol de categorías, organigrama.
+- **No:**
+  - **Navegación principal del sitio:** [`SideNav`](?path=/docs/navegacion-sidenav--docs). Son enlaces, no elementos de un árbol.
+  - **Listas planas o con un solo nivel de grupos:** [`ListBox`](?path=/docs/colecciones-listbox--docs) con secciones.
+  - **Mostrar u ocultar contenido largo:** [`Accordion`](?path=/docs/navegacion-accordion--docs).
+  - **Datos con columnas:** [`DataGrid`](?path=/docs/datos-datagrid--docs).
+
+## Uso
+
+```tsx
+<Tree
+  aria-label="Archivos del proyecto"
+  defaultExpanded={['src']}
+  onAction={(id) => abrir(id)}
+>
+  <TreeItem id="src" label="src" icon={<IconFolder />}>
+    <TreeItem id="index" label="index.ts" icon={<IconFile />} />
+  </TreeItem>
+  <TreeItem id="readme" label="README.md" icon={<IconFile />} />
+</Tree>
+```
+
+- **Nombre:** `aria-label` o `aria-labelledby`. Es obligatorio.
+- **Jerarquía:** cada `TreeItem` lleva dentro sus hijos. Un elemento con hijos muestra el chevron para abrirlo y cerrarlo.
+- **`id`:** único en todo el árbol, no solo entre hermanos. Es lo que reciben `onChange`, `onAction` y `onExpandedChange`.
+- **Abiertos:** `defaultExpanded` (no controlado) o `expanded` con `onExpandedChange` (controlado), como lista de `id`.
+- **Selección:** `selectionMode` `none` (por defecto), `single` o `multiple`, con `value` / `defaultValue` / `onChange`, igual que [`ListBox`](?path=/docs/colecciones-listbox--docs). En `multiple` cada elemento lleva casilla; en `single`, una marca en el elegido. Elegir un padre no elige a sus hijos.
+- **`onAction`:** la acción principal (abrir el archivo), con `Enter` o con clic.
+- **`icon`:** decorativo; el nombre lo da `label`. Si `label` no es texto, pasa `textValue`.
+- **`size`:** `md` por defecto; `sm` para paneles laterales densos.
+- **`emptyState`:** el texto cuando no hay elementos ("Sin elementos" por defecto).
+
+### Hacer y evitar
+
+- **Hacer:** abrir de entrada la rama donde está lo que la persona busca (`defaultExpanded`).
+- **Hacer:** nombres cortos; los largos se cortan con puntos suspensivos y el lector los lee completos.
+- **Evitar:** más de 4 o 5 niveles: la sangría se come el ancho y cuesta seguir la estructura.
+- **Evitar:** botones o enlaces dentro de un elemento; usa `onAction` para la acción principal o un menú contextual fuera del árbol.
+- **Evitar:** combinar `onAction` con `selectionMode="single"`: el clic no puede abrir y elegir a la vez. Con `multiple`, el clic abre y la casilla elige.
+
+## Accesibilidad
+
+Patrón [Tree View](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) de APG. Lo implementa React Aria (`Tree`), que usa el rol `treegrid` en lugar de `tree`: así cada fila puede tener una casilla y un botón propio sin romper la navegación. Los lectores lo anuncian como árbol, con nivel y estado abierto o cerrado.
+
+- **Una sola parada de `Tab`:** el árbol entero es un solo punto de foco; adentro se navega con flechas (foco itinerante).
+- **Teclado:**
+  - `↑` `↓`: elemento anterior o siguiente visible. `Inicio` / `Fin`: primero o último.
+  - `→`: abre un elemento cerrado; si ya está abierto, entra al primer hijo.
+  - `←`: cierra un elemento abierto; si está cerrado o no tiene hijos, sube al padre.
+  - `Espacio`: elige el elemento. `Ctrl+A`: todos (en `multiple`), también los de ramas cerradas.
+  - `Enter`: ejecuta `onAction`.
+  - Escribir: salta al elemento que empieza con esas letras.
+- **Atributos:** cada fila lleva `aria-level`, `aria-posinset` y `aria-setsize`; las que tienen hijos, `aria-expanded`. Las elegidas, `aria-selected`; las deshabilitadas, `aria-disabled` (el foco las salta).
+- **Chevron:** botón "Expandir" / "Contraer" con el nombre del elemento, fuera del orden de tabulación (con teclado se usan las flechas) y con área táctil de 24 px. Al cerrar, apunta hacia donde avanza el texto, también en RTL.
+- **Casillas:** "Seleccionar" más el nombre del elemento, con área táctil de 24 px. El elegido no depende solo del color: lleva casilla marcada o marca de verificación.
+- **Movimiento:** el giro del chevron se desactiva con `prefers-reduced-motion`.
+
+<Stories />

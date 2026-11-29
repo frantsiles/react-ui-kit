@@ -12,7 +12,6 @@ import {
 } from 'react';
 import {
   Cell as AriaCell,
-  Checkbox as AriaCheckbox,
   Column as AriaColumn,
   Dialog as AriaDialog,
   Popover as AriaPopover,
@@ -32,8 +31,6 @@ import {
   IconArrowDown,
   IconArrowUp,
   IconArrowUpDown,
-  IconCheck,
-  IconMinus,
   IconPencil,
 } from '@my-ui/icons';
 import { Button } from '../acciones/button';
@@ -41,6 +38,7 @@ import { Field } from '../fundamentos/field';
 import { Input } from '../fundamentos/input';
 import { useMessages } from '../fundamentos/locale-provider';
 import type { ControlSize } from '../fundamentos/types';
+import { SelectionCheckbox } from '../internal/selection-checkbox';
 import { popoverSurfaceClasses } from '../overlays/popover';
 import type { SortDescriptor, TableAlign } from './table';
 
@@ -306,35 +304,6 @@ function CaptureGridState() {
 }
 
 /** Casilla de selección de React Aria, con el aspecto del `Checkbox` del kit. */
-function SelectionCheckbox({ label }: { label: string }) {
-  return (
-    <AriaCheckbox
-      slot="selection"
-      aria-label={label}
-      // Área táctil de 24 px
-      className="group inline-flex size-6 cursor-pointer items-center justify-center align-middle"
-    >
-      {({ isSelected, isIndeterminate }) => (
-        <span
-          className={cn(
-            'flex size-4 items-center justify-center rounded-sm border text-ui-surface',
-            'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
-            isSelected || isIndeterminate
-              ? 'border-ui-primary bg-ui-primary group-data-hovered:bg-ui-primary-hover'
-              : 'border-ui-border bg-ui-surface group-data-hovered:border-ui-border-hover',
-          )}
-        >
-          {isIndeterminate ? (
-            <IconMinus strokeWidth={3} className="size-3" />
-          ) : (
-            isSelected && <IconCheck strokeWidth={3} className="size-3" />
-          )}
-        </span>
-      )}
-    </AriaCheckbox>
-  );
-}
-
 const headerCellClasses =
   'border-b border-ui-border bg-ui-surface-muted font-ui-semibold whitespace-nowrap text-ui-fg-muted';
 
