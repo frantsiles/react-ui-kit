@@ -172,6 +172,12 @@ export {
 } from './lib/colecciones/menu';
 export type { Messages } from './lib/fundamentos/messages';
 export {
+  Meter,
+  ProgressBar,
+  type MeterProps,
+  type ProgressBarProps,
+} from './lib/complementos/progress';
+export {
   Multiselect,
   type MultiselectProps,
 } from './lib/colecciones/multiselect';
