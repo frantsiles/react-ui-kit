@@ -60,5 +60,6 @@ Patrón [Date Picker Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-mod
 - **Teclado en el calendario:** el de [`Calendar`](?path=/docs/datos-calendar--docs). `Enter` elige y cierra, `Escape` cierra sin cambiar nada, y en ambos casos el foco vuelve al botón.
 - **Errores:** con `error` en el `Field`, cada parte lleva `aria-invalid` y el mensaje en `aria-describedby`.
 - **Foco visible:** el borde del campo muestra el anillo mientras se escribe, y la parte enfocada se resalta con fondo de color.
+- **Enlaces al campo:** el `id` del `Field` queda en el grupo, que reenvía el foco a la primera parte. Un enlace `#id` (como los de un resumen de errores) o `getElementById(id).focus()` llegan al campo.
 
 <Stories />

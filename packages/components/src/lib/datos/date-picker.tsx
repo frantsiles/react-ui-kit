@@ -51,7 +51,11 @@ export interface DatePickerProps extends DateConstraintProps {
   readOnly?: boolean | undefined;
   /** Marca el campo como inválido. Dentro de un Field con `error` es automático. */
   invalid?: boolean | undefined;
-  /** id del grupo de la fecha. Dentro de un Field, el del Field. */
+  /**
+   * id del grupo de la fecha. Dentro de un Field, el del Field. Al enfocarlo
+   * (un enlace `#id` o `getElementById(id).focus()`) el foco pasa a la
+   * primera parte de la fecha.
+   */
   id?: string | undefined;
   /** Solo fuera de un `Field`: nombre del campo sin etiqueta visible. */
   'aria-label'?: string | undefined;
@@ -135,6 +139,17 @@ export function DatePicker({
       <AriaGroup
         ref={ref}
         {...(id && { id })}
+        // Enfocable por programa (no con Tab) para que un enlace al id o
+        // .focus() lleguen al campo: el foco se reenvía a la primera parte
+        tabIndex={-1}
+        onFocus={(event) => {
+          if (event.target !== event.currentTarget) return;
+          event.currentTarget
+            .querySelector<HTMLElement>(
+              '[role=spinbutton]:not([aria-disabled=true])',
+            )
+            ?.focus();
+        }}
         className={cn(
           fieldBoxClasses({
             invalid,
