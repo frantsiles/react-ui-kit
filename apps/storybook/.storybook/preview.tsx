@@ -5,7 +5,8 @@ import '../src/storybook.css';
 /** Aplica el tema, la dirección y el idioma elegidos en la barra de herramientas. */
 const withTheme: Decorator = (Story, context) => {
   // En los tests de historias, cada proyecto de Vitest fija su tema (vitest.setup.ts)
-  const theme = globalThis.__UI_TEST_THEME__ ?? (context.globals['theme'] as string);
+  const theme =
+    globalThis.__UI_TEST_THEME__ ?? (context.globals['theme'] as string);
   const root = document.documentElement;
   if (theme === 'light') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', theme);
@@ -97,7 +98,14 @@ const preview: Preview = {
           ['Text', 'Heading'],
           'Etiquetas',
           'Inputs',
-          ['Field', 'Input', 'NativeSelect', 'PasswordInput', 'SearchInput', 'Textarea'],
+          [
+            'Field',
+            'Input',
+            'NativeSelect',
+            'PasswordInput',
+            'SearchInput',
+            'Textarea',
+          ],
           'Acciones',
           ['Button', 'IconButton', 'ButtonGroup', 'Link'],
           'Selección',
@@ -107,11 +115,29 @@ const preview: Preview = {
           'Overlays',
           ['Popover', 'Tooltip', 'Dialog', 'AlertDialog', 'Drawer', 'Toast'],
           'Colecciones',
-          ['ListBox', 'Select', 'Combobox', 'Multiselect', 'Menu', 'Menú contextual'],
+          [
+            'ListBox',
+            'Select',
+            'Combobox',
+            'Multiselect',
+            'Menu',
+            'Menú contextual',
+          ],
           'Navegación',
-          ['Tabs', 'Accordion', 'Disclosure', 'Breadcrumbs', 'Pagination', 'NavBar', 'SideNav', 'Stepper'],
+          [
+            'Tabs',
+            'Accordion',
+            'Disclosure',
+            'Breadcrumbs',
+            'Pagination',
+            'NavBar',
+            'SideNav',
+            'Stepper',
+          ],
           'Shell',
           ['Header', 'Footer', 'AppShell', 'PageHeader'],
+          'Datos',
+          ['Table'],
           'Avisos',
           'Carga',
           ['Spinner', 'Skeleton'],

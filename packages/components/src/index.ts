@@ -19,8 +19,15 @@ export {
   type BreadcrumbItemProps,
   type BreadcrumbsProps,
 } from './lib/navegacion/breadcrumbs';
-export { Button, type ButtonProps, type ButtonVariant } from './lib/acciones/button';
-export { ButtonGroup, type ButtonGroupProps } from './lib/acciones/button-group';
+export {
+  Button,
+  type ButtonProps,
+  type ButtonVariant,
+} from './lib/acciones/button';
+export {
+  ButtonGroup,
+  type ButtonGroupProps,
+} from './lib/acciones/button-group';
 export {
   Card,
   CardBody,
@@ -35,10 +42,20 @@ export {
   type CardVariant,
 } from './lib/layout/card';
 export { Checkbox, type CheckboxProps } from './lib/acciones/checkbox';
-export { CheckboxGroup, type CheckboxGroupProps } from './lib/acciones/checkbox-group';
+export {
+  CheckboxGroup,
+  type CheckboxGroupProps,
+} from './lib/acciones/checkbox-group';
 export { Combobox, type ComboboxProps } from './lib/colecciones/combobox';
-export { Container, type ContainerProps, type ContainerWidth } from './lib/layout/container';
-export { ContextMenuTrigger, type ContextMenuTriggerProps } from './lib/colecciones/menu';
+export {
+  Container,
+  type ContainerProps,
+  type ContainerWidth,
+} from './lib/layout/container';
+export {
+  ContextMenuTrigger,
+  type ContextMenuTriggerProps,
+} from './lib/colecciones/menu';
 export {
   Dialog,
   DialogBody,
@@ -58,8 +75,16 @@ export {
   type DrawerProps,
   type DrawerSize,
 } from './lib/overlays/drawer';
-export { ErrorMessage, type ErrorMessageProps } from './lib/fundamentos/error-message';
-export { Field, useFieldControl, useFieldLabelId, type FieldProps } from './lib/fundamentos/field';
+export {
+  ErrorMessage,
+  type ErrorMessageProps,
+} from './lib/fundamentos/error-message';
+export {
+  Field,
+  useFieldControl,
+  useFieldLabelId,
+  type FieldProps,
+} from './lib/fundamentos/field';
 export {
   Footer,
   FooterLink,
@@ -113,8 +138,14 @@ export {
   type MenuTriggerProps,
 } from './lib/colecciones/menu';
 export type { Messages } from './lib/fundamentos/messages';
-export { Multiselect, type MultiselectProps } from './lib/colecciones/multiselect';
-export { NativeSelect, type NativeSelectProps } from './lib/acciones/native-select';
+export {
+  Multiselect,
+  type MultiselectProps,
+} from './lib/colecciones/multiselect';
+export {
+  NativeSelect,
+  type NativeSelectProps,
+} from './lib/acciones/native-select';
 export {
   NavBar,
   NavBarLink,
@@ -125,7 +156,10 @@ export {
 } from './lib/navegacion/navbar';
 export { PageHeader, type PageHeaderProps } from './lib/shell/page-header';
 export { Pagination, type PaginationProps } from './lib/navegacion/pagination';
-export { PasswordInput, type PasswordInputProps } from './lib/fundamentos/password-input';
+export {
+  PasswordInput,
+  type PasswordInputProps,
+} from './lib/fundamentos/password-input';
 export {
   Popover,
   PopoverTrigger,
@@ -140,7 +174,10 @@ export {
   type ScrollAreaProps,
   type ScrollOrientation,
 } from './lib/layout/scroll-area';
-export { SearchInput, type SearchInputProps } from './lib/fundamentos/search-input';
+export {
+  SearchInput,
+  type SearchInputProps,
+} from './lib/fundamentos/search-input';
 export { Select, type SelectProps } from './lib/colecciones/select';
 export {
   SideNav,
@@ -150,10 +187,19 @@ export {
   type SideNavLinkProps,
   type SideNavProps,
 } from './lib/navegacion/sidenav';
-export { Skeleton, type SkeletonProps, type SkeletonShape } from './lib/acciones/skeleton';
+export {
+  Skeleton,
+  type SkeletonProps,
+  type SkeletonShape,
+} from './lib/acciones/skeleton';
 export { Spinner, type SpinnerProps } from './lib/acciones/spinner';
 export { Stack, type StackProps } from './lib/layout/stack';
-export { Step, Stepper, type StepProps, type StepperProps } from './lib/navegacion/stepper';
+export {
+  Step,
+  Stepper,
+  type StepProps,
+  type StepperProps,
+} from './lib/navegacion/stepper';
 export { Switch, type SwitchProps } from './lib/acciones/switch';
 export {
   Tab,
@@ -165,8 +211,34 @@ export {
   type TabProps,
   type TabsProps,
 } from './lib/navegacion/tabs';
+export {
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableFooter,
+  TableHeader,
+  TableRow,
+  TableRowHeader,
+  type SortDescriptor,
+  type SortDirection,
+  type TableAlign,
+  type TableBodyProps,
+  type TableCellProps,
+  type TableColumnProps,
+  type TableFooterProps,
+  type TableHeaderProps,
+  type TableProps,
+  type TableRowHeaderProps,
+  type TableRowProps,
+} from './lib/datos/table';
 export { Tag, type TagProps } from './lib/fundamentos/tag';
-export { Text, type TextProps, type TextTone, type TextVariant } from './lib/acciones/text';
+export {
+  Text,
+  type TextProps,
+  type TextTone,
+  type TextVariant,
+} from './lib/acciones/text';
 export { Textarea, type TextareaProps } from './lib/fundamentos/textarea';
 export {
   ToastRegion,
@@ -175,7 +247,19 @@ export {
   type ToastRegionProps,
   type ToastTone,
 } from './lib/overlays/toast';
-export { Tooltip, type TooltipPlacement, type TooltipProps } from './lib/overlays/tooltip';
-export { VisuallyHidden, type VisuallyHiddenProps } from './lib/fundamentos/visually-hidden';
-export type { FlexAlign, FlexElement, FlexGap, FlexJustify } from './lib/layout/flex';
+export {
+  Tooltip,
+  type TooltipPlacement,
+  type TooltipProps,
+} from './lib/overlays/tooltip';
+export {
+  VisuallyHidden,
+  type VisuallyHiddenProps,
+} from './lib/fundamentos/visually-hidden';
+export type {
+  FlexAlign,
+  FlexElement,
+  FlexGap,
+  FlexJustify,
+} from './lib/layout/flex';
 export type { ControlSize, Tone } from './lib/fundamentos/types';

@@ -1,0 +1,78 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as TableStories from './table.stories';
+
+<Meta of={TableStories} />
+
+# Table
+
+Tabla de datos de solo lectura: filas y columnas con encabezados, que se pueden ordenar por columna.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** datos con la misma estructura en cada fila que se comparan entre sí (facturas, pedidos, usuarios).
+- **No:**
+  - **Seleccionar filas, editar celdas o moverse celda a celda con flechas:** `DataGrid` (próximamente). `Table` no es interactiva más allá de ordenar y de los enlaces o botones de sus celdas.
+  - **Maquetar** (columnas de una página o de un formulario): [`Grid`](?path=/docs/layout-grid--docs) o [`Stack`](?path=/docs/layout-stack--docs).
+  - **Una lista simple** de una sola columna: una lista (`<ul>`) o [`Card`](?path=/docs/layout-card--docs).
+
+## Uso
+
+```tsx
+<Table
+  caption="Facturas de noviembre"
+  sortDescriptor={sort}
+  onSortChange={setSort}
+>
+  <TableHeader>
+    <TableRow>
+      <TableColumn>Factura</TableColumn>
+      <TableColumn id="cliente" sortable>
+        Cliente
+      </TableColumn>
+      <TableColumn id="total" sortable align="end">
+        Total
+      </TableColumn>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    {filas.map((fila) => (
+      <TableRow key={fila.id}>
+        <TableRowHeader>{fila.id}</TableRowHeader>
+        <TableCell>{fila.cliente}</TableCell>
+        <TableCell align="end">{fila.total}</TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+</Table>
+```
+
+- **Piezas:** `Table` (`<table>`), `TableHeader` (`<thead>`), `TableBody` (`<tbody>`), `TableFooter` (`<tfoot>`, para totales), `TableRow` (`<tr>`), `TableColumn` (encabezado de columna), `TableRowHeader` (encabezado de fila) y `TableCell` (celda).
+- **Nombre:** `caption` (visible, preferido) o `aria-label`. Es obligatorio.
+- **Ordenar:** marca las columnas con `id` y `sortable`, y pasa `sortDescriptor` (`{ column, direction }`) y `onSortChange`. La tabla **no ordena los datos**: avisa qué columna y dirección se pidieron, y la aplicación ordena las filas (en el cliente o pidiéndolas al servidor). La primera vez que se activa una columna ordena ascendente; la siguiente, descendente.
+- **`align`:** `end` para números y montos (además usa cifras del mismo ancho). Pon la misma en la columna y en sus celdas.
+- **`size`:** `sm` para tablas densas; `md` por defecto.
+- **Ancho:** las celdas de texto se parten en varias líneas; las de `align="end"` no. Para fechas o códigos cortos agrega `className="whitespace-nowrap"` a la celda. Si aun así no entra, la tabla se desplaza en horizontal (el `caption` queda fijo) dentro de una zona con scroll ([`ScrollArea`](?path=/docs/layout-scrollarea--docs)).
+- **Sin datos:** una fila con una sola celda (`colSpan` con el total de columnas) que explica por qué está vacía.
+
+### Hacer y evitar
+
+- **Hacer:** que la primera celda de cada fila sea un `TableRowHeader` cuando identifica la fila (número de factura, nombre).
+- **Hacer:** formatear números, montos y fechas con `Intl` según el idioma.
+- **Hacer:** estados con [`Badge`](?path=/docs/etiquetas-badge--docs) (color y texto), nunca solo con color.
+- **Evitar:** celdas combinadas complejas (`rowSpan` en varios niveles): son difíciles de seguir con lector de pantalla. Divide en varias tablas.
+- **Evitar:** más de 7 u 8 columnas; en pantallas angostas obliga a desplazarse mucho.
+
+## Accesibilidad
+
+Patrones [Table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) y [Sortable Table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/) de APG, con elementos nativos.
+
+- **Elementos nativos:** `<table>`, `<th scope="col">` y `<th scope="row">`. El lector de pantalla anuncia la fila y la columna de cada celda y permite recorrerlas con sus atajos de tabla. Por eso no tiene `role="grid"` ni navegación con flechas propia (eso es `DataGrid`).
+- **Nombre:** el `<caption>` nombra la tabla; con `aria-label`, ese texto.
+- **Ordenar:** el encabezado de una columna ordenable contiene un `<button>` con el texto de la columna. Solo la columna ordenada lleva `aria-sort="ascending"` o `"descending"`. Las flechas son decorativas.
+- **Desplazamiento:** la zona con scroll es una región con el nombre de la tabla y recibe el foco solo cuando desborda, para poder moverla con el teclado (WCAG 2.1.1).
+- **Área táctil:** los botones de orden miden al menos 24 px de alto.
+
+<Stories />
