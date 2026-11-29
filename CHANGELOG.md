@@ -1,3 +1,28 @@
+## 0.1.0-beta.2 (2026-11-29)
+
+### 🚀 Features
+
+- **components:** agrega NumberInput ([698767f](https://github.com/frantsiles/react-ui-kit/commit/698767f))
+- **components:** agrega ErrorSummary ([ee634c8](https://github.com/frantsiles/react-ui-kit/commit/ee634c8))
+- **components:** agrega ProgressBar y Meter ([5b019e4](https://github.com/frantsiles/react-ui-kit/commit/5b019e4))
+- **components:** agrega EmptyState ([045c004](https://github.com/frantsiles/react-ui-kit/commit/045c004))
+- **components:** agrega InputGroup ([548e311](https://github.com/frantsiles/react-ui-kit/commit/548e311))
+- **components:** agrega DateRangePicker ([37550e7](https://github.com/frantsiles/react-ui-kit/commit/37550e7))
+- **components:** agrega Slider y RangeSlider ([fb78da8](https://github.com/frantsiles/react-ui-kit/commit/fb78da8))
+- **components:** agrega ToggleButtonGroup ([53db2b7](https://github.com/frantsiles/react-ui-kit/commit/53db2b7))
+- **components:** agrega Stat ([5ce3ad8](https://github.com/frantsiles/react-ui-kit/commit/5ce3ad8))
+- **components:** agrega Toolbar ([c3e44cf](https://github.com/frantsiles/react-ui-kit/commit/c3e44cf))
+- **components:** agrega DescriptionList ([68c0022](https://github.com/frantsiles/react-ui-kit/commit/68c0022))
+- **components:** agrega Timeline ([a8faccd](https://github.com/frantsiles/react-ui-kit/commit/a8faccd))
+- **components:** agrega FilterChip ([f2f799a](https://github.com/frantsiles/react-ui-kit/commit/f2f799a))
+- **components:** agrega TimeField ([41db5c5](https://github.com/frantsiles/react-ui-kit/commit/41db5c5))
+- **icons:** agrega íconos de ajustes, notificaciones, filtro, inicio, salir, tema e idioma ([b85ca12](https://github.com/frantsiles/react-ui-kit/commit/b85ca12))
+
+### 🩹 Fixes
+
+- **components:** DatePicker recibe el foco por el id del Field ([149ad13](https://github.com/frantsiles/react-ui-kit/commit/149ad13))
+- **components:** barras de ProgressBar y Meter más altas ([b03c7d6](https://github.com/frantsiles/react-ui-kit/commit/b03c7d6))
+
 ## 0.1.0-beta.1 (2026-11-29)
 
 Sin cambios en los paquetes. Primera versión publicada desde el CI con trusted publishing (OIDC), sin tokens.
