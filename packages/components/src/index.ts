@@ -315,11 +315,11 @@ export {
 } from './lib/acciones/text';
 export { Textarea, type TextareaProps } from './lib/fundamentos/textarea';
 export {
-  ToggleButtonGroup,
-  ToggleButtonGroupItem,
-  type ToggleButtonGroupItemProps,
-  type ToggleButtonGroupProps,
-} from './lib/complementos/toggle-button-group';
+  Timeline,
+  TimelineItem,
+  type TimelineItemProps,
+  type TimelineProps,
+} from './lib/complementos/timeline';
 export {
   ToastRegion,
   toast,
@@ -327,6 +327,12 @@ export {
   type ToastRegionProps,
   type ToastTone,
 } from './lib/overlays/toast';
+export {
+  ToggleButtonGroup,
+  ToggleButtonGroupItem,
+  type ToggleButtonGroupItemProps,
+  type ToggleButtonGroupProps,
+} from './lib/complementos/toggle-button-group';
 export {
   Toolbar,
   ToolbarSeparator,
