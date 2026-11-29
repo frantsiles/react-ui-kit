@@ -165,7 +165,7 @@ Sale de armar pantallas reales con el kit publicado en la [demo](https://frantsi
 | Toolbar                                                              | Toolbar             | Button, ButtonGroup     | Media     | 🚧     |
 | DescriptionList                                                      | —                   | Text, Grid              | Media     | 🚧     |
 | Timeline / ActivityFeed                                              | —                   | Avatar, Text, Badge     | Baja      | 🚧     |
-| TimeField                                                            | Spinbutton          | Field (como DatePicker) | Baja      | ⏳     |
+| TimeField                                                            | Spinbutton          | Field (como DatePicker) | Baja      | 🚧     |
 | FilterChip                                                           | Button (toggle)     | Tag                     | Baja      | 🚧     |
 
 Descartado: PinInput/OTP. Un solo `Input` con `autoComplete="one-time-code"` es más accesible y el sistema autocompleta el código.

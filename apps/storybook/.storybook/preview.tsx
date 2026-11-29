@@ -154,6 +154,7 @@ const preview: Preview = {
             'Calendar',
             'DatePicker',
             'DateRangePicker',
+            'TimeField',
             'FileUpload',
           ],
           'Avisos',
