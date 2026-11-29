@@ -97,6 +97,7 @@ const preview: Preview = {
           'Texto',
           ['Text', 'Heading'],
           'Etiquetas',
+          ['Badge', 'Label', 'Tag', 'FilterChip'],
           'Inputs',
           [
             'Field',

@@ -134,6 +134,10 @@ export {
   type FileUploadProps,
 } from './lib/datos/file-upload';
 export {
+  FilterChip,
+  type FilterChipProps,
+} from './lib/complementos/filter-chip';
+export {
   Footer,
   FooterLink,
   FooterSection,
