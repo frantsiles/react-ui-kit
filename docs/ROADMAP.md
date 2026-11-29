@@ -156,7 +156,7 @@ Sale de armar pantallas reales con el kit publicado en la [demo](https://frantsi
 | ErrorSummary (resumen de errores con enlaces y foco)                 | —                   | Alert, Link             | Alta      | 🚧     |
 | ProgressBar y Meter                                                  | Meter               | Tokens                  | Alta      | ⏳     |
 | EmptyState                                                           | —                   | Heading, Text, Button   | Alta      | ⏳     |
-| Íconos: ajustes, notificaciones, filtro, inicio, salir, tema, idioma | —                   | Icon                    | Media     | ⏳     |
+| Íconos: ajustes, notificaciones, filtro, inicio, salir, tema, idioma | —                   | Icon                    | Media     | ✅     |
 | InputGroup (prefijo y sufijo de texto)                               | —                   | Input                   | Media     | ⏳     |
 | DateRangePicker                                                      | Date Picker Dialog  | Calendar, DatePicker    | Media     | ⏳     |
 | Slider / RangeSlider                                                 | Slider, Multi-Thumb | Field                   | Media     | ⏳     |
