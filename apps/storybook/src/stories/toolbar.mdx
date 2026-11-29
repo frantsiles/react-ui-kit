@@ -1,0 +1,60 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as ToolbarStories from './toolbar.stories';
+
+<Meta of={ToolbarStories} />
+
+# Toolbar
+
+Barra de herramientas: agrupa controles relacionados y los recorre con las flechas, con una sola parada de `Tab`.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** barras con varias acciones que se usan juntas: las acciones sobre una selección en una tabla, la barra de formato de un editor.
+- **No:**
+  - **Dos o tres botones sueltos** (Guardar, Cancelar): [`ButtonGroup`](?path=/docs/acciones-buttongroup--docs). Cada botón con su parada de `Tab` es más fácil de descubrir.
+  - **Un menú de acciones:** [`Menu`](?path=/docs/colecciones-menu--docs).
+  - **Navegación:** [`NavBar`](?path=/docs/navegación-navbar--docs) o [`Tabs`](?path=/docs/navegación-tabs--docs).
+
+## Uso
+
+```tsx
+<Toolbar aria-label="Acciones sobre la selección">
+  <Button size="sm" variant="outline">
+    Exportar
+  </Button>
+  <Button size="sm" variant="outline">
+    Editar
+  </Button>
+  <ToolbarSeparator />
+  <Button size="sm" variant="outline" tone="danger">
+    Eliminar
+  </Button>
+</Toolbar>
+```
+
+- **`aria-label` o `aria-labelledby`:** el nombre de la barra. Obligatorio si hay más de una en la página.
+- **Contenido:** `Button`, `IconButton`, `ToggleButtonGroup` y `ToolbarSeparator`.
+- **`orientation`:** `horizontal` (por defecto) o `vertical`. Cambia las flechas que la recorren.
+
+### Hacer y evitar
+
+- **Hacer:** agrupar con `ToolbarSeparator` las acciones relacionadas y dejar las destructivas al final.
+- **Evitar:** campos de texto dentro de la barra. Las flechas se usan para moverse en el texto, y la barra deja de funcionar como se espera.
+- **Evitar:** barras de una sola acción.
+
+## Accesibilidad
+
+Patrón [Toolbar](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) de APG. Lo implementa React Aria (`Toolbar`).
+
+- **Rol:** `toolbar` con su nombre y `aria-orientation`.
+- **Teclado:**
+  - `Tab` entra a la barra y sale de ella: es una sola parada.
+  - `←` `→` (o `↑` `↓` en vertical): mueven el foco entre los controles.
+  - `Enter` o `Espacio`: activan el control enfocado.
+- **Separadores:** `separator` con la orientación contraria a la barra.
+- **Botones de solo ícono:** `IconButton` les da nombre con `label`.
+
+<Stories />

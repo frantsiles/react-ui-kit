@@ -109,7 +109,7 @@ const preview: Preview = {
             'Textarea',
           ],
           'Acciones',
-          ['Button', 'IconButton', 'ButtonGroup', 'ToggleButtonGroup', 'Link'],
+          ['Button', 'IconButton', 'ButtonGroup', 'ToggleButtonGroup', 'Link', 'Toolbar'],
           'Selección',
           [
             'Checkbox',

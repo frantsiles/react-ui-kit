@@ -322,6 +322,12 @@ export {
   type ToastTone,
 } from './lib/overlays/toast';
 export {
+  Toolbar,
+  ToolbarSeparator,
+  type ToolbarProps,
+  type ToolbarSeparatorProps,
+} from './lib/complementos/toolbar';
+export {
   Tooltip,
   type TooltipPlacement,
   type TooltipProps,
