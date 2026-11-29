@@ -1,0 +1,60 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as ToggleButtonGroupStories from './toggle-button-group.stories';
+
+<Meta of={ToggleButtonGroupStories} />
+
+# ToggleButtonGroup
+
+Botones que quedan presionados. Con `single` es un control segmentado (lista / tarjetas); con `multiple`, un grupo de interruptores con forma de botón.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** cambiar cómo se ve algo que ya está en pantalla (vista, orden, unidad), o activar filtros rápidos junto a una lista.
+- **No:**
+  - **Elegir un dato de un formulario:** [`RadioGroup`](?path=/docs/selección-radiogroup--docs) o [`CheckboxGroup`](?path=/docs/selección-checkboxgroup--docs). Se entienden mejor y llevan etiqueta, ayuda y error.
+  - **Acciones** (guardar, borrar): [`ButtonGroup`](?path=/docs/acciones-buttongroup--docs) o `Toolbar`.
+  - **Cambiar de sección con contenido distinto:** [`Tabs`](?path=/docs/navegación-tabs--docs).
+  - **Un solo interruptor:** [`Switch`](?path=/docs/selección-switch--docs).
+
+## Uso
+
+```tsx
+<ToggleButtonGroup
+  aria-label="Vista"
+  value={[vista]}
+  onChange={([v]) => setVista(v)}
+>
+  <ToggleButtonGroupItem value="lista" icon={<IconMenu />}>
+    Lista
+  </ToggleButtonGroupItem>
+  <ToggleButtonGroupItem value="tarjetas" icon={<IconFile />}>
+    Tarjetas
+  </ToggleButtonGroupItem>
+</ToggleButtonGroup>
+```
+
+- **`aria-label` o `aria-labelledby`:** obligatorio. Es el nombre del grupo ("Vista", "Estado").
+- **`value` / `defaultValue` / `onChange`:** lista con los `value` de los botones elegidos, también con `single`.
+- **`allowEmpty`:** con `single` el grupo siempre tiene uno elegido; con `multiple` se pueden quitar todos. `allowEmpty` cambia eso.
+- **`ToggleButtonGroupItem`:** `value`, texto y un `icon` decorativo opcional. Para un botón de solo ícono, pasa `aria-label`.
+- **`size`, `orientation`, `disabled`:** para todo el grupo.
+
+### Hacer y evitar
+
+- **Hacer:** de dos a cinco opciones cortas.
+- **Hacer:** que el cambio se aplique al instante. Si hace falta confirmar, es un formulario.
+- **Evitar:** botones de solo ícono sin `aria-label`, o íconos que no se entienden sin texto.
+
+## Accesibilidad
+
+Lo implementa React Aria (`ToggleButtonGroup`).
+
+- **`single`:** sigue el patrón [Radio Group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) de APG. El grupo es un `radiogroup` y cada botón un `radio` con `aria-checked`. Es una sola parada de `Tab`; las flechas mueven el foco y `Espacio` o `Enter` eligen.
+- **`multiple`:** botones [de alternar](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (`aria-pressed`) dentro de un grupo nombrado, con flechas entre ellos.
+- **No solo color:** el elegido va con fondo pleno y texto en negrita.
+- **Íconos:** decorativos. El nombre lo da el texto o el `aria-label` del botón.
+
+<Stories />

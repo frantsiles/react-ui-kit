@@ -304,6 +304,12 @@ export {
 } from './lib/acciones/text';
 export { Textarea, type TextareaProps } from './lib/fundamentos/textarea';
 export {
+  ToggleButtonGroup,
+  ToggleButtonGroupItem,
+  type ToggleButtonGroupItemProps,
+  type ToggleButtonGroupProps,
+} from './lib/complementos/toggle-button-group';
+export {
   ToastRegion,
   toast,
   type ToastOptions,
