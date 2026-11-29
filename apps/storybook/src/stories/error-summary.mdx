@@ -1,0 +1,65 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as ErrorSummaryStories from './error-summary.stories';
+
+<Meta of={ErrorSummaryStories} />
+
+# ErrorSummary
+
+Resumen de errores al enviar un formulario. Muestra cuántos hay y un enlace a cada campo con error. Recibe el foco al aparecer.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** formularios con más de dos o tres campos, sobre todo largos o con scroll, cuando el envío falla por errores de validación.
+- **No:**
+  - **Un error que no es de un campo** (sin conexión, error del servidor): [`Alert`](?path=/docs/avisos-alert--docs) con `role="alert"`.
+  - **Validar mientras se escribe:** el error va en el `Field`. El resumen es para el momento del envío.
+  - **Formularios de uno o dos campos:** basta con el foco en el primer campo con error.
+
+## Uso
+
+```tsx
+const [errors, setErrors] = useState<ErrorSummaryItem[]>([]);
+const [attempt, setAttempt] = useState(0);
+
+<form
+  noValidate
+  onSubmit={(event) => {
+    event.preventDefault();
+    setErrors(validar(new FormData(event.currentTarget)));
+    setAttempt((n) => n + 1);
+  }}
+>
+  <ErrorSummary key={attempt} errors={errors} />
+  <Field id="correo" label="Correo" error={errorDe('correo')}>
+    <Input name="correo" type="email" />
+  </Field>
+  …
+</form>;
+```
+
+- **`errors`:** `{ fieldId, message }` por campo, en el orden en que aparecen. `fieldId` es el `id` del `Field`. Sin errores no muestra nada.
+- **El mismo mensaje en los dos lugares:** el resumen y el `Field` dicen lo mismo, para que se reconozca el error al llegar al campo.
+- **`key`:** cámbialo en cada envío para que vuelva a recibir el foco aunque ya estuviera a la vista.
+- **`title` / `description` / `headingLevel`:** el título por defecto es "Hay N errores en el formulario", con un `h2`.
+- **Funciona con cualquier campo del kit** que reciba el `id` del `Field`, incluido `DatePicker`.
+
+### Hacer y evitar
+
+- **Hacer:** ponerlo arriba del formulario, antes del primer campo.
+- **Hacer:** escribir mensajes que digan cómo corregir ("Escribe un correo como nombre@ejemplo.com"), no solo qué está mal.
+- **Evitar:** usar el resumen solo, sin el error en cada `Field`.
+- **Evitar:** `autoFocus={false}` en un formulario real. Sin el foco, quien usa lector de pantalla no se entera de que el envío falló.
+
+## Accesibilidad
+
+Sigue el [resumen de errores de GOV.UK](https://design-system.service.gov.uk/components/error-summary/). No hay un patrón APG para esto. Ayuda a cumplir WCAG 3.3.1 (identificación de errores) y 3.3.3 (sugerencias ante errores).
+
+- **Estructura:** un `group` nombrado por su título, que es un encabezado (`h2` por defecto), y una lista de enlaces.
+- **Foco:** al aparecer, el foco pasa al resumen (`tabIndex={-1}`), y el lector de pantalla lee el título y los errores. Con `Tab` se recorren los enlaces.
+- **Enlaces:** cada uno lleva el foco a su campo y deja la etiqueta a la vista. No cambian el hash de la URL, así que funcionan también con routers por hash. El `href="#id"` queda para abrirlo en otra pestaña o copiarlo.
+- **No solo color:** el borde rojo va con un ícono, un título con la cantidad y los mensajes.
+
+<Stories />

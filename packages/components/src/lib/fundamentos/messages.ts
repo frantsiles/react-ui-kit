@@ -44,6 +44,8 @@ export interface Messages {
   'datePicker.open': string;
   /** Botón para cerrar un `Dialog`. */
   'dialog.close': string;
+  /** Título de `ErrorSummary` con la cantidad de errores. */
+  'errorSummary.title': (count: number) => string;
   /** Texto del botón de `FileUpload`. */
   'fileUpload.choose': (multiple: boolean) => string;
   /** Texto junto al botón de `FileUpload` que invita a soltar archivos. */
@@ -134,6 +136,10 @@ const es: Messages = {
   'dataGrid.selection': 'Selección',
   'datePicker.open': 'Abrir calendario',
   'dialog.close': 'Cerrar',
+  'errorSummary.title': (count) =>
+    count === 1
+      ? 'Hay 1 error en el formulario'
+      : `Hay ${count} errores en el formulario`,
   'fileUpload.choose': (multiple) =>
     multiple ? 'Elegir archivos' : 'Elegir archivo',
   'fileUpload.drop': (multiple) =>
@@ -203,6 +209,10 @@ const en: Messages = {
   'dataGrid.selection': 'Selection',
   'datePicker.open': 'Open calendar',
   'dialog.close': 'Close',
+  'errorSummary.title': (count) =>
+    count === 1
+      ? 'There is 1 problem with the form'
+      : `There are ${count} problems with the form`,
   'fileUpload.choose': (multiple) =>
     multiple ? 'Choose files' : 'Choose file',
   'fileUpload.drop': (multiple) =>

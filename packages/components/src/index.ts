@@ -102,6 +102,11 @@ export {
   type ErrorMessageProps,
 } from './lib/fundamentos/error-message';
 export {
+  ErrorSummary,
+  type ErrorSummaryItem,
+  type ErrorSummaryProps,
+} from './lib/complementos/error-summary';
+export {
   Field,
   useFieldControl,
   useFieldLabelId,

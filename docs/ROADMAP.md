@@ -153,7 +153,7 @@ Sale de armar pantallas reales con el kit publicado en la [demo](https://frantsi
 | -------------------------------------------------------------------- | ------------------- | ----------------------- | --------- | ------ |
 | Corrección: `DatePicker` enfocable por el `id` del `Field`           | —                   | DatePicker              | Alta      | ✅     |
 | NumberInput (sumar/restar, mín./máx., formato del idioma)            | Spinbutton          | Field, IconButton       | Alta      | 🚧     |
-| ErrorSummary (resumen de errores con enlaces y foco)                 | —                   | Alert, Link             | Alta      | ⏳     |
+| ErrorSummary (resumen de errores con enlaces y foco)                 | —                   | Alert, Link             | Alta      | 🚧     |
 | ProgressBar y Meter                                                  | Meter               | Tokens                  | Alta      | ⏳     |
 | EmptyState                                                           | —                   | Heading, Text, Button   | Alta      | ⏳     |
 | Íconos: ajustes, notificaciones, filtro, inicio, salir, tema, idioma | —                   | Icon                    | Media     | ⏳     |
