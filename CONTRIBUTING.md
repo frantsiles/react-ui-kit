@@ -79,7 +79,7 @@ Lo que no es público vive en `src/lib/internal/` y no se exporta desde `index.t
 Las dependencias van en una sola dirección, y el lint lo verifica ([ADR 0007](docs/adr/0007-capas.md)):
 
 - **Entre paquetes:** `core` ← `icons` ← `components` ← apps, con etiquetas `layer:*` de Nx en cada `package.json`. Un proyecto nuevo necesita su etiqueta.
-- **Dentro de `components`:** una carpeta por fase de la hoja de ruta (`fundamentos`, `acciones`, `layout`, `overlays`, `colecciones`, `navegacion`, `shell`, `datos`). Un componente va en la carpeta de su fase y solo importa de su capa, de capas inferiores y de `internal/`. `internal/` no importa de ninguna capa.
+- **Dentro de `components`:** una carpeta por fase de la hoja de ruta (`fundamentos`, `acciones`, `layout`, `overlays`, `colecciones`, `navegacion`, `shell`, `datos`, `complementos`). Un componente va en la carpeta de su fase y solo importa de su capa, de capas inferiores y de `internal/`. `internal/` no importa de ninguna capa.
 - Dentro del paquete, los imports son relativos; nunca `@frantsiles/components`.
 
 Si un componente necesita algo de una capa superior, no lo resuelvas con un import: suele significar que la pieza compartida tiene que bajar de capa. Conversémoslo en el PR.

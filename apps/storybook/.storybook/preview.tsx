@@ -101,6 +101,7 @@ const preview: Preview = {
           [
             'Field',
             'Input',
+            'NumberInput',
             'NativeSelect',
             'PasswordInput',
             'SearchInput',
