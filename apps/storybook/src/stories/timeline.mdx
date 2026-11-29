@@ -1,0 +1,61 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as TimelineStories from './timeline.stories';
+
+<Meta of={TimelineStories} />
+
+# Timeline
+
+Historial de eventos en orden: quién hizo qué y cuándo. Para el historial de una ficha o el seguimiento de un pedido.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** la actividad de un registro (cambios, mensajes, archivos), el estado de un envío.
+- **No:**
+  - **Pasos de un proceso que la persona completa ahora:** [`Stepper`](?path=/docs/navegación-stepper--docs).
+  - **Muchos eventos para filtrar u ordenar:** [`Table`](?path=/docs/datos-table--docs) o [`DataGrid`](?path=/docs/datos-datagrid--docs).
+  - **Avisos nuevos que hay que leer:** notificaciones o [`Toast`](?path=/docs/overlays-toast--docs).
+
+## Uso
+
+```tsx
+<Timeline aria-label="Historial del cliente">
+  {eventos.map((e) => (
+    <TimelineItem
+      key={e.id}
+      title={e.titulo}
+      time={fechaHora(e.fecha)}
+      dateTime={e.fecha}
+      icon={iconoPorTipo[e.tipo]}
+    >
+      {e.detalle}
+    </TimelineItem>
+  ))}
+</Timeline>
+```
+
+- **`aria-label`:** nombra la lista si hay más de una o si no tiene un encabezado cerca.
+- **`TimelineItem`:**
+  - `title`: qué pasó, con quién lo hizo.
+  - `time`: cuándo, como se muestra. `dateTime` es la fecha ISO para `<time>`.
+  - `children`: un detalle opcional.
+  - `icon`: un ícono decorativo según el tipo de evento.
+  - `tone`: el color del marcador, de apoyo.
+
+### Hacer y evitar
+
+- **Hacer:** que el título se entienda solo: "Ana cambió el plan a Empresa", no "Cambio de plan".
+- **Hacer:** el mismo orden siempre, normalmente el más reciente arriba.
+- **Evitar:** el ícono o el color como única forma de saber qué pasó.
+
+## Accesibilidad
+
+No hay patrón APG: es HTML semántico.
+
+- **Lista ordenada:** un `<ol>` con un `<li>` por evento. Los lectores de pantalla anuncian cuántos hay y en qué posición se está.
+- **Fechas:** con `dateTime`, la fecha va en `<time>`, que las herramientas pueden leer en formato de máquina.
+- **Marcadores, íconos y línea:** son decorativos (`aria-hidden`). Todo lo dice el texto.
+
+<Stories />
