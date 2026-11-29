@@ -8,7 +8,7 @@ name: Publicar
 #   (publint, arethetypeswrong y una app de prueba). Sin permisos especiales.
 # - `publicar` sube exactamente esos .tgz. Corre en el entorno `npm`, que pide
 #   aprobación, y con OIDC: npm genera la procedencia (provenance) y, con
-#   trusted publishing configurado, no hace falta ningún token.
+#   trusted publishing (configurado en cada paquete de npmjs.com), sin tokens.
 # - Release marcado como pre-release (p. ej. v0.1.0-beta.0) → dist-tag `next`;
 #   si no, `latest`.
 
@@ -89,15 +89,8 @@ jobs:
       - name: Publicar en npm
         env:
           PRERELEASE: ${{ github.event.release.prerelease }}
-          # Solo para la primera publicación (los paquetes aún no existen y no
-          # se puede configurar trusted publishing). Después se borra el secret.
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -n "${NPM_TOKEN}" ]; then
-            echo "Usando NPM_TOKEN (primera publicación)"
-            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
-          fi
           dist_tag=latest
           if [ "${PRERELEASE}" = "true" ]; then dist_tag=next; fi
 
