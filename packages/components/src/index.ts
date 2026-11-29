@@ -84,6 +84,12 @@ export {
   type IsoDateRange,
 } from './lib/complementos/date-range-picker';
 export {
+  DescriptionList,
+  DescriptionListItem,
+  type DescriptionListItemProps,
+  type DescriptionListProps,
+} from './lib/complementos/description-list';
+export {
   Dialog,
   DialogBody,
   DialogFooter,

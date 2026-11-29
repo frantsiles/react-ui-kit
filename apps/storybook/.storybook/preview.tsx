@@ -160,7 +160,7 @@ const preview: Preview = {
           'Carga',
           ['Spinner', 'Skeleton', 'ProgressBar', 'Meter'],
           'Contenido',
-          ['Avatar', 'Divider', 'EmptyState', 'Stat'],
+          ['Avatar', 'Divider', 'EmptyState', 'Stat', 'DescriptionList'],
           'Decisiones de arquitectura',
         ],
       },

@@ -163,7 +163,7 @@ Sale de armar pantallas reales con el kit publicado en la [demo](https://frantsi
 | ToggleButtonGroup (control segmentado)                               | Button (toggle)     | ButtonGroup             | Media     | 🚧     |
 | Stat (indicador)                                                     | —                   | Card, Text, Badge       | Media     | 🚧     |
 | Toolbar                                                              | Toolbar             | Button, ButtonGroup     | Media     | 🚧     |
-| DescriptionList                                                      | —                   | Text, Grid              | Media     | ⏳     |
+| DescriptionList                                                      | —                   | Text, Grid              | Media     | 🚧     |
 | Timeline / ActivityFeed                                              | —                   | Avatar, Text, Badge     | Baja      | ⏳     |
 | TimeField                                                            | Spinbutton          | Field (como DatePicker) | Baja      | ⏳     |
 | FilterChip                                                           | Button (toggle)     | Tag                     | Baja      | ⏳     |
