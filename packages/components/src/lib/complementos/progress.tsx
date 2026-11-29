@@ -53,9 +53,9 @@ export interface MeterProps extends CommonProps {
 }
 
 const heightClasses: Record<BarSize, string> = {
-  sm: 'h-1',
-  md: 'h-2',
-  lg: 'h-3',
+  sm: 'h-1.5',
+  md: 'h-2.5',
+  lg: 'h-3.5',
 };
 
 /* Clases completas para que Tailwind las encuentre. */
