@@ -1,0 +1,51 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as InputGroupStories from './input-group.stories';
+
+<Meta of={InputGroupStories} />
+
+# InputGroup
+
+Pega un texto fijo antes o después de un campo: la moneda, el código del país, la unidad o el protocolo de una dirección.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** cuando el texto ayuda a escribir el valor y no forma parte de él: `₡`, `+506`, `kg`, `%`, `https://`.
+- **No:**
+  - **Un ícono:** `startIcon` / `endIcon` de [`Input`](?path=/docs/inputs-input--docs).
+  - **Un botón** (copiar, mostrar contraseña): `endAdornment` de `Input`.
+  - **Una moneda o unidad que `NumberInput` puede formatear:** `formatOptions` (`currency`, `unit`). `InputGroup` es para cuando el número se quiere limpio y la unidad aparte.
+  - **Información que cambia o es larga:** va en la descripción del `Field`.
+
+## Uso
+
+```tsx
+<Field label="Teléfono">
+  <InputGroup start="+506">
+    <Input type="tel" autoComplete="tel-national" />
+  </InputGroup>
+</Field>
+```
+
+- **Dentro de un `Field`, alrededor del control:** funciona con `Input`, `NumberInput`, `PasswordInput` y `DatePicker`. Toma `size` del `Field`.
+- **`start` / `end`:** texto corto. Uno de los dos, o los dos.
+- **El valor no lo incluye:** el formulario recibe solo lo que se escribió. Si el servidor necesita el prefijo, agrégalo al enviar.
+
+### Hacer y evitar
+
+- **Hacer:** textos cortos y conocidos, de una a cinco letras o símbolos.
+- **Hacer:** si el texto es importante para entender qué escribir, dilo también en la etiqueta o la ayuda ("Teléfono en Costa Rica").
+- **Evitar:** poner en el prefijo información que solo se entiende viéndolo.
+- **Evitar:** usarlo para decorar. Si no ayuda a escribir el valor, no va.
+
+## Accesibilidad
+
+No hay patrón APG: es texto junto a un campo.
+
+- **Se lee con el campo:** el texto de `start` y `end` se suma al `aria-describedby` del control, antes de la ayuda y el error. Un lector de pantalla dice, por ejemplo, "Teléfono, editar texto, +506, Ocho dígitos, sin guiones".
+- **No cambia el nombre:** el nombre sigue siendo la etiqueta, así el control por voz ("clic en Teléfono") funciona igual.
+- **Contraste:** el texto usa el color atenuado sobre el fondo atenuado, con contraste AA. No cambia con el campo deshabilitado: un texto suelto no tiene la excepción de contraste de los controles deshabilitados.
+
+<Stories />

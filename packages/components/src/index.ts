@@ -148,6 +148,10 @@ export { HelpText, type HelpTextProps } from './lib/fundamentos/help-text';
 export { IconButton, type IconButtonProps } from './lib/acciones/icon-button';
 export { Inline, type InlineProps } from './lib/layout/inline';
 export { Input, type InputProps } from './lib/fundamentos/input';
+export {
+  InputGroup,
+  type InputGroupProps,
+} from './lib/complementos/input-group';
 export { Label, type LabelProps } from './lib/fundamentos/label';
 export { Link, type LinkProps } from './lib/acciones/link';
 export {
