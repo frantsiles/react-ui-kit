@@ -157,7 +157,7 @@ Sale de armar pantallas reales con el kit publicado en la [demo](https://frantsi
 | ProgressBar y Meter                                                  | Meter               | Tokens                  | Alta      | 🚧     |
 | EmptyState                                                           | —                   | Heading, Text, Button   | Alta      | ⏳     |
 | Íconos: ajustes, notificaciones, filtro, inicio, salir, tema, idioma | —                   | Icon                    | Media     | ✅     |
-| InputGroup (prefijo y sufijo de texto)                               | —                   | Input                   | Media     | ⏳     |
+| InputGroup (prefijo y sufijo de texto)                               | —                   | Input                   | Media     | 🚧     |
 | DateRangePicker                                                      | Date Picker Dialog  | Calendar, DatePicker    | Media     | ⏳     |
 | Slider / RangeSlider                                                 | Slider, Multi-Thumb | Field                   | Media     | ⏳     |
 | ToggleButtonGroup (control segmentado)                               | Button (toggle)     | ButtonGroup             | Media     | ⏳     |

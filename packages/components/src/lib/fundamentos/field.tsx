@@ -18,6 +18,12 @@ interface FieldContextValue {
 
 const FieldContext = createContext<FieldContextValue | null>(null);
 
+/**
+ * ids de textos pegados al control (el prefijo y el sufijo de `InputGroup`)
+ * que el control suma a su `aria-describedby`, antes de la ayuda y el error.
+ */
+export const ControlAddonContext = createContext<string | undefined>(undefined);
+
 export interface FieldProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Etiqueta visible del campo. */
   label: ReactNode;
@@ -117,12 +123,13 @@ interface FieldControlInput {
  */
 export function useFieldControl<P extends FieldControlInput>(props: P) {
   const field = use(FieldContext);
+  const addonIds = use(ControlAddonContext);
   const { invalid, ...rest } = props;
   const isInvalid =
     invalid ?? (props['aria-invalid'] === true || props['aria-invalid'] === 'true' || field?.invalid === true);
 
   const describedBy =
-    [props['aria-describedby'], field?.descriptionId, field?.errorId]
+    [props['aria-describedby'], addonIds, field?.descriptionId, field?.errorId]
       .filter(Boolean)
       .join(' ') || undefined;
 
