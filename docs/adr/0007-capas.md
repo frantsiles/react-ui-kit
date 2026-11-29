@@ -43,6 +43,7 @@ packages/components/src/lib/
   navegacion/    Fase 5
   shell/         Fase 6
   datos/         Fase 7
+  complementos/  Fase 8: lo que pidió la demo (NumberInput…)
 ```
 
 `no-restricted-imports` y `no-restricted-syntax` (en `packages/components/eslint.config.mjs`) aplican estas reglas:

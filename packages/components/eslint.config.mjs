@@ -15,6 +15,7 @@ const layers = [
   'navegacion',
   'shell',
   'datos',
+  'complementos',
 ];
 
 /** Coincide con un import que entra a alguna de esas carpetas: '../overlays/popover'. */

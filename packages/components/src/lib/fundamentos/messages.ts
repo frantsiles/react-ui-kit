@@ -64,6 +64,10 @@ export interface Messages {
   'navBar.label': string;
   /** Botón de `NavBar` que muestra los enlaces en pantallas angostas. */
   'navBar.toggle': string;
+  /** Botón de `NumberInput` que resta `step`; se lee junto con la etiqueta del campo. */
+  'numberInput.decrement': string;
+  /** Botón de `NumberInput` que suma `step`; se lee junto con la etiqueta del campo. */
+  'numberInput.increment': string;
   /** Nombre de la región de `Pagination`. */
   'pagination.label': string;
   /** Botón de `Pagination` a la página siguiente. */
@@ -147,6 +151,8 @@ const es: Messages = {
   'link.newTab': '(se abre en una pestaña nueva)',
   'navBar.label': 'Principal',
   'navBar.toggle': 'Menú',
+  'numberInput.decrement': 'Disminuir',
+  'numberInput.increment': 'Aumentar',
   'pagination.label': 'Paginación',
   'pagination.next': 'Siguiente',
   'pagination.page': (page) => `Página ${page}`,
@@ -214,6 +220,8 @@ const en: Messages = {
   'link.newTab': '(opens in a new tab)',
   'navBar.label': 'Main',
   'navBar.toggle': 'Menu',
+  'numberInput.decrement': 'Decrease',
+  'numberInput.increment': 'Increase',
   'pagination.label': 'Pagination',
   'pagination.next': 'Next',
   'pagination.page': (page) => `Page ${page}`,

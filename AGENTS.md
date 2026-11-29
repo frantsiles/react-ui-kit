@@ -48,7 +48,7 @@ Un proyecto concreto: `pnpm exec nx run <proyecto>:<target>` (p. ej. `@frantsile
 
 Un componente nuevo incluye, en el mismo PR:
 
-- `packages/components/src/lib/<capa>/<nombre>.tsx` y `<nombre>.spec.tsx`, en la carpeta de su fase (`fundamentos`, `acciones`, `layout`, `overlays`, `colecciones`, `navegacion`, `shell`, `datos`) (rol y nombre, teclado, estados, `Field` si aplica, `toHaveNoAxeViolations`).
+- `packages/components/src/lib/<capa>/<nombre>.tsx` y `<nombre>.spec.tsx`, en la carpeta de su fase (`fundamentos`, `acciones`, `layout`, `overlays`, `colecciones`, `navegacion`, `shell`, `datos`, `complementos`) (rol y nombre, teclado, estados, `Field` si aplica, `toHaveNoAxeViolations`).
 - Export en `packages/components/src/index.ts` (orden alfabético).
 - `apps/storybook/src/stories/<nombre>.stories.tsx` y `<nombre>.mdx` (cuándo usarlo, hacer / evitar, accesibilidad).
 - Estado actualizado en `docs/ROADMAP.md`.

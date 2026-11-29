@@ -1,0 +1,62 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as NumberInputStories from './number-input.stories';
+
+<Meta of={NumberInputStories} />
+
+# NumberInput
+
+Campo numérico. Se escribe con el formato del idioma (1.234,50), o se suma y resta con las flechas del teclado o con sus botones.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** cantidades, montos, porcentajes, medidas. Cualquier número con el que se hacen cuentas.
+- **No:**
+  - **Números que en realidad son texto:** teléfono, cédula, código postal, tarjeta, código de un solo uso. Usa [`Input`](?path=/docs/inputs-input--docs) con `inputMode="numeric"` y el `autoComplete` que corresponda. Ahí no tiene sentido sumar, y los ceros a la izquierda importan.
+  - **Pocos valores fijos** (1, 2, 3 o 4 personas): `NativeSelect` o `RadioGroup`.
+
+## Uso
+
+```tsx
+<Field label="Monto" error={error}>
+  <NumberInput
+    name="monto"
+    value={monto}
+    onChange={setMonto}
+    min={0}
+    step={1000}
+    formatOptions={{ style: 'currency', currency: 'CRC' }}
+  />
+</Field>
+```
+
+- **Dentro de un `Field`:** toma de él la etiqueta, la descripción, el error, `required`, `disabled` y `size`, igual que `Input`.
+- **`value` / `onChange`:** números, o `null` si el campo está vacío. `onChange` se llama al confirmar el valor (al salir del campo, con `Enter`, con las flechas o con los botones), ya ajustado a `min`, `max` y `step`. No se llama con cada tecla.
+- **`formatOptions`:** las de [`Intl.NumberFormat`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat), en el idioma de [`LocaleProvider`](?path=/docs/guías-idioma-y-rtl--docs). Moneda, porcentaje (el valor va de 0 a 1), unidades y decimales.
+- **`name`:** envía el número sin formato (`1500.5`) con el `<form>`.
+- **`hideStepper`:** quita los botones. Las flechas del teclado siguen funcionando.
+
+### Hacer y evitar
+
+- **Hacer:** poner la unidad en el formato (`style: 'unit'`, `currency`) o en la etiqueta ("Peso en kg"). Así se lee con el campo.
+- **Hacer:** validar también en el servidor. `min` y `max` ayudan a quien completa el formulario, pero no protegen los datos.
+- **Evitar:** `NumberInput` para números de identificación (ver arriba).
+- **Evitar:** un `step` que obligue a muchos clics para llegar al valor. Escribir siempre tiene que funcionar.
+
+## Accesibilidad
+
+Comportamiento del patrón [Spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) de APG. Lo implementa React Aria (`NumberField`).
+
+- **Campo:** un `<input>` de texto nombrado con la etiqueta del `Field`, con su descripción y su error. React Aria no usa el rol `spinbutton` en el `<input>` porque los lectores de pantalla lo anuncian mal al escribir. Sí anuncia el valor nuevo al cambiar con flechas o botones.
+- **Teclado:**
+  - Números, separador decimal y signo: escriben el valor, según el idioma.
+  - `↑` `↓`: suman o restan `step`.
+  - `Inicio` `Fin`: van a `min` y `max`, si los hay.
+- **Botones:** "Aumentar" y "Disminuir" junto con la etiqueta del campo. Quedan fuera del orden de `Tab`, porque las flechas hacen lo mismo. Se deshabilitan al llegar a `min` o `max`. Los nombres se cambian con `incrementLabel` y `decrementLabel`, o en `LocaleProvider`.
+- **Área táctil:** los botones miden 28 px.
+- **Móvil:** muestra el teclado numérico (`inputMode` según los decimales y el signo que admite).
+- **Errores:** con `error` en el `Field`, el campo lleva `aria-invalid` y el mensaje en `aria-describedby`.
+
+<Stories />
