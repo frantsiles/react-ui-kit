@@ -143,7 +143,7 @@ En móvil, el SideNav pasa a Drawer y el NavBar se colapsa en un botón de menú
 | DataGrid (selección, edición, teclado por celdas, virtualización) | Grid                  | 🚧     |
 | Tree                                                              | Tree View             | 🚧     |
 | Calendar / DatePicker                                             | Date Picker Dialog    | 🚧     |
-| FileUpload                                                        | —                     | ⏳     |
+| FileUpload                                                        | —                     | 🚧     |
 
 ## Cómo se actualiza
 

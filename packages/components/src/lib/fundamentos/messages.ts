@@ -44,6 +44,14 @@ export interface Messages {
   'datePicker.open': string;
   /** Botón para cerrar un `Dialog`. */
   'dialog.close': string;
+  /** Texto del botón de `FileUpload`. */
+  'fileUpload.choose': (multiple: boolean) => string;
+  /** Texto junto al botón de `FileUpload` que invita a soltar archivos. */
+  'fileUpload.drop': (multiple: boolean) => string;
+  /** Botón para quitar un archivo de `FileUpload`, con su nombre. */
+  'fileUpload.remove': (name: string) => string;
+  /** Aviso (oculto) de `FileUpload` al cambiar los archivos elegidos. */
+  'fileUpload.selected': (count: number) => string;
   /** Nombre de la navegación de `Footer`. */
   'footer.label': string;
   /** Etiqueta del campo opcional en `Label` / `Field`. */
@@ -122,6 +130,17 @@ const es: Messages = {
   'dataGrid.selection': 'Selección',
   'datePicker.open': 'Abrir calendario',
   'dialog.close': 'Cerrar',
+  'fileUpload.choose': (multiple) =>
+    multiple ? 'Elegir archivos' : 'Elegir archivo',
+  'fileUpload.drop': (multiple) =>
+    multiple ? 'o arrástralos aquí' : 'o arrástralo aquí',
+  'fileUpload.remove': (name) => `Quitar ${name}`,
+  'fileUpload.selected': (count) =>
+    count === 0
+      ? 'Ningún archivo elegido'
+      : count === 1
+        ? '1 archivo elegido'
+        : `${count} archivos elegidos`,
   'footer.label': 'Pie de página',
   'label.optional': '(opcional)',
   'listBox.empty': 'Sin opciones',
@@ -178,6 +197,17 @@ const en: Messages = {
   'dataGrid.selection': 'Selection',
   'datePicker.open': 'Open calendar',
   'dialog.close': 'Close',
+  'fileUpload.choose': (multiple) =>
+    multiple ? 'Choose files' : 'Choose file',
+  'fileUpload.drop': (multiple) =>
+    multiple ? 'or drop them here' : 'or drop it here',
+  'fileUpload.remove': (name) => `Remove ${name}`,
+  'fileUpload.selected': (count) =>
+    count === 0
+      ? 'No files chosen'
+      : count === 1
+        ? '1 file chosen'
+        : `${count} files chosen`,
   'footer.label': 'Footer',
   'label.optional': '(optional)',
   'listBox.empty': 'No options',
