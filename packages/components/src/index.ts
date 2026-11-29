@@ -248,6 +248,13 @@ export {
   type SkeletonProps,
   type SkeletonShape,
 } from './lib/acciones/skeleton';
+export {
+  RangeSlider,
+  Slider,
+  type RangeSliderProps,
+  type SliderProps,
+  type SliderRange,
+} from './lib/complementos/slider';
 export { Spinner, type SpinnerProps } from './lib/acciones/spinner';
 export { Stack, type StackProps } from './lib/layout/stack';
 export {

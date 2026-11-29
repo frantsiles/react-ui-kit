@@ -1,0 +1,61 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as SliderStories from './slider.stories';
+
+<Meta of={SliderStories} />
+
+# Slider
+
+Control deslizante para elegir un valor dentro de un rango, arrastrando una manija o con las flechas.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** valores aproximados donde importa más la posición que el número exacto: volumen, distancia, brillo.
+- **No:**
+  - **Un número exacto** (una cantidad, un monto): [`NumberInput`](?path=/docs/inputs-numberinput--docs). Arrastrar hasta un valor preciso es difícil, sobre todo con el dedo o con temblor en la mano.
+  - **Un mínimo y un máximo:** [`RangeSlider`](?path=/docs/selección-rangeslider--docs).
+  - **Pocas opciones con nombre** (bajo, medio, alto): `RadioGroup`.
+
+## Uso
+
+```tsx
+<Slider
+  label="Distancia máxima"
+  name="distancia"
+  value={km}
+  onChange={setKm}
+  min={5}
+  max={50}
+  step={5}
+  formatOptions={{ style: 'unit', unit: 'kilometer' }}
+/>
+```
+
+- **`label`:** etiqueta visible. No va dentro de un `Field`, porque tiene su propia etiqueta.
+- **`min`, `max`, `step`:** por defecto 0, 100 y 1.
+- **`formatOptions`:** el formato del valor, con `Intl.NumberFormat` en el idioma de `LocaleProvider`. Lo usan el texto visible y el lector de pantalla.
+- **`onChange` / `onChangeEnd`:** `onChange` con cada cambio mientras se arrastra; `onChangeEnd` al soltar. Para buscar o guardar, usa `onChangeEnd`.
+- **`name`:** envía el valor con el `<form>`.
+
+### Hacer y evitar
+
+- **Hacer:** mostrar el valor (`showValue`, activado por defecto).
+- **Hacer:** si el valor exacto importa, ofrecer también un `NumberInput`.
+- **Evitar:** rangos con muchísimos pasos. Con el teclado se recorren de a uno.
+
+## Accesibilidad
+
+Patrón [Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/) de APG. Lo implementa React Aria (`Slider`), sobre un `<input type="range">` oculto.
+
+- **Rol y nombre:** la manija es un `slider` nombrado con la etiqueta, con `aria-valuetext` en el formato del idioma. El valor visible está oculto para el lector, que ya lo lee en la manija.
+- **Teclado:**
+  - `←` `↓` / `→` `↑`: restan o suman `step`.
+  - `Re Pág` / `Av Pág`: cambian de a más.
+  - `Inicio` / `Fin`: van a `min` y `max`.
+- **Puntero:** se arrastra la manija o se hace clic en cualquier punto de la franja.
+- **Área táctil:** la manija mide 24 px, y la franja responde al clic en todo su alto.
+- **Contraste:** la franja tiene borde y la manija, borde de 2 px (WCAG 1.4.11).
+
+<Stories />
