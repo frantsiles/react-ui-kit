@@ -85,6 +85,13 @@
     }
   ],
   "targetDefaults": {
+    "build-storybook": {
+      "inputs": [
+        "default",
+        "^production",
+        { "externalDependencies": ["storybook"] }
+      ]
+    },
     "test": {
       "dependsOn": ["^build"]
     }
