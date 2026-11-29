@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { cn } from '@my-ui/core';
-import { IconCircleAlert } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconCircleAlert } from '@frantsiles/icons';
 
 export type ErrorMessageProps = ComponentProps<'p'>;
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Field, Input } from '@my-ui/components';
+import { Field, Input } from '@frantsiles/components';
 
 const meta = {
   title: 'Inputs/Field',

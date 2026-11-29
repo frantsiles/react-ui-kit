@@ -1,6 +1,23 @@
 {
-  "name": "@my-ui/core",
+  "name": "@frantsiles/core",
   "version": "0.0.1",
+  "description": "Tokens de diseño, temas y utilidades de accesibilidad del UI kit @frantsiles.",
+  "keywords": [
+    "design-tokens",
+    "tailwindcss",
+    "theme",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "homepage": "https://frantsiles.github.io/react-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frantsiles/react-ui-kit.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/frantsiles/react-ui-kit/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -34,5 +51,18 @@
     "tags": [
       "layer:core"
     ]
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./styles/*": "./src/styles/*"
+    }
   }
 }

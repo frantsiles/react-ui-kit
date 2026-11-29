@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { useLocale } from '../fundamentos/locale-provider';
 import type { ControlSize } from '../fundamentos/types';
 

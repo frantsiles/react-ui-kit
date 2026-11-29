@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { Heading, type HeadingLevel } from '../acciones/heading';
 
 export interface PageHeaderProps extends Omit<

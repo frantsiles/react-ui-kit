@@ -1,6 +1,6 @@
 import { Children, createContext, use, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@my-ui/core';
-import { IconChevronRight } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconChevronRight } from '@frantsiles/icons';
 import { Link } from '../acciones/link';
 import { useMessages } from '../fundamentos/locale-provider';
 

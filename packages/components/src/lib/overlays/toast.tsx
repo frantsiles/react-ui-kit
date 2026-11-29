@@ -6,8 +6,8 @@ import {
   UNSTABLE_ToastQueue as AriaToastQueue,
   UNSTABLE_ToastRegion as AriaToastRegion,
 } from 'react-aria-components';
-import { cn, focusRing } from '@my-ui/core';
-import { IconCircleAlert, IconCircleCheck, IconInfo, IconTriangleAlert, IconX } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconCircleAlert, IconCircleCheck, IconInfo, IconTriangleAlert, IconX } from '@frantsiles/icons';
 import { Button } from '../acciones/button';
 import { IconButton } from '../acciones/icon-button';
 import { useMessages } from '../fundamentos/locale-provider';

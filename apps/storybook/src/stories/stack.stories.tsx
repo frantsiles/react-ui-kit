@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { Alert, Button, Field, Heading, Inline, Input, Stack, Text } from '@my-ui/components';
+import { Alert, Button, Field, Heading, Inline, Input, Stack, Text } from '@frantsiles/components';
 
 const gaps = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 

@@ -1,0 +1,6 @@
+/* La misma configuración que indica el README de @frantsiles/components */
+@import "tailwindcss";
+@import "@frantsiles/core/styles/tokens.css";
+@import "@frantsiles/core/styles/theme.css";
+
+@source "../node_modules/@frantsiles";

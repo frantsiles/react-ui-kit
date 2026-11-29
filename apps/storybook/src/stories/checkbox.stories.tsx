@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { Button, Checkbox } from '@my-ui/components';
+import { Button, Checkbox } from '@frantsiles/components';
 
 const meta = {
   title: 'Selección/Checkbox',

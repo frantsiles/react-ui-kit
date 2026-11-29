@@ -1,12 +1,12 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import {
   IconCircleAlert,
   IconCircleCheck,
   IconInfo,
   IconTriangleAlert,
   IconX,
-} from '@my-ui/icons';
+} from '@frantsiles/icons';
 import { useMessages } from '../fundamentos/locale-provider';
 import type { Tone } from '../fundamentos/types';
 import { VisuallyHidden } from '../fundamentos/visually-hidden';

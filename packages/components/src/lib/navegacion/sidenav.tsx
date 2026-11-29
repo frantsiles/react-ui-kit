@@ -8,8 +8,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import { cn, focusRing } from '@my-ui/core';
-import { IconChevronDown } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconChevronDown } from '@frantsiles/icons';
 import { useMessages } from '../fundamentos/locale-provider';
 import { mergeRefs } from '../internal/merge-refs';
 

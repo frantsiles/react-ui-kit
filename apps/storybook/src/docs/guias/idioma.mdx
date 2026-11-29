@@ -14,7 +14,7 @@ El tercer bloque usa un idioma que el kit no trae (árabe) con sus propios texto
 ## Uso
 
 ```tsx
-import { LocaleProvider, useLocale } from '@my-ui/components';
+import { LocaleProvider, useLocale } from '@frantsiles/components';
 
 function Root({ children }) {
   return <LocaleProvider locale="en">{children}</LocaleProvider>;
@@ -48,7 +48,7 @@ Primero se busca la etiqueta exacta (`es-CR`), luego el idioma (`es`) y, si no h
 `messages` reemplaza textos uno por uno; el resto sale del idioma. Sirve para cambiar un texto puntual o para traducir a un idioma que el kit no trae (el tipo `Messages` lista todas las claves):
 
 ```tsx
-import type { Messages } from '@my-ui/components';
+import type { Messages } from '@frantsiles/components';
 
 const fr: Messages = {
   'label.optional': '(facultatif)',

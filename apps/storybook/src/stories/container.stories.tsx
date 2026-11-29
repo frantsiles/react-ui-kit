@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { Container, Grid, Heading, Stack, Text } from '@my-ui/components';
+import { Container, Grid, Heading, Stack, Text } from '@frantsiles/components';
 
 const meta = {
   title: 'Layout/Container',

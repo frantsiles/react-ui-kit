@@ -1,5 +1,5 @@
 import type { CSSProperties, ComponentProps, ElementType, Ref } from 'react';
-import { cn, type containerSizes } from '@my-ui/core';
+import { cn, type containerSizes } from '@frantsiles/core';
 import { gapClasses, listRole, type FlexElement, type FlexGap } from './flex';
 
 export type GridColumns = 1 | 2 | 3 | 4 | 5 | 6;

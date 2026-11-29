@@ -12,6 +12,6 @@ function isProduction(): boolean {
 /** Aviso solo en desarrollo; el bundler del consumidor lo elimina en producción. */
 export function devWarning(condition: boolean, message: string): void {
   if (condition && !isProduction()) {
-    console.warn(`[@my-ui/components] ${message}`);
+    console.warn(`[@frantsiles/components] ${message}`);
   }
 }

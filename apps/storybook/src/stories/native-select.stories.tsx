@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { Button, Field, NativeSelect } from '@my-ui/components';
+import { Button, Field, NativeSelect } from '@frantsiles/components';
 
 const countries = (
   <>

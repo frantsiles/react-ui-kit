@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 
 export interface InlineIconButtonProps extends ComponentProps<'button'> {
   /** Nombre accesible obligatorio: el botón solo muestra un ícono. */

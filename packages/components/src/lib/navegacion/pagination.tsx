@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { cn, focusRing } from '@my-ui/core';
-import { IconChevronLeft, IconChevronRight } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconChevronLeft, IconChevronRight } from '@frantsiles/icons';
 import { useMessages } from '../fundamentos/locale-provider';
 
 export interface PaginationProps extends Omit<ComponentProps<'nav'>, 'children' | 'onChange'> {

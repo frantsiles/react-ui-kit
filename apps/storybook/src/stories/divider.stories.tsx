@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { Button, Divider } from '@my-ui/components';
+import { Button, Divider } from '@frantsiles/components';
 
 const meta = {
   title: 'Contenido/Divider',

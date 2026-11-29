@@ -7,7 +7,7 @@ import {
   Stack,
   type FileRejection,
   type FileUploadProps,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 
 /** Archivos de ejemplo con tamaño y fecha fijos: las capturas no cambian. */
 function sample(name: string, type: string, size: number) {

@@ -9,7 +9,9 @@
     "build-storybook": "nx run @my-ui-library/storybook:build-storybook",
     "lint": "nx run-many -t lint",
     "test": "nx run-many -t test",
-    "typecheck": "nx run-many -t typecheck --projects=@my-ui/core,@my-ui/icons,@my-ui/components,@my-ui-library/storybook"
+    "typecheck": "nx run-many -t typecheck --projects=@frantsiles/core,@frantsiles/icons,@frantsiles/components,@my-ui-library/storybook",
+    "release:prepare": "nx release --skip-publish",
+    "release:check": "node tools/release/check-packages.mjs"
   },
   "private": true,
   "dependencies": {
@@ -20,6 +22,7 @@
     "tailwind-merge": "^3.7.1"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
     "@eslint/js": "^9.39.5",
     "@nx/cypress": "^22.7.12",
     "@nx/eslint": "^22.7.12",
@@ -68,6 +71,7 @@
     "playwright": "^1.65.1",
     "postcss": "^8.5.34",
     "prettier": "^3.10.1",
+    "publint": "0.3.25",
     "remark-gfm": "4.0.1",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.3.5",

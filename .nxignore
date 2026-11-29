@@ -1,0 +1,2 @@
+# App de prueba de los paquetes publicados: se instala aparte, no es un proyecto del monorepo
+tools/smoke-app

@@ -12,6 +12,10 @@ export default defineConfig(() => ({
     dts({
       entryRoot: 'src',
       tsconfigPath: path.join(__dirname, 'tsconfig.lib.json'),
+      // Un solo index.d.ts: sin imports internos sin extensión (fallan con
+      // moduleResolution node16) y sin rutas al código de otros paquetes
+      rollupTypes: true,
+      aliasesExclude: [/^@frantsiles\//],
     }),
   ],
   // Uncomment this if you are using workers.
@@ -30,7 +34,7 @@ export default defineConfig(() => ({
     lib: {
       // Could also be a dictionary or array of multiple entry points.
       entry: 'src/index.ts',
-      name: '@my-ui/icons',
+      name: '@frantsiles/icons',
       fileName: 'index',
       // Change this to the formats you want to support.
       // Don't forget to update your package.json as well.

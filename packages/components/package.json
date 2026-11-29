@@ -1,6 +1,26 @@
 {
-  "name": "@my-ui/components",
+  "name": "@frantsiles/components",
   "version": "0.0.1",
+  "description": "Componentes de React 19 accesibles (WCAG 2.2 AA) sobre React Aria y Tailwind CSS v4.",
+  "keywords": [
+    "react",
+    "ui-kit",
+    "components",
+    "accessibility",
+    "wcag",
+    "react-aria",
+    "tailwindcss"
+  ],
+  "license": "MIT",
+  "homepage": "https://frantsiles.github.io/react-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frantsiles/react-ui-kit.git",
+    "directory": "packages/components"
+  },
+  "bugs": {
+    "url": "https://github.com/frantsiles/react-ui-kit/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -20,9 +40,9 @@
   ],
   "sideEffects": false,
   "dependencies": {
+    "@frantsiles/core": "workspace:*",
+    "@frantsiles/icons": "workspace:*",
     "@internationalized/date": "3.12.4",
-    "@my-ui/core": "workspace:*",
-    "@my-ui/icons": "workspace:*",
     "react-aria-components": "1.22.1"
   },
   "peerDependencies": {
@@ -33,5 +53,17 @@
     "tags": [
       "layer:components"
     ]
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      }
+    }
   }
 }

@@ -9,9 +9,9 @@ import {
   MenuTrigger,
   NavBarLink,
   NavBarMenu,
-} from '@my-ui/components';
-import { cn, focusRing } from '@my-ui/core';
-import { IconSearch, IconUser } from '@my-ui/icons';
+} from '@frantsiles/components';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconSearch, IconUser } from '@frantsiles/icons';
 
 function Brand() {
   return (

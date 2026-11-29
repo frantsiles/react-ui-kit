@@ -7,8 +7,8 @@ import {
   Tree,
   TreeItem,
   type TreeProps,
-} from '@my-ui/components';
-import { IconFile, IconFolder } from '@my-ui/icons';
+} from '@frantsiles/components';
+import { IconFile, IconFolder } from '@frantsiles/icons';
 
 const folder = <IconFolder />;
 const file = <IconFile />;

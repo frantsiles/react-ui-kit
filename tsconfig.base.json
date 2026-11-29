@@ -22,10 +22,10 @@
     "customConditions": ["development"],
     "baseUrl": ".",
     "paths": {
-      "@my-ui/core": ["packages/core/src/index.ts"],
-      "@my-ui/components": ["packages/components/src/index.ts"],
-      "@my-ui/icons": ["packages/icons/src/index.ts"],
-      "@my-ui/tokens": ["packages/tokens/src/index.ts"]
+      "@frantsiles/core": ["packages/core/src/index.ts"],
+      "@frantsiles/components": ["packages/components/src/index.ts"],
+      "@frantsiles/icons": ["packages/icons/src/index.ts"],
+      "@frantsiles/tokens": ["packages/tokens/src/index.ts"]
     }
   }
 }

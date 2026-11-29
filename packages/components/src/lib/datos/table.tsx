@@ -5,8 +5,8 @@ import {
   type ComponentProps,
   type ReactNode,
 } from 'react';
-import { cn, focusRing } from '@my-ui/core';
-import { IconArrowDown, IconArrowUp, IconArrowUpDown } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconArrowDown, IconArrowUp, IconArrowUpDown } from '@frantsiles/icons';
 import type { ControlSize as Size } from '../fundamentos/types';
 import { devWarning } from '../internal/dev-warning';
 import { ScrollArea } from '../layout/scroll-area';

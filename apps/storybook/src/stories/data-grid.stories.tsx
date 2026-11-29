@@ -13,7 +13,7 @@ import {
   Text,
   type DataGridProps,
   type SortDescriptor,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 
 type Status = 'Pagada' | 'Pendiente' | 'Vencida';
 interface Invoice {

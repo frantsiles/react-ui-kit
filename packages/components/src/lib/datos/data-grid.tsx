@@ -26,13 +26,13 @@ import {
   type Selection,
   type SortDescriptor as AriaSortDescriptor,
 } from 'react-aria-components';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import {
   IconArrowDown,
   IconArrowUp,
   IconArrowUpDown,
   IconPencil,
-} from '@my-ui/icons';
+} from '@frantsiles/icons';
 import { Button } from '../acciones/button';
 import { Field } from '../fundamentos/field';
 import { Input } from '../fundamentos/input';

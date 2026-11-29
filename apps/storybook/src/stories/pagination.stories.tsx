@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
-import { Pagination } from '@my-ui/components';
+import { Pagination } from '@frantsiles/components';
 
 const meta = {
   title: 'Navegación/Pagination',

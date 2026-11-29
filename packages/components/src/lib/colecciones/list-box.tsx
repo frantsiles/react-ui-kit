@@ -6,8 +6,8 @@ import {
   ListBoxSection as AriaListBoxSection,
   type Selection,
 } from 'react-aria-components';
-import { cn, focusRing } from '@my-ui/core';
-import { IconCheck } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconCheck } from '@frantsiles/icons';
 import { useMessages } from '../fundamentos/locale-provider';
 import type { ControlSize } from '../fundamentos/types';
 import { mergeRefs } from '../internal/merge-refs';

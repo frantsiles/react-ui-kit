@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Unstyled } from '@storybook/addon-docs/blocks';
-import { IconCheck, IconX } from '@my-ui/icons';
+import { IconCheck, IconX } from '@frantsiles/icons';
 
 interface PanelProps {
   children: ReactNode;

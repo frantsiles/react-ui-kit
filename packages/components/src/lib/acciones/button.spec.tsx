@@ -1,7 +1,7 @@
 import { createRef, type FormEvent } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { IconCheck, IconX } from '@my-ui/icons';
+import { IconCheck, IconX } from '@frantsiles/icons';
 import { Button } from './button';
 import { ButtonGroup } from './button-group';
 import { IconButton } from './icon-button';

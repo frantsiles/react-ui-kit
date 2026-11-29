@@ -1,5 +1,5 @@
 import type { ComponentProps, Ref } from 'react';
-import { cn, type FontWeight } from '@my-ui/core';
+import { cn, type FontWeight } from '@frantsiles/core';
 import type { Tone } from '../fundamentos/types';
 
 export type TextVariant = 'caption' | 'body-sm' | 'body' | 'body-lg' | 'label';

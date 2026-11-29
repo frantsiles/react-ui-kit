@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Button, ButtonGroup, IconButton } from '@my-ui/components';
-import { IconCopy, IconMinus, IconPencil, IconPlus, IconTrash } from '@my-ui/icons';
+import { Button, ButtonGroup, IconButton } from '@frantsiles/components';
+import { IconCopy, IconMinus, IconPencil, IconPlus, IconTrash } from '@frantsiles/icons';
 
 const meta = {
   title: 'Acciones/ButtonGroup',

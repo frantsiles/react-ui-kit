@@ -1,6 +1,6 @@
 import { useId, type ReactNode, type Ref } from 'react';
 import { Dialog as AriaDialog, Popover as AriaPopover } from 'react-aria-components';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 import { Heading, type HeadingLevel } from '../acciones/heading';
 import { OverlayTrigger, type OverlayTriggerProps } from '../internal/overlay-trigger';
 

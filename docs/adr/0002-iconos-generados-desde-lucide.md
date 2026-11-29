@@ -9,7 +9,7 @@ El kit necesita íconos con un comportamiento accesible uniforme (decorativos po
 
 ## Decisión
 
-- Componente propio `createIcon` en `@my-ui/icons`, con la API y las reglas de accesibilidad del kit.
+- Componente propio `createIcon` en `@frantsiles/icons`, con la API y las reglas de accesibilidad del kit.
 - Los trazos salen de **`lucide-static`** (licencia ISC) mediante `scripts/generate-icons.mjs`, que genera `src/generated/icons.ts`. El archivo generado se versiona.
 - Solo se incluyen los íconos listados en el script: el set crece de forma deliberada.
 - Los SVG se guardan como **datos** y se dibujan con React. Nunca con `dangerouslySetInnerHTML`.

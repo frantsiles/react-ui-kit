@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { cn, focusRing } from '@my-ui/core';
-import { IconChevronDown } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconChevronDown } from '@frantsiles/icons';
 import { useFieldControl } from '../fundamentos/field';
 import { controlSizeClasses, fieldBoxClasses } from '../fundamentos/field-styles';
 import type { ControlSize } from '../fundamentos/types';

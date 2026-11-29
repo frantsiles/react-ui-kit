@@ -5,7 +5,7 @@ import {
   ComboBoxValue as AriaComboBoxValue,
   type Key,
 } from 'react-aria-components';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { useFieldControl, useFieldLabelId } from '../fundamentos/field';
 import { useMessages } from '../fundamentos/locale-provider';
 import { Tag } from '../fundamentos/tag';

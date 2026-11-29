@@ -12,7 +12,7 @@ import {
   Stack,
   Text,
   type DialogSize,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 
 /** Args de las historias (las props de Dialog son una unión: título o aria-label). */
 interface StoryArgs {

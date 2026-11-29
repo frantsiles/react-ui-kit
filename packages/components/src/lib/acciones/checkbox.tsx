@@ -7,8 +7,8 @@ import {
   type ComponentProps,
   type ReactNode,
 } from 'react';
-import { cn } from '@my-ui/core';
-import { IconCheck, IconMinus } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconCheck, IconMinus } from '@frantsiles/icons';
 import type { ControlSize } from '../fundamentos/types';
 import { mergeRefs } from '../internal/merge-refs';
 import { ChoiceLayout, choiceInputClasses, useChoiceIds } from './choice';

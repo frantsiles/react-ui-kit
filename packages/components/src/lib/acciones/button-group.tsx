@@ -1,5 +1,5 @@
 import { useMemo, type ComponentProps } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import type { ControlSize, Tone } from '../fundamentos/types';
 import { ButtonGroupContext, type ButtonVariant } from './button';
 

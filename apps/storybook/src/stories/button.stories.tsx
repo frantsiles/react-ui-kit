@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { Button } from '@my-ui/components';
-import { IconArrowRight, IconDownload, IconPlus, IconTrash } from '@my-ui/icons';
+import { Button } from '@frantsiles/components';
+import { IconArrowRight, IconDownload, IconPlus, IconTrash } from '@frantsiles/icons';
 
 const tones = ['neutral', 'primary', 'success', 'warning', 'danger'] as const;
 const variants = ['solid', 'outline', 'ghost'] as const;

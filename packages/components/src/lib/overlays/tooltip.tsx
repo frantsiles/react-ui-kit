@@ -5,7 +5,7 @@ import {
   Tooltip as AriaTooltip,
   TooltipTrigger as AriaTooltipTrigger,
 } from 'react-aria-components';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 
 /** Lado del disparador. `start` y `end` son lógicos (se espejan en RTL); si no entra, se da vuelta. */
 export type TooltipPlacement = 'top' | 'bottom' | 'start' | 'end';

@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { IconLock } from '@my-ui/icons';
+import { IconLock } from '@frantsiles/icons';
 import { LocaleProvider } from '../fundamentos/locale-provider';
 import { Alert } from './alert';
 import { Button } from './button';

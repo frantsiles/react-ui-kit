@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import * as Icons from '@my-ui/icons';
-import { IconCheck, IconSearch, type IconComponent } from '@my-ui/icons';
+import * as Icons from '@frantsiles/icons';
+import { IconCheck, IconSearch, type IconComponent } from '@frantsiles/icons';
 
 const allIcons = Object.entries(Icons).filter(
   (entry): entry is [string, IconComponent] =>

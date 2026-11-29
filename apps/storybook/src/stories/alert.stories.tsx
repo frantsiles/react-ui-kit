@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Alert, Button, Field, Input, Link } from '@my-ui/components';
+import { Alert, Button, Field, Input, Link } from '@frantsiles/components';
 
 const tones = ['neutral', 'primary', 'success', 'warning', 'danger'] as const;
 

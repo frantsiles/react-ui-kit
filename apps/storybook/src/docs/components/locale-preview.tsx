@@ -6,7 +6,7 @@ import {
   SearchInput,
   Tag,
   useLocale,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 
 /** Textos de la app (no del kit) para cada demo. */
 const appText: Record<string, { password: string; search: string }> = {

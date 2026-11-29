@@ -6,8 +6,8 @@ import {
   DisclosurePanel as AriaDisclosurePanel,
   type Key,
 } from 'react-aria-components';
-import { cn, focusRing } from '@my-ui/core';
-import { IconChevronDown } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconChevronDown } from '@frantsiles/icons';
 import type { HeadingLevel } from '../acciones/heading';
 
 interface SectionProps {

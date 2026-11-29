@@ -16,8 +16,8 @@ import {
   parseDate,
   type CalendarDate,
 } from '@internationalized/date';
-import { cn } from '@my-ui/core';
-import { IconChevronLeft, IconChevronRight } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconChevronLeft, IconChevronRight } from '@frantsiles/icons';
 import { useMessages } from '../fundamentos/locale-provider';
 
 /**

@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { IconEye, IconEyeOff } from '@my-ui/icons';
+import { IconEye, IconEyeOff } from '@frantsiles/icons';
 import { useFieldControl } from './field';
 import { Input, type InputProps } from './input';
 import { InlineIconButton } from '../internal/icon-button';

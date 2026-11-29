@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fireEvent, fn, screen, userEvent, waitFor, within } from 'storybook/test';
-import { IconCopy, IconDownload, IconEllipsis, IconPencil, IconTrash } from '@my-ui/icons';
+import { IconCopy, IconDownload, IconEllipsis, IconPencil, IconTrash } from '@frantsiles/icons';
 import {
   ContextMenuTrigger,
   IconButton,
@@ -8,8 +8,8 @@ import {
   MenuItem,
   MenuSeparator,
   MenuTrigger,
-} from '@my-ui/components';
-import { focusRing } from '@my-ui/core';
+} from '@frantsiles/components';
+import { focusRing } from '@frantsiles/core';
 
 /** Args de las historias: los props de `ContextMenuTrigger` y la acción del menú. */
 interface StoryArgs {

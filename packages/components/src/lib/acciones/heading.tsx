@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type HeadingSize = 'sm' | 'md' | 'lg' | 'xl' | 'display';

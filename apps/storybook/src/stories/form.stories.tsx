@@ -1,8 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Field, Input, PasswordInput } from '@my-ui/components';
-import { IconMail } from '@my-ui/icons';
+import { Field, Input, PasswordInput } from '@frantsiles/components';
+import { IconMail } from '@frantsiles/icons';
 
 type Errors = Partial<Record<'email' | 'password', string>>;
 

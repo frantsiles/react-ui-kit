@@ -1,6 +1,6 @@
 import { Checkbox as AriaCheckbox } from 'react-aria-components';
-import { cn } from '@my-ui/core';
-import { IconCheck, IconMinus } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconCheck, IconMinus } from '@frantsiles/icons';
 
 /**
  * Casilla de selección de una fila (`DataGrid`, `Tree`). Usa el slot

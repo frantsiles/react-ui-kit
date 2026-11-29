@@ -6,8 +6,8 @@ import {
   type DragEvent,
   type Ref,
 } from 'react';
-import { cn, fieldFocusRing } from '@my-ui/core';
-import { IconFile, IconUpload, IconX } from '@my-ui/icons';
+import { cn, fieldFocusRing } from '@frantsiles/core';
+import { IconFile, IconUpload, IconX } from '@frantsiles/icons';
 import { useFieldControl } from '../fundamentos/field';
 import { useLocale, useMessages } from '../fundamentos/locale-provider';
 import type { ControlSize } from '../fundamentos/types';

@@ -6,7 +6,7 @@ import {
   Tabs as AriaTabs,
   type Key,
 } from 'react-aria-components';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 
 type Orientation = 'horizontal' | 'vertical';
 

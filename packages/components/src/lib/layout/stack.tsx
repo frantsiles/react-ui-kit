@@ -1,5 +1,5 @@
 import type { ComponentProps, ElementType, Ref } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import {
   alignClasses,
   gapClasses,

@@ -14,7 +14,7 @@ import {
   Text,
   type DrawerPlacement,
   type DrawerSize,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 
 /** Args de las historias (las props de Drawer son una unión: título o aria-label). */
 interface StoryArgs {

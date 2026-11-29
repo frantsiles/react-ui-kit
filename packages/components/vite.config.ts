@@ -12,14 +12,18 @@ export default defineConfig(() => ({
     dts({
       entryRoot: 'src',
       tsconfigPath: path.join(__dirname, 'tsconfig.lib.json'),
+      // Un solo index.d.ts: sin imports internos sin extensión (fallan con
+      // moduleResolution node16) y sin rutas al código de otros paquetes
+      rollupTypes: true,
+      aliasesExclude: [/^@frantsiles\//],
     }),
   ],
   resolve: {
     alias: {
-      '@my-ui/core': path.resolve(__dirname, '../core/src/index.ts'),
-      '@my-ui/components': path.resolve(__dirname, './src/index.ts'),
-      '@my-ui/icons': path.resolve(__dirname, '../icons/src/index.ts'),
-      '@my-ui/tokens': path.resolve(__dirname, '../tokens/src/index.ts'),
+      '@frantsiles/core': path.resolve(__dirname, '../core/src/index.ts'),
+      '@frantsiles/components': path.resolve(__dirname, './src/index.ts'),
+      '@frantsiles/icons': path.resolve(__dirname, '../icons/src/index.ts'),
+      '@frantsiles/tokens': path.resolve(__dirname, '../tokens/src/index.ts'),
     },
   },
   // Uncomment this if you are using workers.
@@ -38,7 +42,7 @@ export default defineConfig(() => ({
     lib: {
       // Could also be a dictionary or array of multiple entry points.
       entry: 'src/index.ts',
-      name: '@my-ui/components',
+      name: '@frantsiles/components',
       fileName: 'index',
       // Change this to the formats you want to support.
       // Don't forget to update your package.json as well.
@@ -54,6 +58,9 @@ export default defineConfig(() => ({
         'react/jsx-runtime',
         /^react-aria-components(\/.*)?$/,
         '@internationalized/date',
+        // Paquetes hermanos: son dependencias, no se copian dentro del build
+        '@frantsiles/core',
+        '@frantsiles/icons',
       ],
     },
   },

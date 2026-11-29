@@ -24,7 +24,7 @@ import {
   Separator as AriaSeparator,
   type Key,
 } from 'react-aria-components';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 import { popoverSurfaceClasses, type PopoverPlacement } from '../overlays/popover';
 
 export interface MenuTriggerProps {

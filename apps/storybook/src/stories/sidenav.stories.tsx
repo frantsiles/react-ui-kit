@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { SideNav, SideNavGroup, SideNavLink } from '@my-ui/components';
-import { IconInfo, IconMail, IconPencil, IconUser } from '@my-ui/icons';
+import { SideNav, SideNavGroup, SideNavLink } from '@frantsiles/components';
+import { IconInfo, IconMail, IconPencil, IconUser } from '@frantsiles/icons';
 
 const meta = {
   title: 'Navegación/SideNav',

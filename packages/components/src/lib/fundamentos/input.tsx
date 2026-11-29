@@ -1,5 +1,5 @@
 import { useRef, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { useFieldControl } from './field';
 import { controlSizeClasses, fieldBoxClasses } from './field-styles';
 import { mergeRefs } from '../internal/merge-refs';

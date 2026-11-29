@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { useFieldControl } from './field';
 import { fieldBoxClasses } from './field-styles';
 import type { ControlSize } from './types';

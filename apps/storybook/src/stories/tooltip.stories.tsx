@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
-import { Button, IconButton, Inline, Tooltip, type TooltipPlacement } from '@my-ui/components';
-import { IconCopy, IconDownload, IconPencil, IconTrash } from '@my-ui/icons';
+import { Button, IconButton, Inline, Tooltip, type TooltipPlacement } from '@frantsiles/components';
+import { IconCopy, IconDownload, IconPencil, IconTrash } from '@frantsiles/icons';
 
 const meta = {
   title: 'Overlays/Tooltip',

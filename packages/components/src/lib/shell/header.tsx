@@ -1,6 +1,6 @@
 import { use, useState, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@my-ui/core';
-import { IconMenu } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconMenu } from '@frantsiles/icons';
 import { IconButton } from '../acciones/icon-button';
 import { useMessages } from '../fundamentos/locale-provider';
 import { NavBar } from '../navegacion/navbar';

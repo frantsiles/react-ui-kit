@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent, within } from 'storybook/test';
-import { Field, ListBoxItem, Multiselect, Stack } from '@my-ui/components';
+import { Field, ListBoxItem, Multiselect, Stack } from '@frantsiles/components';
 
 const etiquetas = (
   <>

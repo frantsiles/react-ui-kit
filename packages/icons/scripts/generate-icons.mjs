@@ -3,7 +3,7 @@
  *
  * Solo se incluyen los íconos de ICONS: el set crece de forma deliberada, no
  * importando los ~2000 de Lucide. Para sumar uno: agrégalo a la lista y corre
- *   pnpm --filter @my-ui/icons generate
+ *   pnpm --filter @frantsiles/icons generate
  *
  * Los SVG se convierten a datos (no a strings HTML) y se renderizan con React,
  * así nunca se inyecta markup con dangerouslySetInnerHTML.

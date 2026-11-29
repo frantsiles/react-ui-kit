@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 import type { ControlSize } from '../fundamentos/types';
 import { ChoiceLayout, useChoiceIds } from './choice';
 
