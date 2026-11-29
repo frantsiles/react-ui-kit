@@ -1,3 +1,7 @@
+## 0.1.0-beta.1 (2026-11-29)
+
+Sin cambios en los paquetes. Primera versión publicada desde el CI con trusted publishing (OIDC), sin tokens.
+
 ## 0.1.0-beta.0 (2026-11-29)
 
 ### 🚀 Features
