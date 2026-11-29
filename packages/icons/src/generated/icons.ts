@@ -2,8 +2,11 @@
 // Íconos de Lucide v1.70.0 (https://lucide.dev), licencia ISC: ver LICENSE-lucide.
 import { createIcon } from '../lib/create-icon';
 
+export const IconArrowDown = /* @__PURE__ */ createIcon('ArrowDown', [["path",{"d":"M12 5v14"}],["path",{"d":"m19 12-7 7-7-7"}]]);
 export const IconArrowLeft = /* @__PURE__ */ createIcon('ArrowLeft', [["path",{"d":"m12 19-7-7 7-7"}],["path",{"d":"M19 12H5"}]], { mirrorInRtl: true });
 export const IconArrowRight = /* @__PURE__ */ createIcon('ArrowRight', [["path",{"d":"M5 12h14"}],["path",{"d":"m12 5 7 7-7 7"}]], { mirrorInRtl: true });
+export const IconArrowUp = /* @__PURE__ */ createIcon('ArrowUp', [["path",{"d":"m5 12 7-7 7 7"}],["path",{"d":"M12 19V5"}]]);
+export const IconArrowUpDown = /* @__PURE__ */ createIcon('ArrowUpDown', [["path",{"d":"m21 16-4 4-4-4"}],["path",{"d":"M17 20V4"}],["path",{"d":"m3 8 4-4 4 4"}],["path",{"d":"M7 4v16"}]]);
 export const IconCheck = /* @__PURE__ */ createIcon('Check', [["path",{"d":"M20 6 9 17l-5-5"}]]);
 export const IconChevronDown = /* @__PURE__ */ createIcon('ChevronDown', [["path",{"d":"m6 9 6 6 6-6"}]]);
 export const IconChevronLeft = /* @__PURE__ */ createIcon('ChevronLeft', [["path",{"d":"m15 18-6-6 6-6"}]], { mirrorInRtl: true });

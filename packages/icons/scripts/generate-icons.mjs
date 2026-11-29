@@ -30,8 +30,11 @@ const RTL_MIRRORED = new Set([
  * [nombreEnElKit, nombreEnLucide]: así un renombre en Lucide no rompe nuestra API.
  */
 const ICONS = [
+  'arrow-down',
   'arrow-left',
   'arrow-right',
+  'arrow-up',
+  'arrow-up-down',
   'check',
   'chevron-down',
   'chevron-left',
@@ -78,7 +81,10 @@ const lines = [
 for (const entry of ICONS) {
   const [name, source] = Array.isArray(entry) ? entry : [entry, entry];
   const node = nodes[source];
-  if (!node) throw new Error(`El ícono "${source}" no existe en lucide-static ${version}`);
+  if (!node)
+    throw new Error(
+      `El ícono "${source}" no existe en lucide-static ${version}`,
+    );
   const options = RTL_MIRRORED.has(name) ? ', { mirrorInRtl: true }' : '';
   lines.push(
     `export const Icon${pascal(name)} = /* @__PURE__ */ createIcon('${pascal(name)}', ${JSON.stringify(node)}${options});`,
@@ -87,4 +93,6 @@ for (const entry of ICONS) {
 
 const out = path.join(here, '../src/generated/icons.ts');
 writeFileSync(out, lines.join('\n') + '\n');
-console.log(`Generados ${ICONS.length} íconos en ${path.relative(process.cwd(), out)}`);
+console.log(
+  `Generados ${ICONS.length} íconos en ${path.relative(process.cwd(), out)}`,
+);
