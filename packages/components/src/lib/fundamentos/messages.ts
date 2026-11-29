@@ -80,6 +80,10 @@ export interface Messages {
   'pagination.previous': string;
   /** Botón para mostrar la contraseña en `PasswordInput`. */
   'passwordInput.show': string;
+  /** Nombre de la manija del máximo de `RangeSlider`. */
+  'rangeSlider.end': string;
+  /** Nombre de la manija del mínimo de `RangeSlider`. */
+  'rangeSlider.start': string;
   /** Botón para limpiar en `SearchInput`. */
   'searchInput.clear': string;
   /** Texto de `Select` sin opción elegida. */
@@ -164,6 +168,8 @@ const es: Messages = {
   'pagination.page': (page) => `Página ${page}`,
   'pagination.previous': 'Anterior',
   'passwordInput.show': 'Mostrar contraseña',
+  'rangeSlider.end': 'Máximo',
+  'rangeSlider.start': 'Mínimo',
   'searchInput.clear': 'Limpiar búsqueda',
   'select.placeholder': 'Elige una opción',
   'sideNav.label': 'Secciones',
@@ -237,6 +243,8 @@ const en: Messages = {
   'pagination.page': (page) => `Page ${page}`,
   'pagination.previous': 'Previous',
   'passwordInput.show': 'Show password',
+  'rangeSlider.end': 'Maximum',
+  'rangeSlider.start': 'Minimum',
   'searchInput.clear': 'Clear search',
   'select.placeholder': 'Select an option',
   'sideNav.label': 'Sections',

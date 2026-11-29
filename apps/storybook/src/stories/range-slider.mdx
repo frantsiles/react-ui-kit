@@ -1,0 +1,59 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as RangeSliderStories from './range-slider.stories';
+
+<Meta of={RangeSliderStories} />
+
+# RangeSlider
+
+Control deslizante con dos manijas para elegir un rango: un precio mínimo y máximo, un horario.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** filtros por rango, donde importa más acotar que el número exacto.
+- **No:**
+  - **Un solo valor:** [`Slider`](?path=/docs/selección-slider--docs).
+  - **Montos exactos:** dos [`NumberInput`](?path=/docs/inputs-numberinput--docs) ("Mínimo" y "Máximo").
+  - **Fechas:** [`DateRangePicker`](?path=/docs/datos-daterangepicker--docs).
+
+## Uso
+
+```tsx
+<RangeSlider
+  label="Precio"
+  startName="precio-min"
+  endName="precio-max"
+  value={rango}
+  onChangeEnd={setRango}
+  max={100000}
+  step={5000}
+  formatOptions={{
+    style: 'currency',
+    currency: 'CRC',
+    maximumFractionDigits: 0,
+  }}
+/>
+```
+
+- **`value` / `defaultValue`:** `[mínimo, máximo]`. Por defecto, todo el rango.
+- **`thumbLabels`:** nombres de las dos manijas. Por defecto "Mínimo" y "Máximo", del `LocaleProvider`.
+- **`startName` / `endName`:** envían cada valor con el `<form>`.
+- **El resto** (`min`, `max`, `step`, `formatOptions`, `onChange`, `onChangeEnd`, `showValue`, `disabled`): como en `Slider`.
+
+### Hacer y evitar
+
+- **Hacer:** usar `onChangeEnd` para filtrar, así la búsqueda no se repite con cada paso del arrastre.
+- **Hacer:** decir en `thumbLabels` qué es cada extremo si "Mínimo" y "Máximo" no alcanzan ("Desde", "Hasta").
+- **Evitar:** usarlo como único modo de escribir un monto exacto.
+
+## Accesibilidad
+
+Patrón [Multi-Thumb Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/) de APG. Lo implementa React Aria (`Slider` con dos manijas).
+
+- **Dos `slider`:** cada manija tiene su nombre ("Mínimo" y "Máximo", junto con la etiqueta del grupo) y su valor en el formato del idioma.
+- **Teclado:** `Tab` pasa de una manija a la otra. Cada una se mueve como en `Slider` y no pasa a la otra: el mínimo llega como mucho al máximo.
+- **Puntero, área táctil y contraste:** como en `Slider`.
+
+<Stories />
