@@ -1,0 +1,57 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as DateRangePickerStories from './date-range-picker.stories';
+
+<Meta of={DateRangePickerStories} />
+
+# DateRangePicker
+
+Campo de rango de fechas, "desde / hasta". Las dos fechas se escriben por partes o se eligen en un calendario con el rango marcado.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** periodos con inicio y fin: un viaje, una reserva, el filtro de un reporte.
+- **No:**
+  - **Una sola fecha:** [`DatePicker`](?path=/docs/datos-datepicker--docs).
+  - **Fechas que no forman un periodo** (nacimiento y vencimiento): dos `DatePicker`.
+  - **Rangos fijos** ("Últimos 7 días", "Este mes"): un `NativeSelect` o `RadioGroup`, y si hace falta, este campo para "Personalizado".
+
+## Uso
+
+```tsx
+<Field label="Fechas del viaje" error={error}>
+  <DateRangePicker
+    startName="ida"
+    endName="vuelta"
+    value={rango}
+    onChange={setRango}
+    min={hoy}
+  />
+</Field>
+```
+
+- **Dentro de un `Field`:** toma de él la etiqueta, la descripción, el error, `required`, `disabled` y `size`, igual que `DatePicker`.
+- **Rango en ISO:** `value` y `defaultValue` son `{ start, end }` con texto `'AAAA-MM-DD'`. `onChange` recibe el rango cuando las dos fechas están completas, o `null` si alguna quedó incompleta o se borró.
+- **`startName` / `endName`:** envían cada fecha en ISO con el `<form>`.
+- **Límites:** `min`, `max` y `unavailable`, como en `DatePicker`. Un fin anterior al inicio marca el campo como inválido.
+- **En el calendario:** el primer clic elige el inicio y el segundo, el fin.
+
+### Hacer y evitar
+
+- **Hacer:** decir en la etiqueta o la ayuda qué son las dos fechas ("Ida y vuelta", "Desde y hasta, incluidos").
+- **Hacer:** validar también en el servidor.
+- **Evitar:** obligar a usar el calendario. Escribir las fechas siempre tiene que funcionar.
+
+## Accesibilidad
+
+Patrón [Date Picker Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) de APG, con dos fechas. Lo implementa React Aria (`DateRangePicker` y `RangeCalendar`).
+
+- **Campo:** un grupo nombrado con la etiqueta del `Field`, con dos fechas. Cada parte es un `spinbutton` que React Aria nombra como de la fecha de inicio o de fin, y lleva la descripción y el error del `Field`.
+- **Teclado en el campo:** el de `DatePicker`. `Tab` pasa por las partes del inicio, luego las del fin y al final el botón del calendario.
+- **Calendario:** un diálogo no modal. Las flechas recorren los días, `Enter` marca el inicio y luego el fin, y al elegir el fin se cierra y el foco vuelve al botón. `Escape` cierra sin cambiar nada.
+- **Rango visible sin depender solo del color:** el inicio y el fin van en color pleno y los días entre ambos con un fondo suave. Cada día elegido lleva `aria-selected`.
+- **Enlaces al campo:** el `id` del `Field` queda en el grupo, que reenvía el foco a la primera parte del inicio, igual que `DatePicker`.
+
+<Stories />

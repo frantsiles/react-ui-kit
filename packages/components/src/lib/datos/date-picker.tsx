@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { FocusEvent, Ref } from 'react';
 import {
   Button as AriaButton,
   Calendar as AriaCalendar,
@@ -66,6 +66,41 @@ export interface DatePickerProps extends DateConstraintProps {
   className?: string | undefined;
   /** Ref al grupo con las partes de la fecha. */
   ref?: Ref<HTMLDivElement> | undefined;
+}
+
+/** Una parte de la fecha (día, mes, año). Interno: también la usa `DateRangePicker`. */
+export const dateSegmentClasses = cn(
+  'rounded-sm px-0.5 outline-hidden caret-transparent',
+  'data-placeholder:text-ui-fg-muted',
+  'data-[type=literal]:px-0 data-[type=literal]:text-ui-fg-muted',
+  // La parte enfocada se resalta: es la que cambian las flechas
+  'data-focused:bg-ui-primary data-focused:text-ui-surface',
+  'data-disabled:text-ui-fg-disabled',
+);
+
+/** Botón del calendario dentro del campo. Interno: también lo usa `DateRangePicker`. */
+export const calendarButtonClasses = cn(
+  'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ui-fg-muted',
+  'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
+  'data-hovered:text-ui-fg data-pressed:bg-ui-surface-muted',
+  'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',
+  'outline-hidden data-focus-visible:outline-solid data-focus-visible:outline-[length:var(--ui-focus-ring-width)] data-focus-visible:outline-offset-[var(--ui-focus-ring-offset)] data-focus-visible:outline-ui-focus',
+);
+
+/** Anillo del campo mientras se escribe en una parte, como un Input. Interno. */
+export const dateFieldFocusClasses =
+  'has-[[role=spinbutton]:focus-visible]:outline-solid has-[[role=spinbutton]:focus-visible]:outline-[length:var(--ui-focus-ring-width)] has-[[role=spinbutton]:focus-visible]:outline-offset-[var(--ui-focus-ring-offset)] has-[[role=spinbutton]:focus-visible]:outline-ui-focus';
+
+/**
+ * El grupo de las partes lleva el `id` del Field: enfocable por programa (no
+ * con Tab) y reenvía el foco a la primera parte. Así un enlace `#id` o
+ * `.focus()` llegan al campo. Interno.
+ */
+export function focusFirstSegment(event: FocusEvent<HTMLDivElement>) {
+  if (event.target !== event.currentTarget) return;
+  event.currentTarget
+    .querySelector<HTMLElement>('[role=spinbutton]:not([aria-disabled=true])')
+    ?.focus();
 }
 
 const iconClasses: Record<ControlSize, string> = {
@@ -139,17 +174,8 @@ export function DatePicker({
       <AriaGroup
         ref={ref}
         {...(id && { id })}
-        // Enfocable por programa (no con Tab) para que un enlace al id o
-        // .focus() lleguen al campo: el foco se reenvía a la primera parte
         tabIndex={-1}
-        onFocus={(event) => {
-          if (event.target !== event.currentTarget) return;
-          event.currentTarget
-            .querySelector<HTMLElement>(
-              '[role=spinbutton]:not([aria-disabled=true])',
-            )
-            ?.focus();
-        }}
+        onFocus={focusFirstSegment}
         className={cn(
           fieldBoxClasses({
             invalid,
@@ -158,36 +184,19 @@ export function DatePicker({
           }),
           controlSizeClasses[size],
           'flex items-center pe-1',
-          // Anillo del campo al escribir en una parte, como un Input
-          'has-[[role=spinbutton]:focus-visible]:outline-solid has-[[role=spinbutton]:focus-visible]:outline-[length:var(--ui-focus-ring-width)] has-[[role=spinbutton]:focus-visible]:outline-offset-[var(--ui-focus-ring-offset)] has-[[role=spinbutton]:focus-visible]:outline-ui-focus',
+          dateFieldFocusClasses,
           className,
         )}
       >
         <AriaDateInput className="flex min-w-0 flex-1 items-center tabular-nums">
           {(segment) => (
-            <AriaDateSegment
-              segment={segment}
-              className={cn(
-                'rounded-sm px-0.5 outline-hidden caret-transparent',
-                'data-placeholder:text-ui-fg-muted',
-                'data-[type=literal]:px-0 data-[type=literal]:text-ui-fg-muted',
-                // La parte enfocada se resalta: es la que cambian las flechas
-                'data-focused:bg-ui-primary data-focused:text-ui-surface',
-                'data-disabled:text-ui-fg-disabled',
-              )}
-            />
+            <AriaDateSegment segment={segment} className={dateSegmentClasses} />
           )}
         </AriaDateInput>
         <AriaButton
           aria-label={messages['datePicker.open']}
           // Área táctil de 28 px; el campo ya es un solo control con Tab
-          className={cn(
-            'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ui-fg-muted',
-            'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
-            'data-hovered:text-ui-fg data-pressed:bg-ui-surface-muted',
-            'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',
-            'outline-hidden data-focus-visible:outline-solid data-focus-visible:outline-[length:var(--ui-focus-ring-width)] data-focus-visible:outline-offset-[var(--ui-focus-ring-offset)] data-focus-visible:outline-ui-focus',
-          )}
+          className={calendarButtonClasses}
         >
           <IconCalendar className={iconClasses[size]} />
         </AriaButton>

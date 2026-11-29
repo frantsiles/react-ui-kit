@@ -79,6 +79,11 @@ export {
 } from './lib/datos/data-grid';
 export { DatePicker, type DatePickerProps } from './lib/datos/date-picker';
 export {
+  DateRangePicker,
+  type DateRangePickerProps,
+  type IsoDateRange,
+} from './lib/complementos/date-range-picker';
+export {
   Dialog,
   DialogBody,
   DialogFooter,

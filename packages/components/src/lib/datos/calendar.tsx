@@ -77,10 +77,11 @@ const navButtonClasses = cn(
 
 /**
  * Mes con su encabezado (anterior, título, siguiente) y la grilla de días.
- * Va dentro de un `Calendar` de React Aria: lo usan `Calendar` y el panel de
- * `DatePicker`. Interno.
+ * Va dentro de un `Calendar` o un `RangeCalendar` de React Aria: lo usan
+ * `Calendar`, el panel de `DatePicker` y el de `DateRangePicker` (con
+ * `range`). Interno.
  */
-export function CalendarMonth() {
+export function CalendarMonth({ range = false }: { range?: boolean }) {
   const messages = useMessages();
   return (
     <>
@@ -116,6 +117,8 @@ export function CalendarMonth() {
               date={date}
               className={({
                 isSelected,
+                isSelectionStart,
+                isSelectionEnd,
                 isUnavailable,
                 isDisabled,
                 isOutsideMonth,
@@ -125,9 +128,12 @@ export function CalendarMonth() {
                   'relative flex size-9 cursor-pointer items-center justify-center rounded-md text-ui-body-sm tabular-nums',
                   'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
                   'outline-hidden data-focus-visible:outline-solid data-focus-visible:outline-[length:var(--ui-focus-ring-width)] data-focus-visible:outline-offset-[var(--ui-focus-ring-offset)] data-focus-visible:outline-ui-focus',
-                  isSelected
+                  isSelected && (!range || isSelectionStart || isSelectionEnd)
                     ? 'bg-ui-primary font-ui-semibold text-ui-surface data-hovered:bg-ui-primary-hover'
-                    : 'data-hovered:bg-ui-surface-muted',
+                    : isSelected
+                      ? // Días entre el inicio y el fin de un rango
+                        'bg-ui-primary-soft text-ui-fg data-hovered:bg-ui-primary-soft'
+                      : 'data-hovered:bg-ui-surface-muted',
                   // Hoy: subrayado, no solo color
                   isToday(date, getLocalTimeZone()) &&
                     'font-ui-semibold underline decoration-2 underline-offset-4',
