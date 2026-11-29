@@ -313,3 +313,34 @@ export const Edicion: Story = {
     ).toBeInTheDocument();
   },
 };
+
+const manyInvoices: Invoice[] = Array.from({ length: 5000 }, (_, index) => {
+  const base = invoices[index % invoices.length] as Invoice;
+  return {
+    ...base,
+    id: `F-${String(index + 1).padStart(5, '0')}`,
+    total: ((index * 7919) % 400000) + 1000,
+  };
+});
+
+/**
+ * `virtualized`: 5000 filas y solo se dibujan las visibles. El lector de
+ * pantalla igual anuncia el total (`aria-rowcount`) y la posición de cada
+ * fila. "Seleccionar todo" elige las 5000.
+ */
+export const Virtualizada: Story = {
+  render: (args) => (
+    <Grid
+      {...(args as Partial<DataGridProps>)}
+      items={manyInvoices}
+      virtualized
+      maxHeight="20rem"
+      selectionMode="multiple"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const grid = within(canvasElement).getByRole('grid');
+    await expect(grid).toHaveAttribute('aria-rowcount', '5001');
+    await expect(within(grid).getAllByRole('row').length).toBeLessThan(60);
+  },
+};

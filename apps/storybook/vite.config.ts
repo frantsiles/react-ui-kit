@@ -19,7 +19,10 @@ function separateDepsCache(theme: string): Plugin {
     name: 'my-ui:cache-por-tema',
     enforce: 'post',
     config: () => ({
-      cacheDir: path.resolve(__dirname, `node_modules/.cache/storybook-vitest-${theme}`),
+      cacheDir: path.resolve(
+        __dirname,
+        `node_modules/.cache/storybook-vitest-${theme}`,
+      ),
     }),
   };
 }
@@ -38,9 +41,18 @@ export default defineConfig(() => ({
   plugins: [react()],
   resolve: {
     alias: {
-      '@my-ui/core': path.resolve(__dirname, '../../packages/core/src/index.ts'),
-      '@my-ui/components': path.resolve(__dirname, '../../packages/components/src/index.ts'),
-      '@my-ui/icons': path.resolve(__dirname, '../../packages/icons/src/index.ts'),
+      '@my-ui/core': path.resolve(
+        __dirname,
+        '../../packages/core/src/index.ts',
+      ),
+      '@my-ui/components': path.resolve(
+        __dirname,
+        '../../packages/components/src/index.ts',
+      ),
+      '@my-ui/icons': path.resolve(
+        __dirname,
+        '../../packages/icons/src/index.ts',
+      ),
     },
   },
   // Uncomment this if you are using workers.
@@ -57,7 +69,17 @@ export default defineConfig(() => ({
   test: {
     projects: themes.map((theme, index) => ({
       extends: true,
-      plugins: [storybookTest({ configDir: path.join(__dirname, '.storybook') }), separateDepsCache(theme)],
+      // En el navegador no hay `process`: react-stately lo lee para saber si
+      // está en tests. VIRT_ON pide virtualizar de verdad (historia Virtualizada).
+      // Solo en los tests: el build de Storybook usa el NODE_ENV de Vite.
+      define: {
+        'process.env.NODE_ENV': JSON.stringify('test'),
+        'process.env.VIRT_ON': JSON.stringify('1'),
+      },
+      plugins: [
+        storybookTest({ configDir: path.join(__dirname, '.storybook') }),
+        separateDepsCache(theme),
+      ],
       test: {
         name: `storybook:${theme}`,
         // El primer tema corre solo y los otros dos después, en paralelo: así
@@ -65,7 +87,10 @@ export default defineConfig(() => ({
         sequence: { groupOrder: index === 0 ? 0 : 1 },
         // El tema llega en tiempo de ejecución (inject en .storybook/vitest.setup.ts)
         // VISUAL=1 fuerza las capturas fuera del CI (p. ej. para generarlas)
-        provide: { theme, visual: Boolean(process.env['CI'] || process.env['VISUAL']) },
+        provide: {
+          theme,
+          visual: Boolean(process.env['CI'] || process.env['VISUAL']),
+        },
         setupFiles: [path.join(__dirname, '.storybook/vitest.setup.ts')],
         browser: {
           enabled: true,

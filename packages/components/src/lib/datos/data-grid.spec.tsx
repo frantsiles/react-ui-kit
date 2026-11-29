@@ -338,3 +338,47 @@ describe('DataGridEditableCell', () => {
     await expect(baseElement).toHaveNoAxeViolations();
   });
 });
+
+// jsdom no calcula tamaños: sin layout, el Virtualizer dibuja todo. Solo en el navegador.
+describe.skipIf(/jsdom/i.test(navigator.userAgent))(
+  'DataGrid virtualized',
+  () => {
+    const many = Array.from({ length: 2000 }, (_, index) => ({
+      id: `F-${String(index + 1).padStart(4, '0')}`,
+      client: `Cliente ${index + 1}`,
+      total: index,
+    }));
+
+    function Virtual({ onChange }: { onChange?: (value: string[]) => void }) {
+      return (
+        <Example
+          items={many}
+          virtualized
+          maxHeight="20rem"
+          selectionMode="multiple"
+          onChange={onChange}
+        />
+      );
+    }
+
+    it('anuncia todas las filas aunque dibuje solo las visibles', () => {
+      render(<Virtual />);
+      const grid = screen.getByRole('grid', { name: 'Facturas' });
+      // 2000 filas de datos + la de encabezados
+      expect(grid).toHaveAttribute('aria-rowcount', '2001');
+      expect(within(grid).getAllByRole('row').length).toBeLessThan(100);
+    });
+
+    it('"Seleccionar todo" devuelve los ids de todas las filas, también las no dibujadas', async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(<Virtual onChange={onChange} />);
+      await user.click(
+        screen.getByRole('checkbox', { name: 'Seleccionar todo' }),
+      );
+      const value = onChange.mock.lastCall?.[0] as string[];
+      expect(value).toHaveLength(2000);
+      expect(value.at(-1)).toBe('F-2000');
+    });
+  },
+);
