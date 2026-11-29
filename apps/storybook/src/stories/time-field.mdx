@@ -1,0 +1,60 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as TimeFieldStories from './time-field.stories';
+
+<Meta of={TimeFieldStories} />
+
+# TimeField
+
+Campo de hora. Se escribe por partes (hora, minutos y, en 12 h, a. m. o p. m.) en el formato del idioma, igual en todos los navegadores.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** una hora en un formulario: de entrega, de una cita, de inicio de un turno.
+- **No:**
+  - **Pocas horas fijas** (turnos de 9:00, 11:00 y 15:00): `RadioGroup` o `NativeSelect`.
+  - **Una duración** (2 h 30 min): `NumberInput` con la unidad.
+  - **Fecha y hora juntas:** un `DatePicker` y un `TimeField`, con una etiqueta para cada uno.
+
+## Uso
+
+```tsx
+<Field label="Hora de entrega" error={error}>
+  <TimeField
+    name="hora"
+    value={hora}
+    onChange={setHora}
+    min="08:00"
+    max="18:00"
+  />
+</Field>
+```
+
+- **Dentro de un `Field`:** toma de él la etiqueta, la descripción, el error, `required`, `disabled` y `size`, como `DatePicker`.
+- **Horas en 24 h:** `value`, `defaultValue`, `min` y `max` son texto `'HH:mm'`. `onChange` recibe la hora completa, o `null` si quedó incompleta o se borró.
+- **`hourCycle`:** 12 o 24. Por defecto, el del idioma de `LocaleProvider` (24 h en español, 12 h en inglés de EE. UU.).
+- **`name`:** envía la hora en 24 h (`'HH:mm:ss'`) con el `<form>`.
+- **Límites:** una hora fuera de `min` y `max` marca el campo como inválido.
+
+### Hacer y evitar
+
+- **Hacer:** decir en la descripción qué horas valen ("Entre 8:00 y 18:00").
+- **Hacer:** validar también en el servidor.
+- **Evitar:** `Input type="time"`. Se ve y se comporta distinto en cada navegador.
+
+## Accesibilidad
+
+Comportamiento del patrón [Spinbutton](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/) de APG en cada parte. Lo implementa React Aria (`TimeField`).
+
+- **Campo:** un grupo nombrado con la etiqueta del `Field`. Cada parte es un `spinbutton` ("hora", "minuto", "a. m./p. m."), con la descripción y el error del `Field`.
+- **Teclado:**
+  - `Tab`: parte siguiente.
+  - Números: escriben la parte y pasan a la siguiente al completarla.
+  - `↑` `↓`: suben o bajan la parte enfocada.
+  - `Retroceso`: borra la parte.
+- **Enlaces al campo:** el `id` del `Field` queda en el grupo, que reenvía el foco a la hora, como en `DatePicker`.
+- **Foco visible:** el borde del campo muestra el anillo y la parte enfocada se resalta.
+
+<Stories />

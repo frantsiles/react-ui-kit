@@ -319,6 +319,11 @@ export {
 } from './lib/acciones/text';
 export { Textarea, type TextareaProps } from './lib/fundamentos/textarea';
 export {
+  TimeField,
+  type IsoTime,
+  type TimeFieldProps,
+} from './lib/complementos/time-field';
+export {
   Timeline,
   TimelineItem,
   type TimelineItemProps,
