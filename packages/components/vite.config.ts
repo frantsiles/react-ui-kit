@@ -48,7 +48,13 @@ export default defineConfig(() => ({
       // External packages that should not be bundled into your library.
       // React Aria es dependencia: la instala el consumidor una sola vez (un
       // solo contexto de idioma, sin duplicados en su bundle).
-      external: ['react', 'react-dom', 'react/jsx-runtime', /^react-aria-components(\/.*)?$/],
+      external: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        /^react-aria-components(\/.*)?$/,
+        '@internationalized/date',
+      ],
     },
   },
   test: {

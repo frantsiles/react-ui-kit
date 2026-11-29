@@ -29,6 +29,11 @@ export {
   type ButtonGroupProps,
 } from './lib/acciones/button-group';
 export {
+  Calendar,
+  type CalendarProps,
+  type IsoDate,
+} from './lib/datos/calendar';
+export {
   Card,
   CardBody,
   CardFooter,
@@ -72,6 +77,7 @@ export {
   type DataGridProps,
   type DataGridRowProps,
 } from './lib/datos/data-grid';
+export { DatePicker, type DatePickerProps } from './lib/datos/date-picker';
 export {
   Dialog,
   DialogBody,

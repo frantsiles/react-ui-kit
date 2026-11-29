@@ -18,6 +18,10 @@ export interface Messages {
   'appShell.skipLink': string;
   /** Nombre de la región de `Breadcrumbs`. */
   'breadcrumbs.label': string;
+  /** Botón del calendario que pasa al mes siguiente. */
+  'calendar.next': string;
+  /** Botón del calendario que vuelve al mes anterior. */
+  'calendar.previous': string;
   /** Texto de `Combobox` cuando lo escrito no coincide con ninguna opción. */
   'combobox.empty': string;
   /** Botón de `Combobox` que muestra todas las opciones. */
@@ -36,6 +40,8 @@ export interface Messages {
   'dataGrid.selectRow': string;
   /** Encabezado (oculto) de la columna de selección simple de `DataGrid`. */
   'dataGrid.selection': string;
+  /** Botón de `DatePicker` que abre el calendario; se lee junto con la etiqueta del campo. */
+  'datePicker.open': string;
   /** Botón para cerrar un `Dialog`. */
   'dialog.close': string;
   /** Nombre de la navegación de `Footer`. */
@@ -103,6 +109,8 @@ const es: Messages = {
   'alertDialog.cancel': 'Cancelar',
   'appShell.skipLink': 'Saltar al contenido',
   'breadcrumbs.label': 'Ruta de navegación',
+  'calendar.next': 'Mes siguiente',
+  'calendar.previous': 'Mes anterior',
   'combobox.empty': 'Sin resultados',
   'combobox.showOptions': 'Mostrar opciones',
   'dataGrid.cancel': 'Cancelar',
@@ -112,6 +120,7 @@ const es: Messages = {
   'dataGrid.selectAll': 'Seleccionar todo',
   'dataGrid.selectRow': 'Seleccionar',
   'dataGrid.selection': 'Selección',
+  'datePicker.open': 'Abrir calendario',
   'dialog.close': 'Cerrar',
   'footer.label': 'Pie de página',
   'label.optional': '(opcional)',
@@ -156,6 +165,8 @@ const en: Messages = {
   'alertDialog.cancel': 'Cancel',
   'appShell.skipLink': 'Skip to content',
   'breadcrumbs.label': 'Breadcrumb',
+  'calendar.next': 'Next month',
+  'calendar.previous': 'Previous month',
   'combobox.empty': 'No results',
   'combobox.showOptions': 'Show options',
   'dataGrid.cancel': 'Cancel',
@@ -165,6 +176,7 @@ const en: Messages = {
   'dataGrid.selectAll': 'Select all',
   'dataGrid.selectRow': 'Select',
   'dataGrid.selection': 'Selection',
+  'datePicker.open': 'Open calendar',
   'dialog.close': 'Close',
   'footer.label': 'Footer',
   'label.optional': '(optional)',

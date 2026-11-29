@@ -142,7 +142,7 @@ En móvil, el SideNav pasa a Drawer y el NavBar se colapsa en un botón de menú
 | Table (semántica, ordenable)                                      | Table, Sortable Table | 🚧     |
 | DataGrid (selección, edición, teclado por celdas, virtualización) | Grid                  | 🚧     |
 | Tree                                                              | Tree View             | 🚧     |
-| Calendar / DatePicker                                             | Date Picker Dialog    | ⏳     |
+| Calendar / DatePicker                                             | Date Picker Dialog    | 🚧     |
 | FileUpload                                                        | —                     | ⏳     |
 
 ## Cómo se actualiza

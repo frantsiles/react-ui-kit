@@ -35,6 +35,7 @@ const ICONS = [
   'arrow-right',
   'arrow-up',
   'arrow-up-down',
+  'calendar',
   'check',
   'chevron-down',
   'chevron-left',

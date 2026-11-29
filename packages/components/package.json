@@ -20,6 +20,7 @@
   ],
   "sideEffects": false,
   "dependencies": {
+    "@internationalized/date": "3.12.4",
     "@my-ui/core": "workspace:*",
     "@my-ui/icons": "workspace:*",
     "react-aria-components": "1.22.1"
