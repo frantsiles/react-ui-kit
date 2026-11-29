@@ -57,6 +57,20 @@ export {
   type ContextMenuTriggerProps,
 } from './lib/colecciones/menu';
 export {
+  DataGrid,
+  DataGridBody,
+  DataGridCell,
+  DataGridColumn,
+  DataGridHeader,
+  DataGridRow,
+  type DataGridBodyProps,
+  type DataGridCellProps,
+  type DataGridColumnProps,
+  type DataGridHeaderProps,
+  type DataGridProps,
+  type DataGridRowProps,
+} from './lib/datos/data-grid';
+export {
   Dialog,
   DialogBody,
   DialogFooter,

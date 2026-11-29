@@ -1,0 +1,89 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as DataGridStories from './data-grid.stories';
+
+<Meta of={DataGridStories} />
+
+# DataGrid
+
+Grilla de datos interactiva: se recorre celda por celda con el teclado, permite elegir filas, ordenar por columna y abrir cada fila.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** cuando hay que **actuar** sobre las filas: elegir varias para una acción en lote (exportar, archivar), abrir el detalle de una, ordenar y recorrer muchas columnas con el teclado.
+- **No:**
+  - **Datos que solo se leen:** [`Table`](?path=/docs/datos-table--docs). Es más simple para el lector de pantalla, que usa sus atajos de tabla de siempre.
+  - **Elegir una opción de una lista:** [`ListBox`](?path=/docs/colecciones-listbox--docs) o [`Select`](?path=/docs/colecciones-select--docs).
+
+> **Estado:** esta primera versión cubre selección, orden, acción por fila y teclado por celdas. La edición de celdas y la virtualización (miles de filas) vienen en las siguientes.
+
+## Uso
+
+```tsx
+<DataGrid
+  aria-label="Facturas"
+  selectionMode="multiple"
+  value={elegidas}
+  onChange={setElegidas}
+  sortDescriptor={orden}
+  onSortChange={setOrden}
+  onRowAction={(id) => abrir(id)}
+>
+  <DataGridHeader>
+    <DataGridColumn id="id" rowHeader>
+      Factura
+    </DataGridColumn>
+    <DataGridColumn id="cliente" sortable>
+      Cliente
+    </DataGridColumn>
+    <DataGridColumn id="total" sortable align="end">
+      Total
+    </DataGridColumn>
+  </DataGridHeader>
+  <DataGridBody items={facturas}>
+    {(factura) => (
+      <DataGridRow id={factura.id}>
+        <DataGridCell>{factura.id}</DataGridCell>
+        <DataGridCell>{factura.cliente}</DataGridCell>
+        <DataGridCell align="end">{factura.total}</DataGridCell>
+      </DataGridRow>
+    )}
+  </DataGridBody>
+</DataGrid>
+```
+
+- **Nombre:** `aria-label` o `aria-labelledby` (por ejemplo, el `id` del título de la página). Es obligatorio.
+- **`rowHeader`:** al menos una columna nombra cada fila. El lector la lee al moverse por la fila, y la casilla de selección se anuncia como "Seleccionar F-2041".
+- **Filas:** `DataGridBody` recibe `items` (cada uno con `id` único) y una función que devuelve un `DataGridRow` por dato. Un `DataGridCell` por columna, en el mismo orden.
+- **Selección:** `selectionMode` `none` (por defecto), `single` o `multiple`, con `value` / `defaultValue` / `onChange` (ids de las filas), igual que [`ListBox`](?path=/docs/colecciones-listbox--docs). Se agrega sola una columna de casillas; en `multiple`, con "Seleccionar todo".
+- **Ordenar:** como en `Table`: `sortable` en la columna, `sortDescriptor` y `onSortChange`. La grilla no ordena los datos.
+- **`onRowAction`:** la acción principal de la fila (abrir el detalle), con `Enter` o con clic. Con selección, el clic en la fila la elige y la acción queda en `Enter` y doble clic.
+- **`maxHeight`:** alto máximo; al superarlo se desplaza con el encabezado fijo.
+- **`emptyState`** en `DataGridBody`: el texto cuando no hay filas ("Sin datos" por defecto).
+- **Celdas con componentes** (como `Badge`): pasa `textValue` con el texto que debe leer el lector.
+
+### Hacer y evitar
+
+- **Hacer:** mostrar cuántas filas están elegidas y las acciones en lote cerca de la grilla.
+- **Hacer:** estados con [`Badge`](?path=/docs/etiquetas-badge--docs) (color y texto). La fila elegida ya lleva casilla marcada además del color.
+- **Evitar:** botones o enlaces dentro de las celdas en esta versión; usa `onRowAction` para la acción principal.
+- **Evitar:** `DataGrid` para datos que nadie va a elegir ni abrir: `Table` es más liviana y más fácil de recorrer con el lector.
+
+## Accesibilidad
+
+Patrón [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) de APG, con [Data Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/examples/data-grids/) como referencia. Lo implementa React Aria (`Table`).
+
+- **Una sola parada de `Tab`:** la grilla entera es un solo punto de foco; adentro se navega con flechas (foco itinerante).
+- **Teclado:**
+  - `←` `→` `↑` `↓`: celda o fila vecina. `Inicio` / `Fin`: primera o última de la fila; con `Ctrl`, de la grilla.
+  - `Re Pág` / `Av Pág`: una página arriba o abajo.
+  - `Espacio`: elige la fila. `Ctrl+A`: todas (en `multiple`).
+  - `Enter`: ordena desde un encabezado; ejecuta `onRowAction` desde una fila.
+  - Escribir: salta a la fila cuyo encabezado empieza con esas letras.
+- **Roles:** `grid`, `row`, `columnheader`, `rowheader` y `gridcell`. Las filas elegidas llevan `aria-selected`; la columna ordenada, `aria-sort`. Al cambiar el orden, React Aria lo anuncia.
+- **Casillas:** nombradas con "Seleccionar" más el encabezado de la fila, y con área táctil de 24 px.
+- **Foco visible:** un anillo por dentro de la celda o fila, que el borde con scroll no corta.
+
+<Stories />
