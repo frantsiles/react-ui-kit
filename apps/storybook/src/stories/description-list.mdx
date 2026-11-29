@@ -1,0 +1,53 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as DescriptionListStories from './description-list.stories';
+
+<Meta of={DescriptionListStories} />
+
+# DescriptionList
+
+Lista de pares etiqueta-valor (`<dl>`) para los datos de una ficha: correo, teléfono, plan, fecha de alta.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** mostrar (no editar) los datos de un registro: la ficha de un cliente, el detalle de un pedido, el resumen antes de confirmar.
+- **No:**
+  - **Varios registros para comparar:** [`Table`](?path=/docs/datos-table--docs).
+  - **Editar los datos:** un formulario con `Field`.
+  - **Una o dos cifras destacadas:** [`Stat`](?path=/docs/contenido-stat--docs).
+
+## Uso
+
+```tsx
+<DescriptionList columns={2}>
+  <DescriptionListItem term="Correo">{cliente.correo}</DescriptionListItem>
+  <DescriptionListItem term="Teléfono">{cliente.telefono}</DescriptionListItem>
+  <DescriptionListItem term="Nota" fullWidth>
+    {cliente.nota}
+  </DescriptionListItem>
+</DescriptionList>
+```
+
+- **`columns`:** 1, 2 o 3, según el ancho del **contenedor** (container queries). En una tarjeta angosta queda en una columna aunque pida más.
+- **`layout`:** `stacked` (etiqueta arriba, por defecto) o `inline` (etiqueta al lado del valor cuando hay ancho).
+- **`DescriptionListItem`:** `term` es la etiqueta; el contenido, el valor (texto, `Link`, `Badge`…). `fullWidth` ocupa todas las columnas.
+- **Valor vacío:** muestra "—" y el lector lee "Sin datos" (o `emptyLabel`), en vez de un hueco que parece un error.
+
+### Hacer y evitar
+
+- **Hacer:** etiquetas cortas y en el mismo orden en todas las fichas del mismo tipo.
+- **Hacer:** valores con formato del idioma (fechas, montos).
+- **Evitar:** meter controles de edición dentro. Para editar, abre un formulario (por ejemplo, en un `Drawer`).
+
+## Accesibilidad
+
+No hay patrón APG: es HTML semántico.
+
+- **`<dl>`, `<dt>` y `<dd>`:** cada par se agrupa en un `<div>`, que HTML permite dentro de `<dl>`. Los lectores de pantalla anuncian la lista y la cantidad de pares, y leen cada etiqueta con su valor.
+- **Valor vacío:** el guion es decorativo (`aria-hidden`) y se lee "Sin datos".
+- **Orden:** el orden visual en columnas es el mismo que el del código, fila por fila.
+- **Zoom y textos largos:** los valores se cortan en varias líneas, sin desbordar.
+
+<Stories />

@@ -42,6 +42,8 @@ export interface Messages {
   'dataGrid.selection': string;
   /** Botón de `DatePicker` que abre el calendario; se lee junto con la etiqueta del campo. */
   'datePicker.open': string;
+  /** Lo que lee el lector en un valor vacío de `DescriptionListItem`. */
+  'descriptionList.empty': string;
   /** Botón para cerrar un `Dialog`. */
   'dialog.close': string;
   /** Título de `ErrorSummary` con la cantidad de errores. */
@@ -139,6 +141,7 @@ const es: Messages = {
   'dataGrid.selectRow': 'Seleccionar',
   'dataGrid.selection': 'Selección',
   'datePicker.open': 'Abrir calendario',
+  'descriptionList.empty': 'Sin datos',
   'dialog.close': 'Cerrar',
   'errorSummary.title': (count) =>
     count === 1
@@ -214,6 +217,7 @@ const en: Messages = {
   'dataGrid.selectRow': 'Select',
   'dataGrid.selection': 'Selection',
   'datePicker.open': 'Open calendar',
+  'descriptionList.empty': 'No data',
   'dialog.close': 'Close',
   'errorSummary.title': (count) =>
     count === 1
