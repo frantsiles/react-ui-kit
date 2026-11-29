@@ -1,0 +1,54 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as FilterChipStories from './filter-chip.stories';
+
+<Meta of={FilterChipStories} />
+
+# FilterChip
+
+Filtro rápido que se activa y desactiva con un clic. Es un botón de alternar con forma de píldora.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** filtros frecuentes sobre una lista o una tabla, a la vista y de un clic: "Activos", "VIP", "Con saldo pendiente".
+- **No:**
+  - **Mostrar los filtros ya aplicados, con opción de quitarlos:** [`Tag`](?path=/docs/etiquetas-tag--docs) con `onRemove`.
+  - **Un dato de formulario:** [`CheckboxGroup`](?path=/docs/selección-checkboxgroup--docs).
+  - **Elegir una sola opción entre varias** (vista lista / tarjetas): [`ToggleButtonGroup`](?path=/docs/acciones-togglebuttongroup--docs).
+
+## Uso
+
+```tsx
+<div role="group" aria-labelledby="filtros">
+  <Text id="filtros">Filtros rápidos</Text>
+  <Inline gap="xs">
+    <FilterChip pressed={soloActivos} onChange={setSoloActivos} count={128}>
+      Activos
+    </FilterChip>
+  </Inline>
+</div>
+```
+
+- **`pressed` / `defaultPressed` / `onChange`:** activo o no. `onChange` recibe el estado nuevo.
+- **`count`:** la cantidad de resultados con ese filtro. Se lee con el nombre ("Activos, 128").
+- **`size`:** `sm` (24 px de alto) o `md` (32 px).
+- **El resto de props** van al `<button>`.
+
+### Hacer y evitar
+
+- **Hacer:** agrupar los chips en un `group` con un nombre visible ("Filtros rápidos").
+- **Hacer:** aplicar el filtro al instante y anunciar el resultado ("12 clientes") en una región viva.
+- **Evitar:** chips con textos largos o más de seis u ocho en una fila.
+
+## Accesibilidad
+
+Patrón [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) de APG, en su variante de alternar.
+
+- **Rol y estado:** un `<button>` nativo con `aria-pressed`. El lector anuncia "Activos, botón de alternar, presionado".
+- **Teclado:** `Tab` llega a cada chip; `Enter` o `Espacio` lo alternan.
+- **No solo color:** activo, muestra una marca (✓) además del color.
+- **Área táctil:** al menos 24 px de alto (`sm`).
+
+<Stories />
