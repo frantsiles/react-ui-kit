@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LocaleProvider } from '../fundamentos/locale-provider';
 import {
@@ -7,6 +7,7 @@ import {
   DataGridBody,
   DataGridCell,
   DataGridColumn,
+  DataGridEditableCell,
   DataGridHeader,
   DataGridRow,
   type DataGridProps,
@@ -188,5 +189,152 @@ describe('DataGrid', () => {
       <Example selectionMode="multiple" defaultValue={['F-2041']} />,
     );
     await expect(container).toHaveNoAxeViolations();
+  });
+});
+
+function EditableExample({
+  onChange,
+  validate,
+}: {
+  onChange: (id: string, value: string) => void;
+  validate?: (value: string) => string | undefined;
+}) {
+  const [items, setItems] = useState(rows);
+  return (
+    <DataGrid aria-label="Facturas">
+      <DataGridHeader>
+        <DataGridColumn id="id" rowHeader>
+          Factura
+        </DataGridColumn>
+        <DataGridColumn id="client">Cliente</DataGridColumn>
+      </DataGridHeader>
+      <DataGridBody items={items}>
+        {(row) => (
+          <DataGridRow id={row.id}>
+            <DataGridCell>{row.id}</DataGridCell>
+            <DataGridEditableCell
+              label="Cliente"
+              value={row.client}
+              validate={validate}
+              onChange={(value) => {
+                onChange(row.id, value);
+                setItems((current) =>
+                  current.map((item) =>
+                    item.id === row.id ? { ...item, client: value } : item,
+                  ),
+                );
+              }}
+            />
+          </DataGridRow>
+        )}
+      </DataGridBody>
+    </DataGrid>
+  );
+}
+
+/** Lleva el foco a la celda "Ana Mora" con el teclado. */
+async function focusAnaCell(user: ReturnType<typeof userEvent.setup>) {
+  await user.tab();
+  await user.keyboard('{ArrowRight}{ArrowRight}');
+  const cell = screen.getByRole('gridcell', { name: /Ana Mora/ });
+  expect(cell).toHaveFocus();
+  return cell;
+}
+
+describe('DataGridEditableCell', () => {
+  it('la celda avisa que se puede editar', () => {
+    render(<EditableExample onChange={vi.fn()} />);
+    expect(
+      screen.getByRole('gridcell', { name: 'Ana Mora Enter para editar' }),
+    ).toBeInTheDocument();
+  });
+
+  it('Enter abre el panel, Enter guarda y el foco vuelve a la celda', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<EditableExample onChange={onChange} />);
+    const cell = await focusAnaCell(user);
+
+    await user.keyboard('{Enter}');
+    const dialog = await screen.findByRole('dialog', { name: 'Cliente' });
+    const input = within(dialog).getByRole('textbox', { name: 'Cliente' });
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue('Ana Mora');
+
+    // Las flechas y las letras van al campo, no a la grilla
+    await user.keyboard('{End}{ArrowLeft}');
+    await user.clear(input);
+    await user.type(input, 'Ana Castro{Enter}');
+    expect(onChange).toHaveBeenCalledWith('F-2041', 'Ana Castro');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('gridcell', { name: /Ana Castro/ })).toHaveFocus();
+    expect(cell.isConnected ? cell : null).not.toBeNull();
+  });
+
+  it('Escape descarta sin guardar', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<EditableExample onChange={onChange} />);
+    await focusAnaCell(user);
+    await user.keyboard('{F2}');
+    const input = await screen.findByRole('textbox', { name: 'Cliente' });
+    await user.type(input, ' X');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(onChange).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(screen.getByRole('gridcell', { name: /Ana Mora/ })).toHaveFocus(),
+    );
+  });
+
+  it('Cancelar cierra; sin cambios no llama a onChange', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<EditableExample onChange={onChange} />);
+    await user.dblClick(screen.getByRole('gridcell', { name: /Carlos Vega/ }));
+    const dialog = await screen.findByRole('dialog', { name: 'Cliente' });
+    await user.click(within(dialog).getByRole('button', { name: 'Guardar' }));
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await user.dblClick(screen.getByRole('gridcell', { name: /Carlos Vega/ }));
+    await user.click(
+      within(await screen.findByRole('dialog')).getByRole('button', {
+        name: 'Cancelar',
+      }),
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('con error de validación no guarda y lo muestra', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <EditableExample
+        onChange={onChange}
+        validate={(value) =>
+          value.trim() === '' ? 'Escribe el nombre del cliente' : undefined
+        }
+      />,
+    );
+    await focusAnaCell(user);
+    await user.keyboard('{Enter}');
+    const input = await screen.findByRole('textbox', { name: 'Cliente' });
+    await user.clear(input);
+    await user.keyboard('{Enter}');
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(input).toHaveAccessibleDescription(
+      expect.stringContaining('Escribe el nombre del cliente'),
+    );
+  });
+
+  it('sin violaciones de axe, con el panel abierto', async () => {
+    const user = userEvent.setup();
+    const { baseElement } = render(<EditableExample onChange={vi.fn()} />);
+    await focusAnaCell(user);
+    await user.keyboard('{Enter}');
+    await screen.findByRole('dialog');
+    await expect(baseElement).toHaveNoAxeViolations();
   });
 });

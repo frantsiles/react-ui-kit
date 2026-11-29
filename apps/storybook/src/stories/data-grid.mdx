@@ -17,7 +17,7 @@ Grilla de datos interactiva: se recorre celda por celda con el teclado, permite 
   - **Datos que solo se leen:** [`Table`](?path=/docs/datos-table--docs). Es más simple para el lector de pantalla, que usa sus atajos de tabla de siempre.
   - **Elegir una opción de una lista:** [`ListBox`](?path=/docs/colecciones-listbox--docs) o [`Select`](?path=/docs/colecciones-select--docs).
 
-> **Estado:** esta primera versión cubre selección, orden, acción por fila y teclado por celdas. La edición de celdas y la virtualización (miles de filas) vienen en las siguientes.
+> **Estado:** cubre selección, orden, acción por fila, teclado por celdas y edición de celdas de texto. La virtualización (miles de filas) viene en la siguiente versión.
 
 ## Uso
 
@@ -63,12 +63,23 @@ Grilla de datos interactiva: se recorre celda por celda con el teclado, permite 
 - **`maxHeight`:** alto máximo; al superarlo se desplaza con el encabezado fijo.
 - **`emptyState`** en `DataGridBody`: el texto cuando no hay filas ("Sin datos" por defecto).
 - **Celdas con componentes** (como `Badge`): pasa `textValue` con el texto que debe leer el lector.
+- **Celdas editables:** `DataGridEditableCell` en lugar de `DataGridCell`, con `value`, `onChange` y `label` (el nombre del campo, normalmente el de la columna). `Enter`, `F2` o doble clic abren un panel junto a la celda con un campo de texto, "Guardar" y "Cancelar". `validate` devuelve un mensaje de error para no guardar. La grilla no guarda nada: `onChange` avisa y la aplicación actualiza sus datos.
+
+```tsx
+<DataGridEditableCell
+  label="Cliente"
+  value={factura.cliente}
+  validate={(v) => (v.trim() ? undefined : 'Escribe el nombre del cliente.')}
+  onChange={(v) => actualizar(factura.id, v)}
+/>
+```
 
 ### Hacer y evitar
 
 - **Hacer:** mostrar cuántas filas están elegidas y las acciones en lote cerca de la grilla.
 - **Hacer:** estados con [`Badge`](?path=/docs/etiquetas-badge--docs) (color y texto). La fila elegida ya lleva casilla marcada además del color.
-- **Evitar:** botones o enlaces dentro de las celdas en esta versión; usa `onRowAction` para la acción principal.
+- **Evitar:** botones o enlaces dentro de las celdas; usa `onRowAction` para la acción principal y `DataGridEditableCell` para editar.
+- **Evitar:** editar en celdas de una grilla con `onRowAction`: `Enter` en una celda editable abre el editor, no la acción. Deja la acción en otra columna (el encabezado de fila) o con doble clic.
 - **Evitar:** `DataGrid` para datos que nadie va a elegir ni abrir: `Table` es más liviana y más fácil de recorrer con el lector.
 
 ## Accesibilidad
@@ -85,5 +96,6 @@ Patrón [Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) de APG, con [Data
 - **Roles:** `grid`, `row`, `columnheader`, `rowheader` y `gridcell`. Las filas elegidas llevan `aria-selected`; la columna ordenada, `aria-sort`. Al cambiar el orden, React Aria lo anuncia.
 - **Casillas:** nombradas con "Seleccionar" más el encabezado de la fila, y con área táctil de 24 px.
 - **Foco visible:** un anillo por dentro de la celda o fila, que el borde con scroll no corta.
+- **Edición** (patrón de edición de APG Data Grid): `Enter` o `F2` en la celda abren el editor; el foco pasa al campo, con etiqueta visible. `Enter` guarda y `Escape` descarta; en ambos casos el foco vuelve a la celda. La celda editable agrega la pista oculta "Enter para editar" a su nombre, y un lápiz decorativo al pasar o enfocar. Los errores de `validate` se anuncian con el campo (`aria-describedby`).
 
 <Stories />
