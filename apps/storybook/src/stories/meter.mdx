@@ -1,0 +1,52 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as MeterStories from './meter.stories';
+
+<Meta of={MeterStories} />
+
+# Meter
+
+Medidor de un valor dentro de un rango conocido: el uso de una cuota, la fortaleza de una contraseña, el nivel de batería.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** una medida que se lee como "cuánto hay" o "qué tan bien está".
+- **No:**
+  - **Una tarea que avanza y termina:** [`ProgressBar`](?path=/docs/carga-progressbar--docs).
+  - **Un número que importa por sí solo** (ventas del mes): texto, o un indicador destacado.
+
+## Uso
+
+```tsx
+<Meter
+  label="Fortaleza de la contraseña"
+  value={nivel}
+  max={4}
+  valueLabel={['', 'Débil', 'Aceptable', 'Buena', 'Fuerte'][nivel]}
+  tone={nivel < 2 ? 'danger' : nivel < 3 ? 'warning' : 'success'}
+/>
+```
+
+- **`value`, `min`, `max`:** por defecto de 0 a 100. El valor se muestra como porcentaje, o con `formatOptions` (`{ style: 'unit', unit: 'gigabyte' }`).
+- **`valueLabel`:** el texto del valor ("Fuerte", "7,5 GB de 10"). Se muestra y lo lee el lector de pantalla.
+- **`tone`:** el color según qué tan bien está el valor. Es un apoyo, no la información.
+- **`label`, `description`, `size`, `showValue`:** como en `ProgressBar`.
+
+### Hacer y evitar
+
+- **Hacer:** acompañar el color con `valueLabel`. "Débil" en rojo, nunca rojo solo.
+- **Hacer:** en la contraseña, decir también qué falta en la ayuda del `Field` ("Agrega un número").
+- **Evitar:** usar `Meter` para mostrar el avance de una tarea.
+
+## Accesibilidad
+
+Patrón [Meter](https://www.w3.org/WAI/ARIA/apg/patterns/meter/) de APG. Lo implementa React Aria (`Meter`).
+
+- **Nombre y valor:** rol `meter`, nombre de la etiqueta, descripción de `description`, y valores en `aria-valuenow`, `aria-valuemin`, `aria-valuemax` y `aria-valuetext`.
+- **Valor visible:** oculto para el lector, que ya lo lee en `aria-valuetext`.
+- **No solo color:** el `tone` siempre va con texto (WCAG 1.4.1).
+- **Contraste:** la barra tiene borde para distinguirse del fondo (WCAG 1.4.11).
+
+<Stories />

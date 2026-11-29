@@ -142,7 +142,7 @@ const preview: Preview = {
           'Avisos',
           ['Alert', 'ErrorSummary'],
           'Carga',
-          ['Spinner', 'Skeleton'],
+          ['Spinner', 'Skeleton', 'ProgressBar', 'Meter'],
           'Contenido',
           'Decisiones de arquitectura',
         ],

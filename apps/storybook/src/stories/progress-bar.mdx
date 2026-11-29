@@ -1,0 +1,54 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as ProgressBarStories from './progress-bar.stories';
+
+<Meta of={ProgressBarStories} />
+
+# ProgressBar
+
+Barra de progreso de una tarea: una subida, un proceso largo, los pasos completados de un perfil.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** tareas que avanzan y terminan, con un valor conocido (porcentaje, archivos, pasos). Sin `value` es indeterminada.
+- **No:**
+  - **Una medida que no avanza** (uso de una cuota, fortaleza de una contraseña): [`Meter`](?path=/docs/carga-meter--docs).
+  - **Una carga corta sin valor, en un botón o una zona chica:** [`Spinner`](?path=/docs/carga-spinner--docs).
+  - **El contenido que todavía no llega:** [`Skeleton`](?path=/docs/carga-skeleton--docs).
+  - **Pasos con nombre:** `Stepper`.
+
+## Uso
+
+```tsx
+<ProgressBar label="Subiendo foto.jpg" value={progreso} />
+<ProgressBar label="Perfil completo" value={3} max={5} valueLabel="3 de 5 pasos" />
+<ProgressBar label="Procesando" />  {/* indeterminada */}
+```
+
+- **`label`:** etiqueta visible. Si no cabe, usa `aria-label`.
+- **`value`, `min`, `max`:** por defecto de 0 a 100. El valor se muestra como porcentaje en el formato del idioma, o con `formatOptions`.
+- **`valueLabel`:** texto propio del valor ("3 de 5 pasos"). Se muestra y lo lee el lector de pantalla.
+- **`description`:** detalle bajo la barra, como el nombre del archivo o qué falta.
+- **`tone`:** `success` al terminar y `danger` si falló, siempre con un texto que lo diga.
+- **`showValue={false}`:** oculta el valor visible. El lector de pantalla lo sigue leyendo.
+
+### Hacer y evitar
+
+- **Hacer:** decir qué está pasando en la etiqueta ("Subiendo foto.jpg"), no solo "Cargando".
+- **Hacer:** cuando la tarea termina, avisarlo con texto o con un [`Toast`](?path=/docs/overlays-toast--docs). La barra no lo anuncia sola.
+- **Evitar:** actualizar el valor muchas veces por segundo con pasos mínimos. Redondea a enteros.
+- **Evitar:** el color como única señal de error o de éxito.
+
+## Accesibilidad
+
+Rol `progressbar` (no hay patrón APG; sigue [ARIA](https://www.w3.org/TR/wai-aria-1.2/#progressbar)). Lo implementa React Aria (`ProgressBar`).
+
+- **Nombre y valor:** el nombre sale de la etiqueta (`aria-labelledby`), la descripción de `description` (`aria-describedby`). Los valores van en `aria-valuenow`, `aria-valuemin`, `aria-valuemax` y `aria-valuetext`.
+- **Valor visible:** el porcentaje que se ve junto a la etiqueta está oculto para el lector, porque ya lo lee en `aria-valuetext`.
+- **Indeterminada:** sin `aria-valuenow`. La animación se hace más lenta con movimiento reducido, pero no se detiene, para que no parezca colgada.
+- **Cambios:** los lectores no anuncian cada cambio de valor. Lo leen al llegar a la barra. Para avisar el final, usa un mensaje en una región viva.
+- **Contraste:** la barra tiene borde para distinguirse del fondo (WCAG 1.4.11).
+
+<Stories />
