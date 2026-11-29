@@ -1,0 +1,65 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as FileUploadStories from './file-upload.stories';
+
+<Meta of={FileUploadStories} />
+
+# FileUpload
+
+Campo para adjuntar archivos: con el botón o arrastrándolos a la zona. Muestra la lista de elegidos con su tamaño y un botón para quitar cada uno.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** adjuntar documentos o imágenes en un formulario: un contrato, comprobantes, fotos de un reclamo.
+- **No:**
+  - **Subir y procesar en segundo plano, con progreso por archivo:** este campo solo elige archivos. La subida la hace la aplicación al enviar el formulario o en `onChange`.
+  - **Editar una imagen (recortar un avatar):** necesita su propio flujo.
+
+## Uso
+
+```tsx
+<Field
+  label="Comprobantes"
+  description="PDF o imágenes, hasta 1 MB."
+  error={error}
+>
+  <FileUpload
+    name="comprobantes"
+    multiple
+    accept="application/pdf,image/*"
+    maxSize={1024 * 1024}
+    maxFiles={3}
+    onChange={setArchivos}
+    onReject={(rechazados) => setError(mensaje(rechazados))}
+  />
+</Field>
+```
+
+- **Dentro de un `Field`:** toma de él la etiqueta, la descripción, el error, `required`, `disabled` y `size`, igual que `Input`.
+- **`accept`:** el mismo formato que el atributo de HTML (`'image/*,.pdf'`). Filtra el diálogo del sistema y también lo que se suelta en la zona.
+- **`multiple`:** cada elección o archivo soltado se suma a los ya elegidos. Sin `multiple`, el nuevo reemplaza al anterior.
+- **`maxSize`** (bytes por archivo) y **`maxFiles`:** lo que no cumple no entra a la lista y llega a `onReject` con su motivo (`'type'`, `'size'` o `'count'`). El campo no muestra mensajes propios: el error lo muestra el `Field`.
+- **`value` / `defaultValue` / `onChange`:** la lista de `File`. Con `name`, el `<input>` lleva la misma lista y el formulario la envía (`multipart/form-data`).
+
+### Hacer y evitar
+
+- **Hacer:** decir en la descripción del `Field` qué tipos y tamaños se aceptan.
+- **Hacer:** explicar en el error qué archivo quedó afuera y por qué ("fachada.jpg supera 1 MB").
+- **Hacer:** validar tipo y tamaño también en el servidor. `accept` y `maxSize` solo ayudan a quien completa el formulario.
+- **Evitar:** depender solo de arrastrar. El botón siempre está y es la vía para teclado, lectores de pantalla y pantallas táctiles.
+- **Evitar:** mostrar o guardar el contenido de los archivos sin que la persona lo pida. Ver [Guías/Seguridad](?path=/docs/guías-seguridad--docs).
+
+## Accesibilidad
+
+No hay un patrón de APG para subir archivos: se usa el `<input type="file">` nativo (HTML primero, ADR 0003), que ya tiene teclado, anuncio y diálogo del sistema en todos los navegadores y lectores.
+
+- **Control:** el input está oculto a la vista pero sigue en el orden de `Tab`, con su rol nativo. Se nombra con la etiqueta del `Field` más el texto visible de la zona ("Contrato firmado, Elegir archivo o arrástralo aquí"). Así quien usa control por voz puede decir "Elegir archivo" (WCAG 2.5.3).
+- **Teclado:** `Tab` llega al campo y `Enter` o `Espacio` abren el diálogo del sistema. El anillo de foco se ve en la zona entera.
+- **Arrastrar es opcional:** la zona se resalta al arrastrar encima (borde continuo y fondo), pero todo se puede hacer con el botón (WCAG 2.5.7).
+- **Lista:** cada archivo muestra nombre y tamaño en el formato del idioma ("1,5 MB"). Su botón "Quitar" lleva el nombre del archivo y un área táctil de 24 px. Al quitar uno, el foco pasa al siguiente "Quitar", o al campo si no quedan.
+- **Anuncios:** una región `status` oculta dice cuántos archivos quedaron ("2 archivos elegidos") al elegir, soltar o quitar.
+- **Errores:** con `error` en el `Field`, el input lleva `aria-invalid` y el mensaje en `aria-describedby`, y la zona se marca en rojo.
+
+<Stories />

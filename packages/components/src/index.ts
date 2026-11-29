@@ -108,6 +108,12 @@ export {
   type FieldProps,
 } from './lib/fundamentos/field';
 export {
+  FileUpload,
+  type FileRejection,
+  type FileRejectionReason,
+  type FileUploadProps,
+} from './lib/datos/file-upload';
+export {
   Footer,
   FooterLink,
   FooterSection,

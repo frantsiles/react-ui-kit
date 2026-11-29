@@ -62,6 +62,7 @@ const ICONS = [
   'search',
   'trash',
   ['triangle-alert', 'triangle-exclamation-point'],
+  'upload',
   'user',
   'x',
 ];
