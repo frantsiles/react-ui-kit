@@ -140,6 +140,7 @@ const preview: Preview = {
           'Datos',
           ['Table', 'DataGrid', 'Tree', 'Calendar', 'DatePicker', 'FileUpload'],
           'Avisos',
+          ['Alert', 'ErrorSummary'],
           'Carga',
           ['Spinner', 'Skeleton'],
           'Contenido',
