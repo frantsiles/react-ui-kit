@@ -15,6 +15,13 @@ export default defineConfig({
     },
   },
   plugins: [react()],
+  // En el navegador no hay `process`: react-stately lo lee para saber si está
+  // en tests (y entonces el Virtualizer dibuja todo). VIRT_ON pide virtualizar
+  // de verdad, como en producción.
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('test'),
+    'process.env.VIRT_ON': JSON.stringify('1'),
+  },
   test: {
     globals: true,
     environment: 'jsdom',

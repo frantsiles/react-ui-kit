@@ -8,6 +8,7 @@ import {
   type CSSProperties,
   type ReactNode,
   type Ref,
+  type RefObject,
 } from 'react';
 import {
   Cell as AriaCell,
@@ -19,7 +20,10 @@ import {
   Table as AriaTable,
   TableBody as AriaTableBody,
   TableHeader as AriaTableHeader,
+  TableLayout,
+  TableStateContext,
   useTableOptions,
+  Virtualizer,
   type Selection,
   type SortDescriptor as AriaSortDescriptor,
 } from 'react-aria-components';
@@ -37,7 +41,6 @@ import { Field } from '../fundamentos/field';
 import { Input } from '../fundamentos/input';
 import { useMessages } from '../fundamentos/locale-provider';
 import type { ControlSize } from '../fundamentos/types';
-import { mergeRefs } from '../internal/merge-refs';
 import { popoverSurfaceClasses } from '../overlays/popover';
 import type { SortDescriptor, TableAlign } from './table';
 
@@ -93,20 +96,38 @@ export type DataGridProps = DataGridName &
     onRowAction?: ((id: string) => void) | undefined;
     /** Alto máximo (cualquier longitud CSS). Al superarlo, desplaza con el encabezado fijo. */
     maxHeight?: string | undefined;
+    /**
+     * Dibuja solo las filas visibles, para miles de filas. Necesita un alto
+     * máximo (`maxHeight`, por defecto `24rem`). Las columnas reparten el
+     * ancho por igual salvo las que tengan `width`.
+     */
+    virtualized?: boolean | undefined;
     className?: string | undefined;
     /** Ref a la grilla (`role="grid"`). */
     ref?: Ref<HTMLTableElement> | undefined;
   };
 
+/** Lo que la grilla necesita leer del estado de React Aria. */
+interface GridStateSnapshot {
+  collection: { rows: readonly { key: unknown; type: string }[] };
+  disabledKeys: ReadonlySet<unknown>;
+}
+
 interface DataGridState {
   size: ControlSize;
   /** Hay `onRowAction`: las filas responden al clic aunque no haya selección. */
   hasRowAction: boolean;
+  /** Solo se dibujan las filas visibles: celdas `div` posicionadas. */
+  virtualized: boolean;
+  /** Estado de React Aria, para pasar "Seleccionar todo" a ids. */
+  stateRef: RefObject<GridStateSnapshot | null> | undefined;
 }
 
 const DataGridContext = createContext<DataGridState>({
   size: 'md',
   hasRowAction: false,
+  virtualized: false,
+  stateRef: undefined,
 });
 
 function toKeys(
@@ -129,6 +150,23 @@ const alignClasses: Record<TableAlign, string> = {
   end: 'text-end tabular-nums whitespace-nowrap',
 };
 
+/* Virtualizada, cada celda es un `div` con alto propio: el contenido se centra con flex */
+const virtualAlignClasses: Record<TableAlign, string> = {
+  start: 'flex size-full items-center',
+  center: 'flex size-full items-center justify-center',
+  end: 'flex size-full items-center justify-end',
+};
+
+/** Alto estimado de fila y encabezado (px) por tamaño; luego se mide. */
+const estimatedRowHeight: Record<ControlSize, number> = {
+  sm: 33,
+  md: 41,
+  lg: 49,
+};
+
+/** Ancho de la columna de casillas: 24 px de casilla más su padding. */
+const selectionColumnWidth = 40;
+
 /* Anillo de foco hacia adentro: afuera lo cortaría el borde con scroll */
 const insetFocusRing =
   'outline-hidden data-focus-visible:outline-solid data-focus-visible:outline-[length:var(--ui-focus-ring-width)] data-focus-visible:-outline-offset-[var(--ui-focus-ring-width)] data-focus-visible:outline-ui-focus';
@@ -145,24 +183,27 @@ export function DataGrid(props: DataGridProps) {
     sortDescriptor,
     onSortChange,
     onRowAction,
-    maxHeight,
+    maxHeight: maxHeightProp,
+    virtualized = false,
     className,
     ref,
   } = props;
-  const innerRef = useRef<HTMLTableElement>(null);
+  const stateRef = useRef<GridStateSnapshot | null>(null);
   const selectionMode = props.selectionMode ?? 'none';
+  const maxHeight = maxHeightProp ?? (virtualized ? '24rem' : undefined);
+
+  const allRowIds = () => {
+    const state = stateRef.current;
+    if (!state) return [];
+    return state.collection.rows
+      .filter((row) => row.type === 'item' && !state.disabledKeys.has(row.key))
+      .map((row) => String(row.key));
+  };
 
   const handleChange = (keys: Selection) => {
-    // "Seleccionar todo" llega como 'all': lo pasamos a los ids de las filas
-    const values =
-      keys === 'all'
-        ? Array.from(
-            innerRef.current?.querySelectorAll<HTMLElement>(
-              'tbody [role="row"][data-key]:not([aria-disabled="true"])',
-            ) ?? [],
-            (row) => row.dataset['key'] ?? '',
-          )
-        : Array.from(keys, String);
+    // "Seleccionar todo" llega como 'all': lo pasamos a los ids de todas las
+    // filas, también las que no están dibujadas (virtualizada)
+    const values = keys === 'all' ? allRowIds() : Array.from(keys, String);
     if (props.selectionMode === 'multiple') props.onChange?.(values);
     else if (props.selectionMode === 'single')
       props.onChange?.(values[0] ?? null);
@@ -174,49 +215,94 @@ export function DataGrid(props: DataGridProps) {
     ? { maxHeight }
     : undefined;
 
+  const table = (
+    <AriaTable
+      ref={ref}
+      // Virtualizada, la grilla misma es la zona con scroll
+      {...(virtualized && style && { style })}
+      {...(props['aria-label'] !== undefined
+        ? { 'aria-label': props['aria-label'] }
+        : { 'aria-labelledby': props['aria-labelledby'] })}
+      selectionMode={selectionMode}
+      // Clic o Espacio alternan la fila, sin borrar las demás
+      selectionBehavior="toggle"
+      {...(selectedKeys && { selectedKeys })}
+      {...(defaultSelectedKeys && { defaultSelectedKeys })}
+      onSelectionChange={handleChange}
+      {...(sortDescriptor && {
+        sortDescriptor: sortDescriptor as AriaSortDescriptor,
+      })}
+      {...(onSortChange && {
+        onSortChange: (sort: AriaSortDescriptor) =>
+          onSortChange({
+            column: String(sort.column),
+            direction: sort.direction,
+          }),
+      })}
+      {...(onRowAction && {
+        onRowAction: (key) => onRowAction(String(key)),
+      })}
+      className={cn(
+        virtualized
+          ? 'relative block w-full overflow-auto'
+          : 'w-full border-separate border-spacing-0',
+        'text-ui-fg',
+        size === 'sm' ? 'text-ui-body-sm' : 'text-ui-body',
+        insetFocusRing,
+        className,
+      )}
+    >
+      {children}
+    </AriaTable>
+  );
+
   return (
-    <DataGridContext value={{ size, hasRowAction: Boolean(onRowAction) }}>
+    <DataGridContext
+      value={{
+        size,
+        hasRowAction: Boolean(onRowAction),
+        virtualized,
+        stateRef,
+      }}
+    >
       <div
-        style={style}
+        {...(!virtualized && style && { style })}
         // isolate: el encabezado fijo no tapa a otras capas de la página
-        className="isolate min-w-0 overflow-auto rounded-lg border border-ui-border-subtle bg-ui-surface"
+        className={cn(
+          'isolate min-w-0 rounded-lg border border-ui-border-subtle bg-ui-surface',
+          virtualized ? 'overflow-hidden' : 'overflow-auto',
+        )}
       >
-        <AriaTable
-          ref={mergeRefs(innerRef, ref)}
-          {...(props['aria-label'] !== undefined
-            ? { 'aria-label': props['aria-label'] }
-            : { 'aria-labelledby': props['aria-labelledby'] })}
-          selectionMode={selectionMode}
-          // Clic o Espacio alternan la fila, sin borrar las demás
-          selectionBehavior="toggle"
-          {...(selectedKeys && { selectedKeys })}
-          {...(defaultSelectedKeys && { defaultSelectedKeys })}
-          onSelectionChange={handleChange}
-          {...(sortDescriptor && {
-            sortDescriptor: sortDescriptor as AriaSortDescriptor,
-          })}
-          {...(onSortChange && {
-            onSortChange: (sort: AriaSortDescriptor) =>
-              onSortChange({
-                column: String(sort.column),
-                direction: sort.direction,
-              }),
-          })}
-          {...(onRowAction && {
-            onRowAction: (key) => onRowAction(String(key)),
-          })}
-          className={cn(
-            'w-full border-separate border-spacing-0 text-ui-fg',
-            size === 'sm' ? 'text-ui-body-sm' : 'text-ui-body',
-            insetFocusRing,
-            className,
-          )}
-        >
-          {children}
-        </AriaTable>
+        {virtualized ? (
+          <Virtualizer
+            layout={TableLayout}
+            layoutOptions={{
+              estimatedRowHeight: estimatedRowHeight[size],
+              estimatedHeadingHeight: estimatedRowHeight[size],
+            }}
+          >
+            {table}
+          </Virtualizer>
+        ) : (
+          table
+        )}
       </div>
     </DataGridContext>
   );
+}
+
+/**
+ * Guarda el estado de React Aria para pasar "Seleccionar todo" a ids. Va
+ * dentro de una columna: solo ahí se dibuja en el árbol real de la grilla (los
+ * componentes de colección corren antes en un árbol aparte, sin el estado).
+ */
+function CaptureGridState() {
+  const { stateRef } = use(DataGridContext);
+  const state = use(TableStateContext);
+  useEffect(() => {
+    if (stateRef && state) stateRef.current = state as GridStateSnapshot;
+  });
+  return null;
 }
 
 /** Casilla de selección de React Aria, con el aspecto del `Checkbox` del kit. */
@@ -250,7 +336,10 @@ function SelectionCheckbox({ label }: { label: string }) {
 }
 
 const headerCellClasses =
-  'sticky top-0 z-(--ui-z-sticky) border-b border-ui-border bg-ui-surface-muted font-ui-semibold whitespace-nowrap text-ui-fg-muted';
+  'border-b border-ui-border bg-ui-surface-muted font-ui-semibold whitespace-nowrap text-ui-fg-muted';
+
+/** Sin virtualizar, el encabezado queda fijo con CSS; virtualizada lo fija el layout. */
+const stickyHeaderClasses = 'sticky top-0 z-(--ui-z-sticky)';
 
 export interface DataGridHeaderProps {
   /** Los `DataGridColumn`. */
@@ -263,22 +352,31 @@ export interface DataGridHeaderProps {
  */
 export function DataGridHeader({ children }: DataGridHeaderProps) {
   const { selectionMode } = useTableOptions();
-  const { size } = use(DataGridContext);
+  const { size, virtualized } = use(DataGridContext);
   const messages = useMessages();
 
   return (
     <AriaTableHeader>
       {selectionMode !== 'none' && (
         <AriaColumn
+          width={selectionColumnWidth}
+          minWidth={selectionColumnWidth}
           className={cn(
             headerCellClasses,
-            'w-0 px-ui-xs',
+            !virtualized && stickyHeaderClasses,
+            virtualized && virtualAlignClasses.center,
+            // Sin virtualizar, la columna se encoge a la casilla; virtualizada, el ancho lo da el layout
+            !virtualized && 'w-0',
+            'px-ui-xs',
             insetFocusRing,
             size === 'sm' ? 'py-0' : 'py-ui-xs',
           )}
         >
           {selectionMode === 'multiple' ? (
-            <SelectionCheckbox label={messages['dataGrid.selectAll']} />
+            <>
+              <SelectionCheckbox label={messages['dataGrid.selectAll']} />
+              <CaptureGridState />
+            </>
           ) : (
             <span className="sr-only">{messages['dataGrid.selection']}</span>
           )}
@@ -311,6 +409,13 @@ export interface DataGridColumnProps {
   align?: TableAlign | undefined;
   /** Texto para el lector si `children` no es texto. */
   textValue?: string | undefined;
+  /**
+   * Ancho en una grilla `virtualized`: px (`120`) o fracción (`'2fr'`). Por
+   * defecto `1fr`. Sin virtualizar, las columnas se ajustan al contenido.
+   */
+  width?: number | `${number}fr` | undefined;
+  /** Ancho mínimo en px en una grilla `virtualized`. */
+  minWidth?: number | undefined;
   className?: string | undefined;
 }
 
@@ -322,17 +427,22 @@ export function DataGridColumn({
   sortable = false,
   align = 'start',
   textValue,
+  width,
+  minWidth,
   className,
 }: DataGridColumnProps) {
-  const { size } = use(DataGridContext);
+  const { size, virtualized } = use(DataGridContext);
   return (
     <AriaColumn
       id={id}
       isRowHeader={rowHeader}
       allowsSorting={sortable}
       {...(textValue !== undefined && { textValue })}
+      {...(width !== undefined && { width })}
+      {...(minWidth !== undefined && { minWidth })}
       className={cn(
         headerCellClasses,
+        virtualized ? virtualAlignClasses[align] : stickyHeaderClasses,
         paddingClasses[size],
         alignClasses[align],
         sortable && 'cursor-pointer data-hovered:text-ui-fg',
@@ -414,7 +524,7 @@ export function DataGridRow({
   className,
 }: DataGridRowProps) {
   const { selectionMode } = useTableOptions();
-  const { hasRowAction } = use(DataGridContext);
+  const { hasRowAction, virtualized } = use(DataGridContext);
   const messages = useMessages();
   const hasSelection = selectionMode !== 'none';
 
@@ -433,7 +543,14 @@ export function DataGridRow({
       )}
     >
       {hasSelection && (
-        <AriaCell className={cn(cellBorder, 'px-ui-xs', insetFocusRing)}>
+        <AriaCell
+          className={cn(
+            cellBorder,
+            'px-ui-xs',
+            virtualized && virtualAlignClasses.center,
+            insetFocusRing,
+          )}
+        >
           <SelectionCheckbox label={messages['dataGrid.selectRow']} />
         </AriaCell>
       )}
@@ -458,13 +575,13 @@ export function DataGridCell({
   textValue,
   className,
 }: DataGridCellProps) {
-  const { size } = use(DataGridContext);
+  const { size, virtualized } = use(DataGridContext);
   return (
     <AriaCell
       {...(textValue !== undefined && { textValue })}
       className={cn(
         cellBorder,
-        'align-middle',
+        virtualized ? virtualAlignClasses[align] : 'align-middle',
         paddingClasses[size],
         alignClasses[align],
         insetFocusRing,
@@ -517,7 +634,7 @@ export function DataGridEditableCell({
   align = 'start',
   className,
 }: DataGridEditableCellProps) {
-  const { size } = use(DataGridContext);
+  const { size, virtualized } = use(DataGridContext);
   const messages = useMessages();
   const cellRef = useRef<HTMLTableCellElement>(null);
   const [open, setOpen] = useState(false);
@@ -587,7 +704,7 @@ export function DataGridEditableCell({
       className={cn(
         'group/cell cursor-text',
         cellBorder,
-        'align-middle',
+        virtualized ? virtualAlignClasses[align] : 'align-middle',
         paddingClasses[size],
         alignClasses[align],
         insetFocusRing,
