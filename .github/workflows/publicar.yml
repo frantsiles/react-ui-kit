@@ -103,8 +103,9 @@ jobs:
 
           # En orden de dependencias
           for name in core icons components; do
-            file=$(ls paquetes/frantsiles-${name}-*.tgz)
-            version=${file#paquetes/frantsiles-${name}-}
+            # Con ./ delante: sin eso npm toma `paquetes/x.tgz` por un repo de GitHub
+            file=$(ls ./paquetes/frantsiles-${name}-*.tgz)
+            version=${file#./paquetes/frantsiles-${name}-}
             version=${version%.tgz}
             # Reintentos seguros: lo ya publicado se salta
             if npm view "@frantsiles/${name}@${version}" version >/dev/null 2>&1; then
