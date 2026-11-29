@@ -137,7 +137,7 @@ const preview: Preview = {
           'Shell',
           ['Header', 'Footer', 'AppShell', 'PageHeader'],
           'Datos',
-          ['Table', 'DataGrid', 'Tree'],
+          ['Table', 'DataGrid', 'Tree', 'Calendar', 'DatePicker'],
           'Avisos',
           'Carga',
           ['Spinner', 'Skeleton'],

@@ -1,0 +1,64 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as DatePickerStories from './date-picker.stories';
+
+<Meta of={DatePickerStories} />
+
+# DatePicker
+
+Campo de fecha. Se escribe por partes (día, mes y año) o se elige en un calendario que se abre con un botón.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** cualquier fecha en un formulario: de entrega, de vencimiento, de nacimiento.
+- **No:**
+  - **Elegir viendo los días disponibles, como protagonista de la pantalla:** [`Calendar`](?path=/docs/datos-calendar--docs).
+  - **Un rango (desde / hasta):** por ahora, dos `DatePicker` con `min` y `max` encadenados.
+  - **Fecha y hora juntas:** todavía no lo cubre.
+
+## Uso
+
+```tsx
+<Field label="Fecha de entrega" error={error}>
+  <DatePicker
+    name="entrega"
+    value={fecha}
+    onChange={setFecha}
+    min="2025-03-01"
+    unavailable={esFinDeSemana}
+  />
+</Field>
+```
+
+- **Dentro de un `Field`:** toma de él la etiqueta, la descripción, el error, `required`, `disabled` y `size`, igual que `Input`.
+- **Fechas en ISO:** `value`, `defaultValue`, `min` y `max` son texto `'AAAA-MM-DD'`. `onChange` recibe la fecha en ISO cuando está completa y válida, o `null` si quedó incompleta o se borró.
+- **`name`:** envía la fecha en ISO con el `<form>`, sin importar cómo se muestre en pantalla.
+- **Límites:** `min`, `max` y `unavailable`, como en `Calendar`. Una fecha escrita fuera de rango marca el campo como inválido.
+- **Formato:** el orden de las partes y los separadores salen del idioma de [`LocaleProvider`](?path=/docs/guías-idioma-y-rtl--docs) (`dd/mm/aaaa` en español, `mm/dd/yyyy` en inglés de EE. UU.).
+- **`open` / `defaultOpen` / `onOpenChange`:** para controlar el panel del calendario.
+
+### Hacer y evitar
+
+- **Hacer:** decir en la descripción del `Field` qué fechas valen ("Solo días hábiles") si hay límites.
+- **Hacer:** validar también en el servidor. `min`, `max` y `unavailable` ayudan a quien completa el formulario, pero no protegen los datos.
+- **Evitar:** obligar a usar el calendario. Escribir la fecha siempre tiene que funcionar, y para fechas lejanas es lo más rápido.
+- **Evitar:** un placeholder con un ejemplo de fecha. Las partes vacías ya muestran el formato.
+
+## Accesibilidad
+
+Patrón [Date Picker Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) de APG. Lo implementa React Aria (`DatePicker`).
+
+- **Campo:** un grupo (`group`) nombrado con la etiqueta del `Field`. Cada parte es un `spinbutton` ("día", "mes", "año") con su valor, y lleva también la descripción y el error del `Field`.
+- **Teclado en el campo:**
+  - `Tab`: parte siguiente y, al final, el botón del calendario.
+  - Números: escriben la parte y pasan a la siguiente al completarla.
+  - `↑` `↓`: suben o bajan la parte enfocada.
+  - `Retroceso`: borra la parte.
+- **Botón del calendario:** "Abrir calendario" junto con la etiqueta del campo. Abre un diálogo no modal con el calendario y el foco en la fecha elegida, o en la de hoy.
+- **Teclado en el calendario:** el de [`Calendar`](?path=/docs/datos-calendar--docs). `Enter` elige y cierra, `Escape` cierra sin cambiar nada, y en ambos casos el foco vuelve al botón.
+- **Errores:** con `error` en el `Field`, cada parte lleva `aria-invalid` y el mensaje en `aria-describedby`.
+- **Foco visible:** el borde del campo muestra el anillo mientras se escribe, y la parte enfocada se resalta con fondo de color.
+
+<Stories />

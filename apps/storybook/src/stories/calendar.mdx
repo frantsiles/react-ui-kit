@@ -1,0 +1,59 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as CalendarStories from './calendar.stories';
+
+<Meta of={CalendarStories} />
+
+# Calendar
+
+Calendario de un mes para elegir una fecha, siempre a la vista.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** cuando el calendario es el contenido principal y ver los días ayuda a elegir. Por ejemplo, reservar un turno y ver qué días hay lugar, o un panel de agenda.
+- **No:**
+  - **Un campo de fecha en un formulario:** [`DatePicker`](?path=/docs/datos-datepicker--docs). Se puede escribir la fecha y el calendario solo se abre cuando hace falta.
+  - **Fechas lejanas, como la de nacimiento:** `DatePicker`. Escribirla es mucho más rápido que avanzar mes por mes.
+
+## Uso
+
+```tsx
+<Calendar
+  aria-label="Fecha de la cita"
+  value={fecha}
+  onChange={setFecha}
+  min="2025-03-01"
+  unavailable={esFeriado}
+/>
+```
+
+- **Fechas en ISO:** `value`, `defaultValue`, `min`, `max` y lo que recibe `onChange` son texto `'AAAA-MM-DD'` (`'2025-03-14'`). Se guardan y se envían tal cual, sin zona horaria.
+- **Nombre:** React Aria ya nombra el calendario con el mes visible. Con `aria-label` o `aria-labelledby` se agrega para qué es ("Fecha de la cita").
+- **`defaultFocusedValue`:** qué mes mostrar al inicio si no hay fecha elegida. Por defecto, el de hoy.
+- **Límites:** `min` y `max` cierran el rango (los botones de mes se deshabilitan en los bordes). `unavailable` recibe cada fecha en ISO y devuelve `true` para las que no se pueden elegir.
+- **Idioma:** el nombre del mes, los días de la semana y el primer día de la semana salen del idioma de [`LocaleProvider`](?path=/docs/guías-idioma-y-rtl--docs). En español la semana empieza el lunes.
+
+### Hacer y evitar
+
+- **Hacer:** explicar cerca del calendario por qué hay días no disponibles ("Sin turnos los fines de semana").
+- **Hacer:** limitar con `min` y `max` cuando el rango es conocido. Así nadie recorre meses en los que no puede elegir nada.
+- **Evitar:** usarlo solo, sin `aria-label`, cuando hay varios calendarios en la página.
+- **Evitar:** decidir el estado de un día solo por el color. El kit ya marca hoy con subrayado y los días no disponibles con tachado.
+
+## Accesibilidad
+
+Lo implementa React Aria (`Calendar`) con el calendario del patrón [Date Picker Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/) de APG.
+
+- **Estructura:** los días son una tabla (`grid`) con los nombres de la semana como encabezados de columna. Cada día es un botón nombrado con la fecha completa ("viernes, 14 de marzo de 2025").
+- **Teclado:**
+  - `←` `→`: día anterior o siguiente. `↑` `↓`: misma fecha de la semana anterior o siguiente.
+  - `Inicio` / `Fin`: primer o último día de la semana.
+  - `Re Pág` / `Av Pág`: mes anterior o siguiente; con `Mayús`, año anterior o siguiente.
+  - `Enter` o `Espacio`: elige la fecha enfocada.
+- **Anuncios:** al cambiar de mes, React Aria anuncia el mes nuevo, y al elegir, la fecha elegida.
+- **Estados:** la elegida lleva `aria-selected` y fondo de color. Hoy va subrayado y el lector lo anuncia como "hoy". Las fechas no elegibles van tachadas y con `aria-disabled`.
+- **Área táctil:** cada día mide 36 px y los botones de mes 32 px.
+
+<Stories />
