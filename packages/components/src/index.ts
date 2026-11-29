@@ -123,6 +123,7 @@ export {
   type NavBarMenuProps,
   type NavBarProps,
 } from './lib/navegacion/navbar';
+export { PageHeader, type PageHeaderProps } from './lib/shell/page-header';
 export { Pagination, type PaginationProps } from './lib/navegacion/pagination';
 export { PasswordInput, type PasswordInputProps } from './lib/fundamentos/password-input';
 export {

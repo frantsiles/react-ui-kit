@@ -131,7 +131,7 @@ Los bloques se adaptan al ancho de **su contenedor** (container queries), no al 
 | Header | NavBar, Menu, IconButton, Avatar, Drawer (menú en móvil) | 🚧 |
 | Footer | Link, Stack, Grid | 🚧 |
 | AppShell: Header + SideNav + Main + Footer | Todo lo anterior + enlace "Saltar al contenido" + regiones semánticas (`header`, `nav`, `main`, `footer`) | 🚧 |
-| PageHeader (título, breadcrumbs, acciones) | Heading, Breadcrumbs, Button | ⏳ |
+| PageHeader (título, breadcrumbs, acciones) | Heading, Breadcrumbs, Button | 🚧 |
 
 En móvil, el SideNav pasa a Drawer y el NavBar se colapsa en un botón de menú.
 

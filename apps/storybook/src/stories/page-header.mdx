@@ -1,0 +1,57 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as PageHeaderStories from './page-header.stories';
+
+<Meta of={PageHeaderStories} />
+
+# PageHeader
+
+Cabecera del contenido de una página: dónde estás (ruta), qué es (título y descripción) y qué puedes hacer (acciones).
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** al principio de cada página, dentro de `<main>` (en un [`AppShell`](?path=/docs/shell-appshell--docs), como primer hijo).
+- **No:**
+  - **Encabezado del sitio** (logo, navegación principal, cuenta): [`Header`](?path=/docs/shell-header--docs). `PageHeader` cambia en cada página; `Header` es igual en todas.
+  - **Título de una tarjeta o de una sección:** `CardHeader` o un [`Heading`](?path=/docs/texto-heading--docs) de nivel 2.
+
+## Uso
+
+```tsx
+<PageHeader
+  title="Facturas"
+  description="Todas las facturas emitidas."
+  breadcrumbs={
+    <Breadcrumbs>
+      <BreadcrumbItem href="/">Inicio</BreadcrumbItem>
+      <BreadcrumbItem>Facturas</BreadcrumbItem>
+    </Breadcrumbs>
+  }
+  actions={<Button>Nueva factura</Button>}
+/>
+```
+
+- **`title`:** el `h1` de la página. Si la página ya tiene otro `h1` (poco común), cámbialo con `headingLevel`.
+- **`breadcrumbs`:** un [`Breadcrumbs`](?path=/docs/navegación-breadcrumbs--docs). Omítelo en páginas de primer nivel.
+- **`actions`:** botones que afectan a toda la página. Van al costado del título si la cabecera mide al menos 36rem, y debajo si no. Se mide la cabecera, no la pantalla: con barra lateral, el contenido es más angosto.
+- **`description`:** una o dos frases. Se corta a un ancho cómodo de lectura.
+
+### Hacer y evitar
+
+- **Hacer:** una sola acción principal (`Button` sólido); el resto en `outline` o `ghost`.
+- **Hacer:** que el título coincida con el último paso de la ruta y con el `<title>` del documento.
+- **Evitar:** más de tres acciones. Agrupa las demás en un [`Menu`](?path=/docs/colecciones-menu--docs) "Más acciones".
+- **Evitar:** filtros o pestañas dentro de la cabecera; van debajo, en el contenido.
+
+## Accesibilidad
+
+No hay un patrón APG propio; combina [Breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/) con un encabezado de página.
+
+- **Título:** un `h1` real, el primero de `<main>`. Con el lector se llega a él saltando por encabezados, y es a donde lleva "Saltar al contenido".
+- **Orden:** ruta, título, descripción y acciones, en ese orden en el DOM y en pantalla (también cuando las acciones suben al costado).
+- **Ruta:** un `<nav>` con nombre "Ruta de navegación"; la página actual con `aria-current="page"`.
+- **Sin región propia:** es un `<div>`, no un `<header>`, para no crear una segunda región "banner" si se usa fuera de `<main>`.
+
+<Stories />

@@ -111,7 +111,7 @@ const preview: Preview = {
           'Navegación',
           ['Tabs', 'Accordion', 'Disclosure', 'Breadcrumbs', 'Pagination', 'NavBar', 'SideNav', 'Stepper'],
           'Shell',
-          ['Header', 'Footer', 'AppShell'],
+          ['Header', 'Footer', 'AppShell', 'PageHeader'],
           'Avisos',
           'Carga',
           ['Spinner', 'Skeleton'],
