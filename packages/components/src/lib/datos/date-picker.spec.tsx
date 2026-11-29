@@ -116,6 +116,18 @@ describe('DatePicker', () => {
     expect(hidden?.value).toBe('2025-03-14');
   });
 
+  it('al enfocar el id del Field, el foco llega a la primera parte', () => {
+    render(
+      <Field id="entrega" label="Fecha de entrega">
+        <DatePicker />
+      </Field>,
+    );
+    const group = screen.getByRole('group', { name: 'Fecha de entrega' });
+    expect(group).toHaveAttribute('id', 'entrega');
+    document.getElementById('entrega')?.focus();
+    expect(screen.getAllByRole('spinbutton')[0]).toHaveFocus();
+  });
+
   it('deshabilitado no se puede abrir ni editar', () => {
     render(<Example disabled defaultValue="2025-03-14" />);
     expect(
