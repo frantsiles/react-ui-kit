@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import { cn, focusRing } from '@my-ui/core';
-import { IconExternalLink } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconExternalLink } from '@frantsiles/icons';
 import { useMessages } from '../fundamentos/locale-provider';
 import { VisuallyHidden } from '../fundamentos/visually-hidden';
 

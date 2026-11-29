@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Avatar, Button, Skeleton } from '@my-ui/components';
+import { Avatar, Button, Skeleton } from '@frantsiles/components';
 
 const meta = {
   title: 'Carga/Skeleton',

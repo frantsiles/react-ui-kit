@@ -1,4 +1,4 @@
-import type { Space } from '@my-ui/core';
+import type { Space } from '@frantsiles/core';
 
 /*
  * Clases comunes de Stack e Inline, escritas completas para que Tailwind las

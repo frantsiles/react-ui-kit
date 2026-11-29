@@ -7,8 +7,8 @@ import {
   SelectValue as AriaSelectValue,
   type Key,
 } from 'react-aria-components';
-import { cn, focusRing } from '@my-ui/core';
-import { IconChevronDown } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconChevronDown } from '@frantsiles/icons';
 import { useFieldControl, useFieldLabelId } from '../fundamentos/field';
 import { controlSizeClasses, fieldBoxClasses } from '../fundamentos/field-styles';
 import { useMessages } from '../fundamentos/locale-provider';

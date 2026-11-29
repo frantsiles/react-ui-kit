@@ -1,5 +1,5 @@
 import { createContext, use, useId, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { ErrorMessage } from './error-message';
 import { HelpText } from './help-text';
 import { Label } from './label';

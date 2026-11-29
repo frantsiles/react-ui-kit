@@ -41,15 +41,15 @@ export default defineConfig(() => ({
   plugins: [react()],
   resolve: {
     alias: {
-      '@my-ui/core': path.resolve(
+      '@frantsiles/core': path.resolve(
         __dirname,
         '../../packages/core/src/index.ts',
       ),
-      '@my-ui/components': path.resolve(
+      '@frantsiles/components': path.resolve(
         __dirname,
         '../../packages/components/src/index.ts',
       ),
-      '@my-ui/icons': path.resolve(
+      '@frantsiles/icons': path.resolve(
         __dirname,
         '../../packages/icons/src/index.ts',
       ),

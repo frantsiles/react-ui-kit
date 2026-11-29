@@ -19,32 +19,32 @@ Esta documentación es la referencia viva del kit: cada ejemplo es un componente
 
 | Paquete | Para qué |
 | --- | --- |
-| `@my-ui/core` | Tokens (`styles/tokens.css`, `styles/theme.css`), temas, `cn`, clases de foco |
-| `@my-ui/icons` | `createIcon` y el set de íconos |
-| `@my-ui/components` | Los componentes |
+| `@frantsiles/core` | Tokens (`styles/tokens.css`, `styles/theme.css`), temas, `cn`, clases de foco |
+| `@frantsiles/icons` | `createIcon` y el set de íconos |
+| `@frantsiles/components` | Los componentes |
 
 ## Instalación
 
 ```bash
-pnpm add @my-ui/core @my-ui/icons @my-ui/components
+pnpm add @frantsiles/core @frantsiles/icons @frantsiles/components
 ```
 
 En la hoja principal de Tailwind de tu app:
 
 ```css
 @import "tailwindcss";
-@import "@my-ui/core/styles/tokens.css";
-@import "@my-ui/core/styles/theme.css";
+@import "@frantsiles/core/styles/tokens.css";
+@import "@frantsiles/core/styles/theme.css";
 
 /* para que Tailwind genere las clases que usan los componentes */
-@source "../node_modules/@my-ui";
+@source "../node_modules/@frantsiles";
 ```
 
 ## Primer uso
 
 ```tsx
-import { Field, Input } from '@my-ui/components';
-import { IconMail } from '@my-ui/icons';
+import { Field, Input } from '@frantsiles/components';
+import { IconMail } from '@frantsiles/icons';
 
 export function EmailField({ error }: { error?: string }) {
   return (

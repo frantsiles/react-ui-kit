@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { Grid, Heading, Stack, Text } from '@my-ui/components';
+import { Grid, Heading, Stack, Text } from '@frantsiles/components';
 
 function Item({ children }: { children: string }) {
   return (

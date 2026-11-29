@@ -11,7 +11,7 @@ El README original describía CSS Modules, pero el código ya usaba Tailwind con
 
 - **Tailwind CSS v4** para estilar los componentes.
 - Dos capas de tokens en variables CSS: **escalas base** (paleta) y **tokens semánticos** (`--ui-color-fg`, `--ui-color-border`, `--ui-color-danger`…). Los componentes solo usan los semánticos.
-- `@my-ui/core/styles/theme.css` registra los tokens en Tailwind con `@theme inline` y el prefijo `ui-` (`bg-ui-surface`).
+- `@frantsiles/core/styles/theme.css` registra los tokens en Tailwind con `@theme inline` y el prefijo `ui-` (`bg-ui-surface`).
 - Los temas se aplican con `data-theme` en `<html>` o en cualquier contenedor.
 
 ## Alternativas descartadas
@@ -21,6 +21,6 @@ El README original describía CSS Modules, pero el código ya usaba Tailwind con
 
 ## Consecuencias
 
-- La app que consume el kit **necesita Tailwind v4** y declarar `@source` hacia `node_modules/@my-ui`.
+- La app que consume el kit **necesita Tailwind v4** y declarar `@source` hacia `node_modules/@frantsiles`.
 - El contraste se garantiza en un solo lugar (los tokens semánticos) y se verifica en Storybook (*Fundamentos/Colores y tokens*).
 - El prefijo `ui-` evita choques con el tema de la app.

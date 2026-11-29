@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 
 export interface DividerProps extends Omit<ComponentProps<'hr'>, 'children'> {
   orientation?: 'horizontal' | 'vertical' | undefined;

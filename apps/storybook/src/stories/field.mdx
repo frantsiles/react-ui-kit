@@ -1,5 +1,5 @@
 import { Meta, Primary, Controls, Stories, Source } from '@storybook/addon-docs/blocks';
-import { Field, Input } from '@my-ui/components';
+import { Field, Input } from '@frantsiles/components';
 import { DoDont } from '../docs/components/do-dont';
 import * as FieldStories from './field.stories';
 
@@ -44,7 +44,7 @@ Si construyes un control propio, `useFieldControl` le da la misma integración:
 
 <Source
   language="tsx"
-  code={`import { useFieldControl } from '@my-ui/components';
+  code={`import { useFieldControl } from '@frantsiles/components';
 
 function ColorInput(props: ColorInputProps) {
   const { size, invalid, ...inputProps } = useFieldControl(props);

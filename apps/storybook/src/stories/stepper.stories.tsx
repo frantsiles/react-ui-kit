@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
-import { Button, Step, Stepper } from '@my-ui/components';
+import { Button, Step, Stepper } from '@frantsiles/components';
 
 const meta = {
   title: 'Navegación/Stepper',

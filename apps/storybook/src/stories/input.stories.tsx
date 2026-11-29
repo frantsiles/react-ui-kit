@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Field, Input } from '@my-ui/components';
-import { IconMail, IconUser } from '@my-ui/icons';
+import { Field, Input } from '@frantsiles/components';
+import { IconMail, IconUser } from '@frantsiles/icons';
 
 const meta = {
   title: 'Inputs/Input',

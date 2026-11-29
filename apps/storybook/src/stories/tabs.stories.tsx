@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { IconInfo, IconMail, IconUser } from '@my-ui/icons';
-import { Button, Stack, Tab, TabList, TabPanel, Tabs, Text } from '@my-ui/components';
+import { IconInfo, IconMail, IconUser } from '@frantsiles/icons';
+import { Button, Stack, Tab, TabList, TabPanel, Tabs, Text } from '@frantsiles/components';
 
 const meta = {
   title: 'Navegación/Tabs',

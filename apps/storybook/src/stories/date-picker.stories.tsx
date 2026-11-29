@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
-import { Button, DatePicker, Field, Stack, Text } from '@my-ui/components';
+import { Button, DatePicker, Field, Stack, Text } from '@frantsiles/components';
 
 /** Fines de semana: para el ejemplo de fechas no disponibles. */
 function isWeekend(date: string) {

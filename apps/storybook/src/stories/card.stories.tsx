@@ -9,7 +9,7 @@ import {
   CardHeader,
   Grid,
   Text,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 
 const meta = {
   title: 'Layout/Card',

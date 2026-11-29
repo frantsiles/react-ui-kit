@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Label } from '@my-ui/components';
+import { Label } from '@frantsiles/components';
 
 const meta = {
   title: 'Etiquetas/Label',

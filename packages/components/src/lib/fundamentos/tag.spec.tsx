@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { IconCheck } from '@my-ui/icons';
+import { IconCheck } from '@frantsiles/icons';
 import { Badge } from './badge';
 import { Tag } from './tag';
 

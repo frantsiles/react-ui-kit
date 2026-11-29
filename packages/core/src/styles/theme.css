@@ -3,9 +3,9 @@
  *
  * Uso en la app que consume el kit:
  *   @import "tailwindcss";
- *   @import "@my-ui/core/styles/tokens.css";
- *   @import "@my-ui/core/styles/theme.css";
- *   @source "../node_modules/@my-ui";
+ *   @import "@frantsiles/core/styles/tokens.css";
+ *   @import "@frantsiles/core/styles/theme.css";
+ *   @source "../node_modules/@frantsiles";
  *
  * `inline` hace que las utilidades referencien la variable (var(--ui-…)) en lugar
  * de copiar su valor, así cambiar de tema con data-theme no requiere recompilar.
@@ -104,7 +104,7 @@
 /*
  * Breakpoints y tamaños de contenedor. Van sin `inline` y con valores fijos
  * porque las media queries y container queries no aceptan var(). Mantener
- * sincronizado con `breakpoints` y `containerSizes` de @my-ui/core (un test lo
+ * sincronizado con `breakpoints` y `containerSizes` de @frantsiles/core (un test lo
  * verifica).
  *
  *   ui-md:…   pantalla de al menos 48rem   (media query, para la página)

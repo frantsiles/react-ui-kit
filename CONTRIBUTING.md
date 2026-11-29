@@ -80,7 +80,7 @@ Las dependencias van en una sola dirección, y el lint lo verifica ([ADR 0007](d
 
 - **Entre paquetes:** `core` ← `icons` ← `components` ← apps, con etiquetas `layer:*` de Nx en cada `package.json`. Un proyecto nuevo necesita su etiqueta.
 - **Dentro de `components`:** una carpeta por fase de la hoja de ruta (`fundamentos`, `acciones`, `layout`, `overlays`, `colecciones`, `navegacion`, `shell`, `datos`). Un componente va en la carpeta de su fase y solo importa de su capa, de capas inferiores y de `internal/`. `internal/` no importa de ninguna capa.
-- Dentro del paquete, los imports son relativos; nunca `@my-ui/components`.
+- Dentro del paquete, los imports son relativos; nunca `@frantsiles/components`.
 
 Si un componente necesita algo de una capa superior, no lo resuelvas con un import: suele significar que la pieza compartida tiene que bajar de capa. Conversémoslo en el PR.
 
@@ -145,8 +145,8 @@ No uses `isDisabled`, `color`, `kind`, `type` (para variantes) ni sinónimos de 
 ## Estilos
 
 - **Tailwind v4 con tokens semánticos** (prefijo `ui-`): `bg-ui-surface`, `text-ui-fg`, `border-ui-danger`. Nunca colores de la paleta (`bg-blue-600`) ni hexadecimales.
-- **Combina clases con `cn()`** de `@my-ui/core`, siempre con el `className` del usuario al final para que pueda sobrescribir.
-- **Foco:** usa `focusRing` (o `fieldFocusRing` en contenedores de inputs) de `@my-ui/core`. Nunca `outline-none` sin reemplazo, ni foco hecho con `box-shadow`.
+- **Combina clases con `cn()`** de `@frantsiles/core`, siempre con el `className` del usuario al final para que pueda sobrescribir.
+- **Foco:** usa `focusRing` (o `fieldFocusRing` en contenedores de inputs) de `@frantsiles/core`. Nunca `outline-none` sin reemplazo, ni foco hecho con `box-shadow`.
 - **Tipografía** con estilos por rol (`text-ui-body`, `text-ui-label`, `text-ui-heading-md`…), no con `text-sm` o `font-medium` sueltos. Pesos con `font-ui-*`.
 - **Espaciado de layout** con la escala `--ui-space-*` (`gap-ui-md`, `p-ui-lg`), o con `Stack` e `Inline`; se achica en densidad compacta. Dentro de un componente valen los pasos de Tailwind (`gap-2`).
 - **Tamaños de control** con `min-h-ui-control-{sm,md,lg}` (responden a la densidad); texto de 16 px en móvil (`text-ui-body ui-sm:text-ui-body-sm`) para que iOS no haga zoom.
@@ -207,8 +207,32 @@ Cada componente tiene una página MDX adjunta a sus historias (`<Meta of={…Sto
 4. Accesibilidad: patrón APG, teclado y qué le toca a la app.
 5. Todas las historias (`<Stories />`).
 
-Las historias usan la API pública (`@my-ui/components`), no rutas internas.
+Las historias usan la API pública (`@frantsiles/components`), no rutas internas.
 
 ## Definición de terminado
 
 Un PR que agrega o cambia un componente debe cumplir la [definición de terminado de la hoja de ruta](docs/ROADMAP.md#definición-de-terminado). La plantilla de PR la trae como checklist.
+
+## Publicar una versión
+
+Los tres paquetes (`core`, `icons`, `components`) se publican juntos en npm, con la misma versión. Lo explica el [ADR 0008](docs/adr/0008-publicacion-en-npm.md). Nadie publica desde su máquina.
+
+1. **Preparar** desde `main` actualizado:
+
+   ```bash
+   git switch -c release/v0.1.0-beta.1
+   pnpm release:prepare prerelease --preid beta   # siguiente beta
+   # o: pnpm release:prepare                      # versión que dictan los commits
+   # o: pnpm release:prepare 0.2.0                # versión exacta
+   ```
+
+   Esto sube la versión en los tres `package.json`, actualiza `CHANGELOG.md` y deja todo en un commit `chore(release): publica X`. Agrega `--dry-run` para ver el resultado sin escribir nada.
+
+2. **Revisar el CHANGELOG** y abrir un PR. El CI corre `pnpm release:check`, que empaqueta los paquetes y los prueba en una app aparte.
+3. **Mergear** el PR.
+4. **Crear el Release** en GitHub sobre el commit de `main`, con tag `vX.Y.Z` (igual a la versión) y las notas del CHANGELOG. Si es beta, marca *Set as a pre-release*: va al dist-tag `next`. Si no, va a `latest`.
+5. **Aprobar** el job `publicar` del workflow *Publicar* (entorno `npm`). Revisa antes que `revisar` haya pasado.
+
+Si algo falla a mitad, se vuelve a correr el workflow: lo ya publicado se salta. Una versión publicada no se reemplaza. Si salió mal, se publica otra y se marca la anterior con `npm deprecate`.
+
+Para revisar los paquetes en local: `pnpm build && pnpm release:check`. Los `.tgz` quedan en `.release/`.

@@ -1,7 +1,7 @@
 import { createContext, use, useId, type ComponentProps, type ReactNode, type Ref } from 'react';
 import { Dialog as AriaDialog, Modal, ModalOverlay } from 'react-aria-components';
-import { cn, focusRing } from '@my-ui/core';
-import { IconX } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconX } from '@frantsiles/icons';
 import { Heading, type HeadingLevel } from '../acciones/heading';
 import { IconButton } from '../acciones/icon-button';
 import { useMessages } from '../fundamentos/locale-provider';

@@ -1,4 +1,4 @@
-import { cn, fieldFocusRing } from '@my-ui/core';
+import { cn, fieldFocusRing } from '@frantsiles/core';
 import type { ControlSize } from './types';
 
 /**

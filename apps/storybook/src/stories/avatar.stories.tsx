@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
-import { Avatar } from '@my-ui/components';
+import { Avatar } from '@frantsiles/components';
 
 /* Imagen en línea para no depender de la red en los tests. */
 const photo =

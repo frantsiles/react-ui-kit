@@ -42,3 +42,6 @@ vitest.config.*.timestamp*
 
 # Adjuntos de Vitest (capturas actuales y diferencias cuando falla la regresión visual)
 .vitest-attachments
+
+# Paquetes empaquetados por tools/release/check-packages.mjs
+/.release

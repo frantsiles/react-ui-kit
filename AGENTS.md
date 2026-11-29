@@ -4,7 +4,7 @@ Instrucciones para asistentes de IA que trabajan en este repositorio. La guía c
 
 ## Qué es
 
-UI kit de React 19 accesible (WCAG 2.2 AA). Monorepo Nx + pnpm. Paquetes: `@my-ui/core` (tokens, temas, utilidades), `@my-ui/icons`, `@my-ui/components`. Documentación en Storybook (`apps/storybook`). Idioma del proyecto: **español** (código en inglés, documentación, commits y textos de UI en español).
+UI kit de React 19 accesible (WCAG 2.2 AA). Monorepo Nx + pnpm. Paquetes: `@frantsiles/core` (tokens, temas, utilidades), `@frantsiles/icons`, `@frantsiles/components`. Documentación en Storybook (`apps/storybook`). Idioma del proyecto: **español** (código en inglés, documentación, commits y textos de UI en español).
 
 ## Antes de escribir código
 
@@ -23,19 +23,20 @@ pnpm test
 pnpm typecheck
 pnpm build
 pnpm build-storybook
-pnpm --filter @my-ui/icons generate   # tras agregar un ícono en scripts/generate-icons.mjs
+pnpm release:check                       # tras pnpm build: empaqueta y prueba los paquetes como se publicarían
+pnpm --filter @frantsiles/icons generate   # tras agregar un ícono en scripts/generate-icons.mjs
 ```
 
-Un proyecto concreto: `pnpm exec nx run <proyecto>:<target>` (p. ej. `@my-ui/components:test`).
+Un proyecto concreto: `pnpm exec nx run <proyecto>:<target>` (p. ej. `@frantsiles/components:test`).
 
 ## Reglas que no se rompen
 
 - **Estilos:** solo tokens semánticos con prefijo `ui-` (`bg-ui-surface`, `text-ui-danger`). Nunca colores de la paleta ni hex. Combina con `cn()`, con el `className` del usuario al final.
 - **Tokens del resto:** tipografía `text-ui-<rol>` y `font-ui-*`; espaciado de layout `gap-ui-*` / `p-ui-*` (escala `xs`…`2xl`); sombras `shadow-ui-*`; capas `z-(--ui-z-*)`; movimiento `duration-(--ui-duration-*)` y `ease-ui-*`; breakpoints `ui-sm:` (nunca `sm:`) y container queries `@ui-md:`. Nunca `text-sm`, `z-50` ni `duration-200`.
-- **Foco:** `focusRing` / `fieldFocusRing` de `@my-ui/core`. Nunca `outline-none` sin reemplazo ni foco con `box-shadow`.
+- **Foco:** `focusRing` / `fieldFocusRing` de `@frantsiles/core`. Nunca `outline-none` sin reemplazo ni foco con `box-shadow`.
 - **API:** `size` (`sm|md|lg`), `tone`, `variant`, y booleanos con nombre HTML (`disabled`, `required`, `readOnly`, `invalid`). Nunca `isDisabled` en la API pública.
 - **`ref`** como prop (React 19), apuntando al elemento interactivo principal. Las props restantes van a ese elemento.
-- **Capas:** un componente solo importa de su capa, de capas inferiores y de `internal/`; imports relativos, nunca `@my-ui/components` dentro del paquete. Lo verifica el lint (ADR 0007).
+- **Capas:** un componente solo importa de su capa, de capas inferiores y de `internal/`; imports relativos, nunca `@frantsiles/components` dentro del paquete. Lo verifica el lint (ADR 0007).
 - **Partes compuestas** como exports con prefijo (`SelectItem`), no `Select.Item`.
 - **React Aria:** se envuelve, nunca se reexporta. La API pública es la del kit.
 - **Accesibilidad:** elementos nativos primero; patrón ARIA APG citado en la documentación; íconos decorativos por defecto; áreas táctiles ≥ 24 px; color + ícono o texto, nunca color solo; `role="menu"` solo para menús de acciones.
@@ -58,4 +59,5 @@ Un componente nuevo incluye, en el mismo PR:
 
 - Ramas `feat/…`, `fix/…`, `docs/…`, `chore/…` desde `main`. `main` está protegida: todo entra por PR con el CI en verde.
 - Commits con Conventional Commits en español (`feat(components): agrega Switch`).
+- Versiones y publicación: solo con `pnpm release:prepare` y un GitHub Release (CONTRIBUTING.md, "Publicar una versión"). Nunca edites `version` a mano ni publiques desde tu máquina.
 - No hagas commit de `nx.json` si el único cambio es `"analytics": false` (lo agrega la CLI de Nx sola).

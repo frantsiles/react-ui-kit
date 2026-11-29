@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { cn } from '@my-ui/core';
-import { IconX } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconX } from '@frantsiles/icons';
 import { InlineIconButton } from '../internal/icon-button';
 import { devWarning } from '../internal/dev-warning';
 import { useMessages } from './locale-provider';

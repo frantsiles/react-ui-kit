@@ -11,7 +11,7 @@ En el kit anterior, los componentes se importaban entre sí en cualquier direcci
 Hay dos niveles de dependencias:
 
 1. **Entre paquetes:** `core`, `icons`, `components` y las apps.
-2. **Entre componentes**, dentro de `@my-ui/components`. Ahí está el riesgo real: un `Select` que importa un `Dialog`, o un `Input` que importa un `Menu`.
+2. **Entre componentes**, dentro de `@frantsiles/components`. Ahí está el riesgo real: un `Select` que importa un `Dialog`, o un `Input` que importa un `Menu`.
 
 ## Decisión
 
@@ -21,12 +21,12 @@ Cada proyecto lleva una etiqueta `layer:*` en su `package.json` (`nx.tags`). `@n
 
 | Etiqueta | Proyectos | Puede depender de |
 | --- | --- | --- |
-| `layer:core` | `@my-ui/core` (y `@my-ui/tokens`, sin uso) | `layer:core` |
-| `layer:icons` | `@my-ui/icons` | `layer:core` |
-| `layer:components` | `@my-ui/components` | `layer:core`, `layer:icons` |
+| `layer:core` | `@frantsiles/core` (y `@frantsiles/tokens`, sin uso) | `layer:core` |
+| `layer:icons` | `@frantsiles/icons` | `layer:core` |
+| `layer:components` | `@frantsiles/components` | `layer:core`, `layer:icons` |
 | `layer:app` | Storybook, playground, e2e, raíz | Todas las anteriores |
 
-Un proyecto nuevo sin etiqueta no puede depender de nada hasta que se la pongan. La misma regla detecta ciclos entre paquetes e imports profundos (`@my-ui/components/src/...`).
+Un proyecto nuevo sin etiqueta no puede depender de nada hasta que se la pongan. La misma regla detecta ciclos entre paquetes e imports profundos (`@frantsiles/components/src/...`).
 
 ### Dentro de components: una carpeta por fase
 
@@ -50,13 +50,13 @@ packages/components/src/lib/
 - **Solo hacia abajo:** un archivo importa de su capa, de capas inferiores y de `internal/`. `overlays/` puede usar `fundamentos/`; `fundamentos/` no puede usar `overlays/`.
 - **`internal/` no importa de ninguna capa.**
 - **Nada suelto en `src/lib`:** todo archivo va en una capa o en `internal/`.
-- **Sin autoimport:** dentro del paquete no se importa `@my-ui/components`; eso crearía ciclos a través del índice.
+- **Sin autoimport:** dentro del paquete no se importa `@frantsiles/components`; eso crearía ciclos a través del índice.
 
 Las carpetas de fases futuras se crean cuando llega su primer componente.
 
 ## Alternativas descartadas
 
-- **Un paquete por fase** (`@my-ui/overlays`…): Nx lo haría cumplir solo, pero multiplica `package.json`, builds y versiones para un kit que se consume como uno.
+- **Un paquete por fase** (`@frantsiles/overlays`…): Nx lo haría cumplir solo, pero multiplica `package.json`, builds y versiones para un kit que se consume como uno.
 - **`eslint-plugin-boundaries` o `import/no-restricted-paths`:** hacen lo mismo con más configuración y, en el segundo caso, un resolver de TypeScript. `no-restricted-imports` viene con ESLint y alcanza, porque las capas son carpetas.
 - **Solo la guía:** es lo que falló antes.
 
@@ -64,4 +64,4 @@ Las carpetas de fases futuras se crean cuando llega su primer componente.
 
 - Un PR que rompa la dirección no pasa el lint; el mensaje dice qué capa y qué hacer.
 - **Elegir la capa es parte del diseño del componente.** Si un componente necesita algo de una capa superior, eso se conversa (¿la pieza compartida debería bajar a una capa inferior?) en lugar de resolverse con un import.
-- Las rutas de los archivos cambian (`src/lib/fundamentos/input.tsx`); la API pública (`@my-ui/components`) no.
+- Las rutas de los archivos cambian (`src/lib/fundamentos/input.tsx`); la API pública (`@frantsiles/components`) no.

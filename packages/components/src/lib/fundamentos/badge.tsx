@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { toneClasses } from './tone';
 import { VisuallyHidden } from './visually-hidden';
 import type { Tone } from './types';

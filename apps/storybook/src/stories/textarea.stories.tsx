@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Field, Textarea } from '@my-ui/components';
+import { Field, Textarea } from '@frantsiles/components';
 
 const meta = {
   title: 'Inputs/Textarea',

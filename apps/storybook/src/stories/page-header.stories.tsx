@@ -5,8 +5,8 @@ import {
   Breadcrumbs,
   Button,
   PageHeader,
-} from '@my-ui/components';
-import { IconDownload, IconPlus } from '@my-ui/icons';
+} from '@frantsiles/components';
+import { IconDownload, IconPlus } from '@frantsiles/icons';
 
 const meta = {
   title: 'Shell/PageHeader',

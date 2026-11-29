@@ -8,10 +8,10 @@ import path from 'node:path';
 export default defineConfig({
   resolve: {
     alias: {
-      '@my-ui/core': path.resolve(__dirname, 'packages/core/src'),
-      '@my-ui/components': path.resolve(__dirname, 'packages/components/src'),
-      '@my-ui/icons': path.resolve(__dirname, 'packages/icons/src'),
-      '@my-ui/tokens': path.resolve(__dirname, 'packages/tokens/src'),
+      '@frantsiles/core': path.resolve(__dirname, 'packages/core/src'),
+      '@frantsiles/components': path.resolve(__dirname, 'packages/components/src'),
+      '@frantsiles/icons': path.resolve(__dirname, 'packages/icons/src'),
+      '@frantsiles/tokens': path.resolve(__dirname, 'packages/tokens/src'),
     },
   },
   plugins: [react()],

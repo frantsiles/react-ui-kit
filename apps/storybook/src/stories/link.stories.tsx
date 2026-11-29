@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Link, Text } from '@my-ui/components';
+import { Link, Text } from '@frantsiles/components';
 
 const meta = {
   title: 'Acciones/Link',

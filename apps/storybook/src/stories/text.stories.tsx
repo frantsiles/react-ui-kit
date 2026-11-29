@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { Text } from '@my-ui/components';
+import { Text } from '@frantsiles/components';
 
 const meta = {
   title: 'Texto/Text',

@@ -37,10 +37,10 @@ import { DensityPreview } from '../components/token-preview';
 
 - Los componentes usan las variantes con prefijo `ui-`, no `sm:` o `md:`: así no cambian si tu app redefine los breakpoints de Tailwind.
 - Diseña desde 320 px hacia arriba (WCAG 1.4.10: sin scroll horizontal a 320 px, que es 1280 px con zoom al 400 %).
-- Las media queries no aceptan variables CSS, por eso los valores están fijos en `theme.css` y repetidos en `breakpoints` de `@my-ui/core` para usarlos desde JavaScript:
+- Las media queries no aceptan variables CSS, por eso los valores están fijos en `theme.css` y repetidos en `breakpoints` de `@frantsiles/core` para usarlos desde JavaScript:
 
 ```ts
-import { mediaQuery } from '@my-ui/core';
+import { mediaQuery } from '@frantsiles/core';
 
 const isDesktop = window.matchMedia(mediaQuery('lg')).matches;
 ```
@@ -76,5 +76,5 @@ Escala para separar bloques de contenido: `gap-ui-md`, `p-ui-lg`, `space-y-ui-sm
 | `--ui-space-xl` | 32 px | Secciones de una página |
 | `--ui-space-2xl` | 48 px | Bloques grandes |
 
-- Los nombres están también en `@my-ui/core` (`spaces`, tipo `Space`).
+- Los nombres están también en `@frantsiles/core` (`spaces`, tipo `Space`).
 - Dentro de un componente (el espacio entre el ícono y el texto de un botón) siguen valiendo los pasos de Tailwind (`gap-2`): la escala es para el layout.

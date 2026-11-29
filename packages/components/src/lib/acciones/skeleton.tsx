@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 
 export type SkeletonShape = 'text' | 'rect' | 'circle';
 

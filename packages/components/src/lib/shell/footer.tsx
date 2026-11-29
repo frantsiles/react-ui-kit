@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { Heading, type HeadingLevel } from '../acciones/heading';
 import { Link, type LinkProps } from '../acciones/link';
 import { useMessages } from '../fundamentos/locale-provider';

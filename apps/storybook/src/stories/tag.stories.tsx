@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Tag } from '@my-ui/components';
-import { IconCheck, IconCircleAlert, IconInfo, IconTriangleAlert } from '@my-ui/icons';
+import { Tag } from '@frantsiles/components';
+import { IconCheck, IconCircleAlert, IconInfo, IconTriangleAlert } from '@frantsiles/icons';
 
 const meta = {
   title: 'Etiquetas/Tag',

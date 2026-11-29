@@ -10,8 +10,8 @@ import {
   Popover as AriaPopover,
   type DateValue,
 } from 'react-aria-components';
-import { cn } from '@my-ui/core';
-import { IconCalendar } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconCalendar } from '@frantsiles/icons';
 import { useFieldControl, useFieldLabelId } from '../fundamentos/field';
 import {
   controlSizeClasses,

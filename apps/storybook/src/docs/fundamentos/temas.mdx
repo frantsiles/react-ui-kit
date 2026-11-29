@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Field, Input, Tag, Badge } from '@my-ui/components';
-import { IconCheck, IconMail } from '@my-ui/icons';
+import { Field, Input, Tag, Badge } from '@frantsiles/components';
+import { IconCheck, IconMail } from '@frantsiles/icons';
 import { ThemeShowcase } from '../components/do-dont';
 
 <Meta title="Fundamentos/Temas" />
@@ -25,10 +25,10 @@ El kit trae tres temas: **claro**, **oscuro** y **alto contraste**. Se eligen co
 <html data-theme="dark">
 ```
 
-O con los helpers de `@my-ui/core`:
+O con los helpers de `@frantsiles/core`:
 
 ```tsx
-import { applyTheme, getTheme, toggleTheme } from '@my-ui/core';
+import { applyTheme, getTheme, toggleTheme } from '@frantsiles/core';
 
 applyTheme('dark'); // 'light' | 'dark' | 'high-contrast'
 toggleTheme();      // alterna claro ↔ oscuro

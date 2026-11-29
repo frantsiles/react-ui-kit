@@ -21,7 +21,7 @@ const layers = [
 const importsFrom = (names) => `(^|/)(${names.join('|')})(/|$)`;
 
 const selfImport = {
-  name: '@my-ui/components',
+  name: '@frantsiles/components',
   message: 'Dentro del paquete, importa con ruta relativa: importar el paquete desde sí mismo crea ciclos.',
 };
 

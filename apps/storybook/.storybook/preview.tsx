@@ -1,5 +1,5 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
-import { LocaleProvider } from '@my-ui/components';
+import { LocaleProvider } from '@frantsiles/components';
 import '../src/storybook.css';
 
 /** Aplica el tema, la dirección y el idioma elegidos en la barra de herramientas. */

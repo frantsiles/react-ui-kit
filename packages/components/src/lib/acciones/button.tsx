@@ -1,5 +1,5 @@
 import { createContext, use, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 import { useMessages } from '../fundamentos/locale-provider';
 import type { ControlSize, Tone } from '../fundamentos/types';
 import { VisuallyHidden } from '../fundamentos/visually-hidden';

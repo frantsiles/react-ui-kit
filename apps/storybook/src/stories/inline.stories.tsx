@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { Avatar, Badge, Button, Heading, Inline, Link, Tag, Text } from '@my-ui/components';
+import { Avatar, Badge, Button, Heading, Inline, Link, Tag, Text } from '@frantsiles/components';
 
 const meta = {
   title: 'Layout/Inline',

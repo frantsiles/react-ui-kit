@@ -1,4 +1,4 @@
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import { DialogFrame, type DialogLayout, type DialogProps } from './dialog';
 
 export type DrawerPlacement = 'start' | 'end' | 'bottom';

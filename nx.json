@@ -115,8 +115,37 @@
     }
   },
   "release": {
+    "projects": [
+      "@frantsiles/core",
+      "@frantsiles/icons",
+      "@frantsiles/components"
+    ],
+    "projectsRelationship": "fixed",
+    "releaseTag": {
+      "pattern": "v{version}"
+    },
     "version": {
-      "preVersionCommand": "pnpm dlx nx run-many -t build"
+      "specifierSource": "conventional-commits",
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk",
+      "adjustSemverBumpsForZeroMajorVersion": true,
+      "preserveLocalDependencyProtocols": true
+    },
+    "changelog": {
+      "workspaceChangelog": {
+        "file": "{workspaceRoot}/CHANGELOG.md",
+        "createRelease": false,
+        "renderOptions": {
+          "authors": false
+        }
+      },
+      "projectChangelogs": false
+    },
+    "git": {
+      "commit": true,
+      "commitMessage": "chore(release): publica {version}",
+      "tag": false,
+      "push": false
     }
   }
 }

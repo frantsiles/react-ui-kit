@@ -1,5 +1,5 @@
 import { createContext, use, type ChangeEvent, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import type { ControlSize } from '../fundamentos/types';
 import { ChoiceLayout, choiceInputClasses, useChoiceIds } from './choice';
 

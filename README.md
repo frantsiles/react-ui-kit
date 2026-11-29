@@ -113,7 +113,7 @@ Este UI Kit usa **Tailwind CSS v4** sobre **design tokens en variables CSS**.
 ### Cómo están implementados los estilos
 
 - Los componentes usan solo **tokens semánticos** (`--ui-color-surface`, `--ui-color-fg`, `--ui-color-border`, `--ui-color-focus`, `--ui-color-danger`, …), nunca la escala numérica directa. Cada tema decide qué color cumple cada rol.
-- `@my-ui/core/styles/theme.css` expone esos tokens a Tailwind con el prefijo `ui-` (`bg-ui-surface`, `text-ui-fg`, `border-ui-danger`…), así no chocan con el tema de tu app.
+- `@frantsiles/core/styles/theme.css` expone esos tokens a Tailwind con el prefijo `ui-` (`bg-ui-surface`, `text-ui-fg`, `border-ui-danger`…), así no chocan con el tema de tu app.
 - Los contrastes de los tokens cumplen WCAG AA en los tres temas: texto ≥ 4.5:1, bordes de control y foco ≥ 3:1.
 
 ### Configuración en la app que consume el kit
@@ -121,11 +121,11 @@ Este UI Kit usa **Tailwind CSS v4** sobre **design tokens en variables CSS**.
 ```css
 /* tu hoja principal de Tailwind */
 @import "tailwindcss";
-@import "@my-ui/core/styles/tokens.css";
-@import "@my-ui/core/styles/theme.css";
+@import "@frantsiles/core/styles/tokens.css";
+@import "@frantsiles/core/styles/theme.css";
 
 /* para que Tailwind genere las clases que usan los componentes */
-@source "../node_modules/@my-ui";
+@source "../node_modules/@frantsiles";
 ```
 
 ### Temas (light, dark, etc.)
@@ -147,11 +147,11 @@ Ejemplo básico de marcado:
 </html>
 ```
 
-Puedes gestionar el tema manualmente modificando `data-theme`, o usar los helpers expuestos por `@my-ui/core`:
+Puedes gestionar el tema manualmente modificando `data-theme`, o usar los helpers expuestos por `@frantsiles/core`:
 
 ```tsx
 // En tu aplicación React
-import { applyTheme, toggleTheme } from '@my-ui/core';
+import { applyTheme, toggleTheme } from '@frantsiles/core';
 
 // Por ejemplo, al iniciar la app ('light' | 'dark' | 'high-contrast')
 applyTheme('light');
@@ -209,9 +209,9 @@ En resumen, los componentes vienen con **patrones de accesibilidad aplicados por
 
 | Paquete | Contenido |
 | --- | --- |
-| `@my-ui/core` | Tokens (`styles/tokens.css`, `styles/theme.css`), temas, `cn`, clases de foco, tipos comunes |
-| `@my-ui/icons` | `createIcon` y el set de íconos (`IconSearch`, `IconCheck`, …) generado desde [Lucide](https://lucide.dev) (ISC) |
-| `@my-ui/components` | Controles: `Label`, `HelpText`, `ErrorMessage`, `Field`, `Input`, `Textarea`, `PasswordInput`, `SearchInput`, `Tag`, `Badge`, `VisuallyHidden` |
+| `@frantsiles/core` | Tokens (`styles/tokens.css`, `styles/theme.css`), temas, `cn`, clases de foco, tipos comunes |
+| `@frantsiles/icons` | `createIcon` y el set de íconos (`IconSearch`, `IconCheck`, …) generado desde [Lucide](https://lucide.dev) (ISC) |
+| `@frantsiles/components` | Controles: `Label`, `HelpText`, `ErrorMessage`, `Field`, `Input`, `Textarea`, `PasswordInput`, `SearchInput`, `Tag`, `Badge`, `VisuallyHidden` |
 
 Cada componente tiene implementación (`*.tsx`), pruebas con chequeo de accesibilidad axe (`*.spec.tsx`), historias y una página de documentación (`*.stories.tsx` y `*.mdx` en `apps/storybook/src/stories`).
 
@@ -224,8 +224,8 @@ Cada componente tiene implementación (`*.tsx`), pruebas con chequeo de accesibi
 - **Cómo contribuir** en [`CONTRIBUTING.md`](CONTRIBUTING.md): flujo de trabajo, convenciones de API, estilos, accesibilidad, tests y documentación. Para asistentes de IA, el resumen está en [`AGENTS.md`](AGENTS.md).
 
 ```tsx
-import { Field, Input, PasswordInput, Tag } from '@my-ui/components';
-import { IconMail } from '@my-ui/icons';
+import { Field, Input, PasswordInput, Tag } from '@frantsiles/components';
+import { IconMail } from '@frantsiles/icons';
 
 <Field label="Correo electrónico" required error={errors.email}>
   <Input type="email" autoComplete="email" startIcon={<IconMail />} />
@@ -236,4 +236,4 @@ import { IconMail } from '@my-ui/icons';
 
 ### Íconos
 
-Los íconos son decorativos por defecto (`aria-hidden`). Si un ícono transmite información por sí solo, pásale `label`. Para sumar íconos al set, agrégalos a `packages/icons/scripts/generate-icons.mjs` y corre `pnpm --filter @my-ui/icons generate`.
+Los íconos son decorativos por defecto (`aria-hidden`). Si un ícono transmite información por sí solo, pásale `label`. Para sumar íconos al set, agrégalos a `packages/icons/scripts/generate-icons.mjs` y corre `pnpm --filter @frantsiles/icons generate`.

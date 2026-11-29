@@ -7,8 +7,8 @@ import {
   type Key,
   type Selection,
 } from 'react-aria-components';
-import { cn } from '@my-ui/core';
-import { IconCheck, IconChevronDown } from '@my-ui/icons';
+import { cn } from '@frantsiles/core';
+import { IconCheck, IconChevronDown } from '@frantsiles/icons';
 import { useMessages } from '../fundamentos/locale-provider';
 import type { ControlSize } from '../fundamentos/types';
 import { SelectionCheckbox } from '../internal/selection-checkbox';

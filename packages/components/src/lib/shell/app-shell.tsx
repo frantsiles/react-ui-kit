@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 import { useMessages } from '../fundamentos/locale-provider';
 import { AppShellContext } from './app-shell-context';
 

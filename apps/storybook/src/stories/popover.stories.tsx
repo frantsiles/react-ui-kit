@@ -10,8 +10,8 @@ import {
   Stack,
   Text,
   type PopoverPlacement,
-} from '@my-ui/components';
-import { IconChevronDown, IconInfo } from '@my-ui/icons';
+} from '@frantsiles/components';
+import { IconChevronDown, IconInfo } from '@frantsiles/icons';
 
 /** Args de las historias (las props de Popover son una unión: título o aria-label). */
 interface StoryArgs {

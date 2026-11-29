@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cn } from '@my-ui/core';
+import { cn } from '@frantsiles/core';
 import type { ControlSize } from '../fundamentos/types';
 import { buttonClasses, useButtonDefaults, type ButtonProps } from './button';
 

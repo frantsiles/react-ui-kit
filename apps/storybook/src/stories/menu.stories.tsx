@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
-import { IconCopy, IconDownload, IconEllipsis, IconPencil, IconTrash } from '@my-ui/icons';
+import { IconCopy, IconDownload, IconEllipsis, IconPencil, IconTrash } from '@frantsiles/icons';
 import {
   Button,
   IconButton,
@@ -9,7 +9,7 @@ import {
   MenuSection,
   MenuSeparator,
   MenuTrigger,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 
 const meta = {
   title: 'Colecciones/Menu',

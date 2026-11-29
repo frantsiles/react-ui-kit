@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type Ref } from 'react';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 import { mergeRefs } from '../internal/merge-refs';
 
 export type ScrollOrientation = 'vertical' | 'horizontal' | 'both';

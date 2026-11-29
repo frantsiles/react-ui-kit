@@ -80,7 +80,7 @@ Usamos **React Aria Components** (Adobe, licencia Apache-2.0) como base de los c
 
 ## Consecuencias
 
-- **Nueva dependencia** de `@my-ui/components`: `react-aria-components`. Se instala con el primer componente que la use, no antes.
+- **Nueva dependencia** de `@frantsiles/components`: `react-aria-components`. Se instala con el primer componente que la use, no antes.
 - **El peso inicial es mayor** que con Base UI (~14 KB gzip más en el Select medido). Se compensa con la cobertura y se controla con presupuestos de peso.
 - **Los textos internos de React Aria** ("Seleccionar", anuncios de lector de pantalla) se traducen con su `I18nProvider`. El proveedor de idioma del kit (Fase 0) debe envolverlo, para que haya un solo lugar donde elegir idioma y dirección.
 - **Hay que revisar este ADR** si Base UI incorpora tablas, árboles y fechas, o si el peso se vuelve un problema real medido en una app.

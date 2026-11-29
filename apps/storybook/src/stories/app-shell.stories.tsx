@@ -11,14 +11,14 @@ import {
   SideNavLink,
   Stack,
   Text,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 import {
   IconInfo,
   IconMail,
   IconPencil,
   IconSearch,
   IconUser,
-} from '@my-ui/icons';
+} from '@frantsiles/icons';
 
 const meta = {
   title: 'Shell/AppShell',

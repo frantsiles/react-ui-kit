@@ -6,7 +6,7 @@
 
 ## Contexto
 
-Los tests unitarios y axe detectan errores de comportamiento y de accesibilidad, pero no un cambio visual no buscado. Por ejemplo: un padding que cambia, un token que se pisa o un tema que se rompe en una sola historia. Con tokens compartidos, un cambio en `@my-ui/core` puede tocar todos los componentes a la vez.
+Los tests unitarios y axe detectan errores de comportamiento y de accesibilidad, pero no un cambio visual no buscado. Por ejemplo: un padding que cambia, un token que se pisa o un tema que se rompe en una sola historia. Con tokens compartidos, un cambio en `@frantsiles/core` puede tocar todos los componentes a la vez.
 
 Las historias ya corren como tests en Chromium en los tres temas (`apps/storybook/vite.config.ts`). Falta comparar cómo se ven.
 

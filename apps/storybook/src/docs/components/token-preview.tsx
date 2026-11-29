@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Unstyled } from '@storybook/addon-docs/blocks';
-import { Field, Input } from '@my-ui/components';
+import { Field, Input } from '@frantsiles/components';
 
 /* Las clases van escritas completas para que Tailwind las encuentre. */
 const textStyles = [

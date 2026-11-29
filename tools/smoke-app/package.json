@@ -1,0 +1,23 @@
+{
+  "name": "smoke-app",
+  "private": true,
+  "type": "module",
+  "description": "App mínima que instala los paquetes empaquetados (.tgz), como lo haría quien los baja de npm. La usa tools/release/check-packages.mjs; las dependencias @frantsiles/* las agrega ese script.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

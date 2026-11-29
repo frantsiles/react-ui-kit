@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
-import { Combobox, Field, ListBoxItem, ListBoxSection, Stack } from '@my-ui/components';
+import { Combobox, Field, ListBoxItem, ListBoxSection, Stack } from '@frantsiles/components';
 
 const clientes = (
   <>

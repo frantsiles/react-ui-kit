@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
-import { Footer, FooterLink, FooterSection, Text } from '@my-ui/components';
+import { Footer, FooterLink, FooterSection, Text } from '@frantsiles/components';
 
 const meta = {
   title: 'Shell/Footer',

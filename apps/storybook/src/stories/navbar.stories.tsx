@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { NavBar, NavBarLink, NavBarMenu } from '@my-ui/components';
+import { NavBar, NavBarLink, NavBarMenu } from '@frantsiles/components';
 
 const meta = {
   title: 'Navegación/NavBar',

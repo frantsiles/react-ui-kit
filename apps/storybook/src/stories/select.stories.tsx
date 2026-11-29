@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
-import { IconLock, IconMail, IconUser } from '@my-ui/icons';
-import { Field, ListBoxItem, ListBoxSection, Select, Stack } from '@my-ui/components';
+import { IconLock, IconMail, IconUser } from '@frantsiles/icons';
+import { Field, ListBoxItem, ListBoxSection, Select, Stack } from '@frantsiles/components';
 
 const clientes = (
   <>

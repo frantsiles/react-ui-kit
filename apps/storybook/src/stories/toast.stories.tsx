@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
-import { Button, Inline, ToastRegion, toast, type ToastOptions, type ToastTone } from '@my-ui/components';
+import { Button, Inline, ToastRegion, toast, type ToastOptions, type ToastTone } from '@frantsiles/components';
 
 /** Args de las historias: las opciones de `toast()`. */
 interface StoryArgs {

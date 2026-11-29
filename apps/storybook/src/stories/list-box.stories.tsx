@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { IconLock, IconMail, IconUser } from '@my-ui/icons';
-import { ListBox, ListBoxItem, ListBoxSection, Stack, Text, type ControlSize } from '@my-ui/components';
+import { IconLock, IconMail, IconUser } from '@frantsiles/icons';
+import { ListBox, ListBoxItem, ListBoxSection, Stack, Text, type ControlSize } from '@frantsiles/components';
 
 /** Args de las historias (las props de ListBox son una unión: nombre y modo de elección). */
 interface StoryArgs {

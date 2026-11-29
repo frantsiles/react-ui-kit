@@ -14,7 +14,7 @@ import {
   Text,
   type SortDescriptor,
   type TableProps,
-} from '@my-ui/components';
+} from '@frantsiles/components';
 
 type Status = 'Pagada' | 'Pendiente' | 'Vencida';
 

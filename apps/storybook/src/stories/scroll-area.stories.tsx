@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { Card, CardBody, CardHeader, ScrollArea, Text } from '@my-ui/components';
+import { Card, CardBody, CardHeader, ScrollArea, Text } from '@frantsiles/components';
 
 const events = Array.from({ length: 20 }, (_, index) => `Evento ${index + 1}: factura actualizada`);
 const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];

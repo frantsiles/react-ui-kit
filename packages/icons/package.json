@@ -1,6 +1,23 @@
 {
-  "name": "@my-ui/icons",
+  "name": "@frantsiles/icons",
   "version": "0.0.1",
+  "description": "Íconos SVG (Lucide) como componentes de React para el UI kit @frantsiles.",
+  "keywords": [
+    "icons",
+    "react",
+    "lucide",
+    "svg"
+  ],
+  "license": "MIT",
+  "homepage": "https://frantsiles.github.io/react-ui-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frantsiles/react-ui-kit.git",
+    "directory": "packages/icons"
+  },
+  "bugs": {
+    "url": "https://github.com/frantsiles/react-ui-kit/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -30,5 +47,17 @@
     "tags": [
       "layer:icons"
     ]
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      }
+    }
   }
 }

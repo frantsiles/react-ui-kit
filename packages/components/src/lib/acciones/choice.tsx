@@ -1,5 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
-import { cn, focusRing } from '@my-ui/core';
+import { cn, focusRing } from '@frantsiles/core';
 import { ErrorMessage } from '../fundamentos/error-message';
 import { HelpText } from '../fundamentos/help-text';
 import type { ControlSize } from '../fundamentos/types';

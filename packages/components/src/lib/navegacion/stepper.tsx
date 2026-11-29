@@ -5,8 +5,8 @@ import {
   type ComponentProps,
   type ReactNode,
 } from 'react';
-import { cn, focusRing } from '@my-ui/core';
-import { IconCheck, IconCircleAlert } from '@my-ui/icons';
+import { cn, focusRing } from '@frantsiles/core';
+import { IconCheck, IconCircleAlert } from '@frantsiles/icons';
 import { useMessages } from '../fundamentos/locale-provider';
 import { VisuallyHidden } from '../fundamentos/visually-hidden';
 
