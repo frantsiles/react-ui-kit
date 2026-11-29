@@ -1,6 +1,6 @@
 {
   "name": "@frantsiles/core",
-  "version": "0.0.1",
+  "version": "0.1.0-beta.0",
   "description": "Tokens de diseño, temas y utilidades de accesibilidad del UI kit @frantsiles.",
   "keywords": [
     "design-tokens",
