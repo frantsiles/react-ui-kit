@@ -58,6 +58,8 @@ jobs:
         with:
           name: paquetes
           path: .release/*.tgz
+          # .release es una carpeta oculta: sin esto, upload-artifact la ignora
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
 
