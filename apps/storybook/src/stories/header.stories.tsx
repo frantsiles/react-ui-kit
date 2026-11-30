@@ -122,3 +122,29 @@ export const Angosto: Story = {
     ),
   },
 };
+
+/**
+ * Con muchas secciones (aquí 7), `collapseBelow="lg"`: la navegación completa
+ * aparece desde 64rem y, por debajo, pasa al botón "Menú". Con el valor por
+ * defecto (`md`), entre 768 y ~1000 px los enlaces no cabrían: taparían el
+ * logo o desbordarían la página (WCAG 1.4.10).
+ */
+export const MuchasSecciones: Story = {
+  parameters: { reflow: true },
+  args: {
+    collapseBelow: 'lg',
+    navigation: (
+      <>
+        <NavBarLink href="#" current>
+          Inicio
+        </NavBarLink>
+        <NavBarLink href="#">Herramientas</NavBarLink>
+        <NavBarLink href="#">Pinturas</NavBarLink>
+        <NavBarLink href="#">Electricidad</NavBarLink>
+        <NavBarLink href="#">Fontanería</NavBarLink>
+        <NavBarLink href="#">Climatización</NavBarLink>
+        <NavBarLink href="#">Iluminación</NavBarLink>
+      </>
+    ),
+  },
+};
