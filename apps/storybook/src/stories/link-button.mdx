@@ -1,0 +1,55 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import { Button, LinkButton } from '@frantsiles/components';
+import { DoDont } from '../docs/components/do-dont';
+import * as LinkButtonStories from './link-button.stories';
+
+<Meta of={LinkButtonStories} />
+
+# LinkButton
+
+Un enlace que se ve como un botón. Es un `<a href>` nativo con las clases de [`Button`](?path=/docs/acciones-button--docs): mismas `variant`, `tone` y `size`.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** llamadas a la acción que **llevan a otro lugar**: "Crear cuenta", "Ver planes", "Descargar CV", "Ver el código". La URL cambia (o se abre un archivo).
+- **No:**
+  - **Para hacer algo en la página actual** (guardar, abrir un diálogo, enviar un formulario): usa [`Button`](?path=/docs/acciones-button--docs).
+  - **Dentro de un texto** o en listas de enlaces: usa [`Link`](?path=/docs/acciones-link--docs). Un párrafo lleno de botones compite por la atención.
+
+### ¿Por qué un componente aparte y no `Button` con `href`?
+
+- **Elemento nativo correcto** ([ADR 0003](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0003-html-nativo-primero.md)): un `<button>` y un `<a>` se comportan distinto (Espacio, `type`, `disabled`, abrir en otra pestaña). Un componente que cambia de elemento según una prop mezcla dos APIs y sus tipos.
+- **Cada prop tiene sentido:** `LinkButton` no tiene `disabled`, `loading` ni `type` (un enlace no los tiene); `Button` no tiene `href` ni `external`.
+- **Composición sobre configuración**, como `IconButton`: piezas pequeñas que comparten clases en lugar de un componente con props que se excluyen entre sí.
+
+<DoDont
+  doContent={<span className="flex gap-2"><LinkButton href="#registro">Crear cuenta</LinkButton><Button variant="ghost">Cerrar</Button></span>}
+  doCaption="Navegar es un enlace; cerrar el aviso es una acción."
+  dontContent={<span className="flex gap-2"><Button onClick={() => {}}>Crear cuenta</Button></span>}
+  dontCaption="Un botón que navega con onClick no se puede abrir en otra pestaña y el lector lo anuncia como botón."
+/>
+
+## Reglas de uso
+
+- **El texto dice a dónde lleva:** "Ver planes", no "Más" ni "Haz clic aquí".
+- **Un solo `solid` por vista**, igual que con `Button`.
+- **Sin `disabled`:** un enlace no se deshabilita. Si el destino no está disponible, no muestres el enlace o explica por qué cerca de donde estaría.
+- **`external`** cuando abre en otra pestaña: agrega `target="_blank"` con `rel="noopener noreferrer"`, un ícono al final y el aviso "(se abre en una pestaña nueva)", traducido con `LocaleProvider` y sobrescribible con `newTabLabel`. Si pasas `endIcon`, reemplaza al ícono, pero el aviso se mantiene.
+- **Ancho:** mide lo que su contenido. Para ocupar todo el ancho, pasa `className="w-full"`.
+- **En un `ButtonGroup`** toma su `size`, `variant` y `tone`, y se puede mezclar con botones.
+- **Routers** (React Router, Next.js): como `Link`, sirve hoy para enlaces de documento completo.
+
+## Accesibilidad
+
+- Patrón [ARIA APG: Link](https://www.w3.org/WAI/ARIA/apg/patterns/link/). Es `<a href>` nativo: el lector lo anuncia como enlace, `Enter` lo activa (Espacio no, como en cualquier enlace) y el menú contextual ofrece "abrir en otra pestaña".
+- `href` es obligatorio: un `<a>` sin `href` no es un enlace ni recibe foco.
+- No lleva subrayado: su forma (fondo o borde) lo distingue del texto. `ghost` no tiene forma; úsalo solo donde el contexto deje claro que es interactivo (junto a otros botones), o usa `Link`.
+- Los íconos (`startIcon`, `endIcon` y el de `external`) son decorativos (`aria-hidden`); el aviso de pestaña nueva va en texto oculto. En RTL el ícono de `external` se espeja.
+- Alto mínimo de 32/40/48 px según `size`: siempre más que el área táctil de 24 px.
+- Foco con `focusRing`, visible también en colores forzados. El borde transparente conserva la forma en colores forzados, como en `Button`.
+- `ref` apunta al `<a>`, y las demás props (`aria-current`, `download`, eventos) van a él.
+
+<Stories />

@@ -36,29 +36,33 @@ export interface ButtonProps extends ComponentProps<'button'> {
   loadingLabel?: string | undefined;
 }
 
-/* Clases escritas completas para que Tailwind las encuentre. */
+/*
+ * Clases escritas completas para que Tailwind las encuentre. El hover usa
+ * `not-disabled:` y no `enabled:`: `:enabled` solo aplica a controles de
+ * formulario, y LinkButton (un `<a>`) comparte estas clases.
+ */
 const solid: Record<Tone, string> = {
-  neutral: 'bg-ui-fg enabled:hover:bg-ui-fg-hover',
-  primary: 'bg-ui-primary enabled:hover:bg-ui-primary-hover',
-  success: 'bg-ui-success enabled:hover:bg-ui-success-hover',
-  warning: 'bg-ui-warning enabled:hover:bg-ui-warning-hover',
-  danger: 'bg-ui-danger enabled:hover:bg-ui-danger-hover',
+  neutral: 'bg-ui-fg not-disabled:hover:bg-ui-fg-hover',
+  primary: 'bg-ui-primary not-disabled:hover:bg-ui-primary-hover',
+  success: 'bg-ui-success not-disabled:hover:bg-ui-success-hover',
+  warning: 'bg-ui-warning not-disabled:hover:bg-ui-warning-hover',
+  danger: 'bg-ui-danger not-disabled:hover:bg-ui-danger-hover',
 };
 
 const outline: Record<Tone, string> = {
-  neutral: 'border-ui-border text-ui-fg enabled:hover:bg-ui-surface-muted',
-  primary: 'border-ui-primary text-ui-primary enabled:hover:bg-ui-primary-soft',
-  success: 'border-ui-success text-ui-success enabled:hover:bg-ui-success-soft',
-  warning: 'border-ui-warning text-ui-warning enabled:hover:bg-ui-warning-soft',
-  danger: 'border-ui-danger text-ui-danger enabled:hover:bg-ui-danger-soft',
+  neutral: 'border-ui-border text-ui-fg not-disabled:hover:bg-ui-surface-muted',
+  primary: 'border-ui-primary text-ui-primary not-disabled:hover:bg-ui-primary-soft',
+  success: 'border-ui-success text-ui-success not-disabled:hover:bg-ui-success-soft',
+  warning: 'border-ui-warning text-ui-warning not-disabled:hover:bg-ui-warning-soft',
+  danger: 'border-ui-danger text-ui-danger not-disabled:hover:bg-ui-danger-soft',
 };
 
 const ghost: Record<Tone, string> = {
-  neutral: 'text-ui-fg enabled:hover:bg-ui-surface-muted',
-  primary: 'text-ui-primary enabled:hover:bg-ui-primary-soft',
-  success: 'text-ui-success enabled:hover:bg-ui-success-soft',
-  warning: 'text-ui-warning enabled:hover:bg-ui-warning-soft',
-  danger: 'text-ui-danger enabled:hover:bg-ui-danger-soft',
+  neutral: 'text-ui-fg not-disabled:hover:bg-ui-surface-muted',
+  primary: 'text-ui-primary not-disabled:hover:bg-ui-primary-soft',
+  success: 'text-ui-success not-disabled:hover:bg-ui-success-soft',
+  warning: 'text-ui-warning not-disabled:hover:bg-ui-warning-soft',
+  danger: 'text-ui-danger not-disabled:hover:bg-ui-danger-soft',
 };
 
 const variantClasses: Record<ButtonVariant, (tone: Tone) => string> = {
@@ -82,7 +86,7 @@ export const buttonSizeClasses: Record<ControlSize, string> = {
   lg: 'min-h-ui-control-lg gap-2 px-5 text-ui-body font-ui-medium',
 };
 
-/** Clases de un botón; las comparten Button e IconButton. */
+/** Clases de un botón; las comparten Button, IconButton y LinkButton. */
 export function buttonClasses(variant: ButtonVariant, tone: Tone) {
   return cn(
     'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border select-none',
@@ -118,7 +122,7 @@ export function useButtonDefaults(
  * - `type="button"` por defecto, para no enviar un formulario por accidente.
  *   Usa `type="submit"` en el botón que envía.
  * - Una acción principal por vista (`solid`); el resto, `outline` o `ghost`.
- * - Para navegar a otra página usa un enlace, no un botón.
+ * - Para navegar a otra página usa un enlace (`Link` o `LinkButton`), no un botón.
  * - `loading` usa `aria-disabled` en vez de `disabled`: el foco no se pierde
  *   y el lector de pantalla lee "Guardar Cargando".
  */

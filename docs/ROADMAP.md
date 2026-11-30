@@ -67,7 +67,7 @@ Sin componentes visibles: prepara todo lo que las fases siguientes necesitan.
 | Componente                                                 | Depende de           | Estado |
 | ---------------------------------------------------------- | -------------------- | ------ |
 | Button, IconButton, ButtonGroup                            | Fundamentos, Icon    | 🚧     |
-| Link                                                       | Fundamentos          | 🚧     |
+| Link, LinkButton (enlace con aspecto de botón)             | Fundamentos, Button  | 🚧     |
 | Text, Heading                                              | Tokens de tipografía | 🚧     |
 | Spinner, Skeleton, Divider, Avatar (y `loading` en Button) | Fundamentos          | 🚧     |
 | Checkbox, CheckboxGroup (Checkbox)                         | Field, Label         | 🚧     |

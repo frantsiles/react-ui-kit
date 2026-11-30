@@ -169,6 +169,7 @@ export {
 } from './lib/complementos/input-group';
 export { Label, type LabelProps } from './lib/fundamentos/label';
 export { Link, type LinkProps } from './lib/acciones/link';
+export { LinkButton, type LinkButtonProps } from './lib/acciones/link-button';
 export {
   ListBox,
   ListBoxItem,
