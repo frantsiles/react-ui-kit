@@ -161,7 +161,7 @@ export function ComboboxBox({
       <AriaButton
         aria-label={messages['combobox.showOptions']}
         className={cn(
-          'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-ui-xs text-ui-fg-muted',
+          'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-ui-sm p-ui-xs text-ui-fg-muted',
           'hover:text-ui-fg disabled:cursor-not-allowed disabled:text-ui-fg-disabled',
           focusRing,
         )}

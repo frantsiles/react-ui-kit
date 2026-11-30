@@ -52,7 +52,7 @@ export function AppShell({
           href={`#${mainId}`}
           className={cn(
             'sr-only focus:not-sr-only focus:fixed focus:start-ui-sm focus:top-ui-sm focus:z-(--ui-z-toast)',
-            'focus:rounded-md focus:bg-ui-surface-raised focus:px-ui-md focus:py-ui-sm focus:shadow-ui-overlay',
+            'focus:rounded-ui-md focus:bg-ui-surface-raised focus:px-ui-md focus:py-ui-sm focus:shadow-ui-overlay',
             'text-ui-label font-ui-semibold text-ui-primary underline',
             focusRing,
           )}

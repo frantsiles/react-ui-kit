@@ -214,7 +214,7 @@ export function NavBar({
             aria-controls={listId}
             onClick={() => setExpanded((value) => !value)}
             className={cn(
-              'inline-flex min-h-10 items-center gap-ui-xs rounded-md px-ui-sm text-ui-label font-ui-medium text-ui-fg',
+              'inline-flex min-h-10 items-center gap-ui-xs rounded-ui-md px-ui-sm text-ui-label font-ui-medium text-ui-fg',
               'hover:bg-ui-surface-muted ui-md:hidden',
               focusRing,
             )}
@@ -245,7 +245,7 @@ export function NavBar({
 }
 
 const itemClasses = cn(
-  'flex min-h-10 items-center gap-ui-xs rounded-md px-ui-sm text-ui-label font-ui-medium text-ui-fg',
+  'flex min-h-10 items-center gap-ui-xs rounded-ui-md px-ui-sm text-ui-label font-ui-medium text-ui-fg',
   'transition-colors duration-(--ui-duration-fast) ease-ui-standard hover:bg-ui-surface-muted',
   focusRing,
 );
@@ -357,7 +357,7 @@ export function NavBarMenu({ label, children, className }: NavBarMenuProps) {
           'flex flex-col gap-ui-xs ps-ui-md',
           !navBar?.vertical && [
             'ui-md:absolute ui-md:start-0 ui-md:top-full ui-md:z-(--ui-z-popover) ui-md:mt-ui-xs ui-md:min-w-56 ui-md:p-ui-xs',
-            'ui-md:rounded-lg ui-md:border ui-md:border-ui-border-subtle ui-md:bg-ui-surface-raised ui-md:shadow-ui-overlay',
+            'ui-md:rounded-ui-lg ui-md:border ui-md:border-ui-border-subtle ui-md:bg-ui-surface-raised ui-md:shadow-ui-overlay',
           ],
         )}
       >

@@ -91,7 +91,7 @@ export function ErrorSummary({
       aria-labelledby={titleId}
       role="group"
       className={cn(
-        'flex items-start gap-3 rounded-md border border-ui-danger bg-ui-danger-soft px-4 py-3 text-ui-body-sm text-ui-fg',
+        'flex items-start gap-3 rounded-ui-md border border-ui-danger bg-ui-danger-soft px-4 py-3 text-ui-body-sm text-ui-fg',
         focusRing,
         className,
       )}

@@ -1,0 +1,145 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Button, Field, Heading, Input, Link, Tag, Text } from '@frantsiles/components';
+import { IconCheck, IconMail } from '@frantsiles/icons';
+import { ThemeShowcase } from '../components/do-dont';
+
+<Meta title="Fundamentos/Marcas" />
+
+export const Muestra = ({ brand }) => (
+  <ThemeShowcase brand={brand}>
+    <Heading level={3} size="md">Panel de clientes</Heading>
+    <Field label="Correo electrónico">
+      <Input type="email" startIcon={<IconMail />} defaultValue="ana@ejemplo.com" />
+    </Field>
+    <div className="flex flex-wrap items-center gap-2">
+      <Button>Guardar</Button>
+      <Tag tone="primary" icon={<IconCheck />}>Activo</Tag>
+      <Link href="#">Ver detalle</Link>
+    </div>
+  </ThemeShowcase>
+);
+
+
+# Marcas
+
+Una **marca** es la identidad visual de un sitio: su paleta, sus fuentes y qué tan redondeadas son sus esquinas. Es independiente del **tema** (claro, oscuro, alto contraste): cada marca funciona en los tres sin que tengas que pensar en el contraste del oscuro. La decisión está en el [ADR 0009](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0009-marcas.md).
+
+```html
+<html data-theme="dark" data-brand="tecnologia">
+```
+
+Prueba cualquier componente con el selector **Marca** de la barra de herramientas.
+
+## Presets
+
+### Por defecto
+
+Sin atributo `data-brand`.
+
+<Muestra />
+
+### Tecnología
+
+`data-brand="tecnologia"`: cian sobre neutros, títulos en monoespaciada y esquinas casi rectas.
+
+<Muestra brand="tecnologia" />
+
+### Restaurante
+
+`data-brand="restaurante"`: naranja tomate, títulos con serifa (Playfair Display) y esquinas redondeadas. Para pizzerías, cafés o panaderías.
+
+<Muestra brand="restaurante" />
+
+### Corporativo
+
+`data-brand="corporativo"`: índigo sobrio, todo en Inter y esquinas discretas. Para servicios profesionales, finanzas o herramientas internas.
+
+<Muestra brand="corporativo" />
+
+### Salud
+
+`data-brand="salud"`: verde azulado calmado, texto en Nunito y esquinas suaves. Para clínicas, bienestar o educación.
+
+<Muestra brand="salud" />
+
+### Creativo
+
+`data-brand="creativo"`: violeta intenso, títulos en Space Grotesk y esquinas muy redondeadas. Para estudios, portafolios o eventos.
+
+<Muestra brand="creativo" />
+
+En alto contraste la marca solo aporta fuentes y radios: los colores de ese tema son fijos porque existe por accesibilidad.
+
+## Usar un preset
+
+```css
+@import "tailwindcss";
+@import "@frantsiles/core/styles/tokens.css";
+@import "@frantsiles/core/styles/theme.css";
+/* La marca va DESPUÉS de tokens.css */
+@import "@frantsiles/core/styles/brands/tecnologia.css";
+```
+
+```html
+<html data-brand="tecnologia">
+  <body class="font-ui-sans bg-ui-surface text-ui-fg">
+```
+
+- `font-ui-sans` en `<body>` hace que la fuente de la marca llegue al texto. El kit no impone estilos globales.
+- El kit **no incluye los archivos de las fuentes** (licencias y peso). Cada preset declara la familia con alternativas del sistema: sin cargar nada se ve bien, y si cargas la fuente (Google Fonts o tu servidor) se usa esa.
+- `data-brand` también funciona en una sección: `<section data-brand="tecnologia">`.
+
+## Crea tu marca
+
+Copia esta plantilla, cambia el nombre y los valores. Solo estas variables forman parte del contrato:
+
+```css
+/* mi-marca.css, importado después de tokens.css */
+[data-brand="mi-marca"] {
+  /* Paleta principal en canales RGB (sin rgb()), del más claro al más oscuro.
+     El kit usa: 700 texto en claro · 300 texto en oscuro ·
+     600 y 400 anillo de foco · 50 y 900 fondos suaves. */
+  --color-primary-50: 255 241 242;
+  --color-primary-100: 255 228 230;
+  --color-primary-200: 254 205 211;
+  --color-primary-300: 253 164 175;
+  --color-primary-400: 251 113 133;
+  --color-primary-500: 244 63 94;
+  --color-primary-600: 225 29 72;
+  --color-primary-700: 190 18 60;
+  --color-primary-800: 159 18 57;
+  --color-primary-900: 136 19 55;
+
+  /* Fuentes (opcional): siempre con alternativas del sistema al final */
+  --ui-font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --ui-font-heading: "Lobster", Georgia, serif;
+
+  /* Radios (opcional): más grandes = más amigable, más chicos = más sobrio */
+  --ui-radius-xs: 0.25rem;
+  --ui-radius-sm: 0.5rem;
+  --ui-radius-md: 0.75rem;
+  --ui-radius-lg: 1rem;
+  --ui-radius-xl: 1.5rem;
+}
+```
+
+**No redefinas los tokens `--ui-color-*`**: el kit los calcula desde tu paleta en cada tema. Si necesitas cambiar algo más (una regla puntual de tu sitio), hazlo en tu propio CSS; lo de arriba es lo que el kit garantiza.
+
+### Verifica el contraste
+
+Tu paleta tiene que dar contraste en claro y oscuro. `checkBrandPalette` mide cada combinación que usa el kit (texto, botón sólido, tag suave, foco) y te dice cuáles no llegan al mínimo de WCAG:
+
+```ts
+import { checkBrandPalette, readBrandPalette } from '@frantsiles/core';
+import css from './mi-marca.css?raw';
+
+const reporte = checkBrandPalette(readBrandPalette(css));
+if (!reporte.ok) console.table(reporte.failures);
+// En un test: expect(reporte.failures).toEqual([]);
+```
+
+Si falla el texto en claro, oscurece el 700; si falla en oscuro, aclara el 300.
+
+<Text tone="muted" variant="body-sm">
+  Los presets del kit pasan por esta misma función en sus tests.
+</Text>

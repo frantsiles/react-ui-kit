@@ -112,7 +112,7 @@ export function ListBox(props: ListBoxProps) {
           </div>
         )}
         className={cn(
-          'flex max-h-full flex-col gap-px overflow-auto rounded-md border border-ui-border bg-ui-surface p-ui-xs text-ui-fg',
+          'flex max-h-full flex-col gap-px overflow-auto rounded-ui-md border border-ui-border bg-ui-surface p-ui-xs text-ui-fg',
           focusRing,
           className,
         )}
@@ -158,7 +158,7 @@ export function ListBoxItem({ value, children, textValue, description, icon, dis
       {...(text !== undefined && { textValue: text })}
       {...(disabled && { isDisabled: true })}
       className={cn(
-        'flex cursor-default items-center gap-ui-sm rounded-sm px-ui-sm py-ui-xs',
+        'flex cursor-default items-center gap-ui-sm rounded-ui-sm px-ui-sm py-ui-xs',
         'data-focused:bg-ui-surface-muted data-selected:bg-ui-primary-soft',
         'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',
         focusRing,

@@ -4,12 +4,14 @@
  * (theming por sección). Por eso las escalas base también se declaran en
  * [data-theme="light"] y los tokens semánticos en [data-theme]: así se
  * recalculan dentro de cada contenedor con tema propio.
+ *
+ * La marca (data-brand, ADR 0009) es otro eje: paleta principal, fuentes y
+ * radios. Los presets están en styles/brands/.
  */
-:root,
-[data-theme="light"] {
-  /* Controles nativos (lista de <select>, scrollbars, calendario) en el tema correcto */
-  color-scheme: light;
-
+/* Paleta principal: la define la marca (ADR 0009). Solo en :root y en
+   [data-brand], nunca en un tema, para que una sección con data-theme propio
+   conserve la marca. Una marca la redefine con [data-brand="…"]. */
+:root {
   /* Color Tokens - Primary */
   --color-primary-50: 239 246 255;
   --color-primary-100: 219 234 254;
@@ -21,6 +23,12 @@
   --color-primary-700: 29 78 216;
   --color-primary-800: 30 64 175;
   --color-primary-900: 30 58 138;
+}
+
+:root,
+[data-theme="light"] {
+  /* Controles nativos (lista de <select>, scrollbars, calendario) en el tema correcto */
+  color-scheme: light;
 
   /* Color Tokens - Secondary */
   --color-secondary-50: 248 250 252;
@@ -140,8 +148,6 @@
 
 /* High Contrast Theme */
 [data-theme="high-contrast"] {
-  --color-primary-500: 0 0 0;
-  --color-primary-600: 0 0 0;
   --color-neutral-50: 255 255 255;
   --color-neutral-900: 0 0 0;
 }
@@ -213,6 +219,16 @@
     "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   --ui-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
     monospace;
+  /* Títulos (Heading). Una marca la cambia; por defecto, la misma sans. */
+  --ui-font-heading: var(--ui-font-sans);
+
+  /* Radios (rounded-ui-*). Una marca los cambia para dar más o menos
+     redondez; full (rounded-full) no cambia. */
+  --ui-radius-xs: 0.125rem; /* 2px */
+  --ui-radius-sm: 0.25rem;  /* 4px */
+  --ui-radius-md: 0.375rem; /* 6px */
+  --ui-radius-lg: 0.5rem;   /* 8px */
+  --ui-radius-xl: 0.75rem;  /* 12px */
 
   --ui-font-weight-regular: 400;
   --ui-font-weight-medium: 500;
@@ -328,7 +344,7 @@
   --ui-color-surface-disabled: rgb(var(--color-neutral-100));
   --ui-color-focus: rgb(var(--color-primary-400));
   --ui-color-primary: rgb(var(--color-primary-300));
-  --ui-color-primary-soft: rgb(30 58 138 / 0.35);
+  --ui-color-primary-soft: rgb(var(--color-primary-900) / 0.35);
   --ui-color-danger: rgb(var(--color-error-400));
   --ui-color-danger-soft: rgb(127 29 29 / 0.35);
   --ui-color-success: rgb(var(--color-success-400));

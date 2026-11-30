@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "../../../packages/core/src/styles/tokens.css";
 @import "../../../packages/core/src/styles/theme.css";
+/* Presets de marca (ADR 0009): después de tokens.css */
+@import "../../../packages/core/src/styles/brands/tecnologia.css";
+@import "../../../packages/core/src/styles/brands/restaurante.css";
+@import "../../../packages/core/src/styles/brands/corporativo.css";
+@import "../../../packages/core/src/styles/brands/salud.css";
+@import "../../../packages/core/src/styles/brands/creativo.css";
 
 /* Clases de esta app (historias y páginas MDX) y de los paquetes del kit */
 @source "./";

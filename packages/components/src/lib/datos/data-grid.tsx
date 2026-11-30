@@ -267,7 +267,7 @@ export function DataGrid(props: DataGridProps) {
         {...(!virtualized && style && { style })}
         // isolate: el encabezado fijo no tapa a otras capas de la página
         className={cn(
-          'isolate min-w-0 rounded-lg border border-ui-border-subtle bg-ui-surface',
+          'isolate min-w-0 rounded-ui-lg border border-ui-border-subtle bg-ui-surface',
           virtualized ? 'overflow-hidden' : 'overflow-auto',
         )}
       >

@@ -18,7 +18,7 @@ export function SelectionCheckbox({ label }: { label: string }) {
       {({ isSelected, isIndeterminate }) => (
         <span
           className={cn(
-            'flex size-4 items-center justify-center rounded-sm border text-ui-surface',
+            'flex size-4 items-center justify-center rounded-ui-sm border text-ui-surface',
             'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
             isSelected || isIndeterminate
               ? 'border-ui-primary bg-ui-primary group-data-hovered/check:bg-ui-primary-hover'

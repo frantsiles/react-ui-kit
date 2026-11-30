@@ -15,7 +15,7 @@ const base =
   'block border border-transparent bg-ui-surface-muted animate-pulse motion-reduce:animate-none';
 
 const shapeClasses: Record<Exclude<SkeletonShape, 'text'>, string> = {
-  rect: 'h-24 w-full rounded-md',
+  rect: 'h-24 w-full rounded-ui-md',
   circle: 'size-10 rounded-full',
 };
 
@@ -52,7 +52,7 @@ export function Skeleton({ shape = 'text', lines = 1, className, ...props }: Ske
           className={cn(
             base,
             // Alto de una línea de texto del cuerpo
-            'h-[1lh] rounded-sm text-ui-body',
+            'h-[1lh] rounded-ui-sm text-ui-body',
             count > 1 && index === count - 1 ? 'w-3/5' : 'w-full',
           )}
         />

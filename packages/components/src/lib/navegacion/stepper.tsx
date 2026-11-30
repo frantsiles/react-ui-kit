@@ -213,7 +213,7 @@ export function Step({
           onClick={() => onChange?.(index)}
           className={cn(
             stepClasses,
-            'cursor-pointer rounded-md hover:[&>span:last-child]:underline',
+            'cursor-pointer rounded-ui-md hover:[&>span:last-child]:underline',
             focusRing,
           )}
         >

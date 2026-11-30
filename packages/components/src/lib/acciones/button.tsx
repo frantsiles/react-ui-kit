@@ -89,7 +89,7 @@ export const buttonSizeClasses: Record<ControlSize, string> = {
 /** Clases de un botón; las comparten Button, IconButton y LinkButton. */
 export function buttonClasses(variant: ButtonVariant, tone: Tone) {
   return cn(
-    'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border select-none',
+    'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-ui-md border select-none',
     'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
     'disabled:cursor-not-allowed data-loading:cursor-wait',
     variantClasses[variant](tone),
