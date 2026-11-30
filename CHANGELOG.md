@@ -1,3 +1,21 @@
+## 0.1.0-beta.3 (2026-11-30)
+
+### 🚀 Features
+
+- **components:** agrega LinkButton ([8430397](https://github.com/frantsiles/react-ui-kit/commit/8430397))
+- **core:** marcas con data-brand, preset tecnologia y checkBrandPalette ([551370e](https://github.com/frantsiles/react-ui-kit/commit/551370e))
+- **core:** presets de marca restaurante, corporativo, salud y creativo ([9dfa770](https://github.com/frantsiles/react-ui-kit/commit/9dfa770))
+
+### 🩹 Fixes
+
+- ⚠️  **core:** applyTheme solo cambia data-theme ([23bc642](https://github.com/frantsiles/react-ui-kit/commit/23bc642))
+
+### ⚠️  Breaking Changes
+
+- **core:** applyTheme solo cambia data-theme  ([23bc642](https://github.com/frantsiles/react-ui-kit/commit/23bc642))
+  `themes` pasa de un objeto con `cssVariables` a la lista
+  de temas (`['light', 'dark', 'high-contrast']`) y se quita `ThemeConfig`.
+
 ## 0.1.0-beta.2 (2026-11-29)
 
 ### 🚀 Features
