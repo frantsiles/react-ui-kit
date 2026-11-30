@@ -1,79 +1,37 @@
-export type Theme = 'light' | 'dark' | 'high-contrast';
+/**
+ * Temas del kit. Los colores de cada tema viven solo en `styles/tokens.css`
+ * (`[data-theme="…"]`); aquí solo se elige cuál está activo.
+ */
+export const themes = ['light', 'dark', 'high-contrast'] as const;
 
-export interface ThemeConfig {
-  theme: Theme;
-  cssVariables: Record<string, string>;
-}
+export type Theme = (typeof themes)[number];
 
-export const themes: Record<Theme, ThemeConfig> = {
-  light: {
-    theme: 'light',
-    cssVariables: {
-      '--color-primary-50': '239 246 255',
-      '--color-primary-100': '219 234 254',
-      '--color-primary-200': '191 219 254',
-      '--color-primary-300': '147 197 253',
-      '--color-primary-400': '96 165 250',
-      '--color-primary-500': '59 130 246',
-      '--color-primary-600': '37 99 235',
-      '--color-primary-700': '29 78 216',
-      '--color-primary-800': '30 64 175',
-      '--color-primary-900': '30 58 138',
-    },
-  },
-  dark: {
-    theme: 'dark',
-    cssVariables: {
-      '--color-primary-50': '30 58 138',
-      '--color-primary-100': '30 64 175',
-      '--color-primary-200': '29 78 216',
-      '--color-primary-300': '37 99 235',
-      '--color-primary-400': '59 130 246',
-      '--color-primary-500': '96 165 250',
-      '--color-primary-600': '147 197 253',
-      '--color-primary-700': '191 219 254',
-      '--color-primary-800': '219 234 254',
-      '--color-primary-900': '239 246 255',
-    },
-  },
-  'high-contrast': {
-    theme: 'high-contrast',
-    cssVariables: {
-      '--color-primary-500': '0 0 0',
-      '--color-primary-600': '0 0 0',
-      '--color-neutral-50': '255 255 255',
-      '--color-neutral-900': '0 0 0',
-    },
-  },
-};
+export const isTheme = (value: unknown): value is Theme =>
+  themes.some((theme) => theme === value);
 
+/**
+ * Activa un tema en `<html>`. Claro es el tema por defecto, así que se aplica
+ * quitando el atributo.
+ *
+ * Solo cambia `data-theme`: los colores salen de `tokens.css`. Escribir
+ * variables en `style` de `<html>` le ganaría al tema siguiente y a los temas
+ * por sección (`<aside data-theme="dark">`).
+ */
 export const applyTheme = (theme: Theme): void => {
   const root = document.documentElement;
-  const themeConfig = themes[theme];
-
-  // Remove existing theme attributes
-  root.removeAttribute('data-theme');
-
-  // Set new theme attribute
-  if (theme !== 'light') {
-    root.setAttribute('data-theme', theme);
-  }
-
-  // Apply CSS variables
-  Object.entries(themeConfig.cssVariables).forEach(([property, value]) => {
-    root.style.setProperty(property, value);
-  });
+  if (theme === 'light') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', theme);
 };
 
+/** Tema activo en `<html>`. Un valor desconocido cuenta como claro. */
 export const getTheme = (): Theme => {
-  const root = document.documentElement;
-  const themeAttr = root.getAttribute('data-theme');
-  return (themeAttr as Theme) || 'light';
+  const value = document.documentElement.getAttribute('data-theme');
+  return isTheme(value) ? value : 'light';
 };
 
+/** Alterna claro ↔ oscuro. Desde alto contraste pasa a claro. */
 export const toggleTheme = (): Theme => {
-  const currentTheme = getTheme();
-  const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-  applyTheme(nextTheme);
-  return nextTheme;
+  const next: Theme = getTheme() === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  return next;
 };
