@@ -57,7 +57,7 @@ export function Card({ as: Element = 'div', variant = 'outline', className, ref,
         ref={ref}
         aria-labelledby={labelled ? titleId : undefined}
         className={cn(
-          '@container m-0 flex min-w-0 flex-col gap-ui-md rounded-lg border p-ui-lg text-ui-fg',
+          '@container m-0 flex min-w-0 flex-col gap-ui-md rounded-ui-lg border p-ui-lg text-ui-fg',
           variantClasses[variant],
           className,
         )}

@@ -70,7 +70,7 @@ export interface DatePickerProps extends DateConstraintProps {
 
 /** Una parte de la fecha (día, mes, año). Interno: también la usa `DateRangePicker`. */
 export const dateSegmentClasses = cn(
-  'rounded-sm px-0.5 outline-hidden caret-transparent',
+  'rounded-ui-sm px-0.5 outline-hidden caret-transparent',
   'data-placeholder:text-ui-fg-muted',
   'data-[type=literal]:px-0 data-[type=literal]:text-ui-fg-muted',
   // La parte enfocada se resalta: es la que cambian las flechas
@@ -80,7 +80,7 @@ export const dateSegmentClasses = cn(
 
 /** Botón del calendario dentro del campo. Interno: también lo usa `DateRangePicker`. */
 export const calendarButtonClasses = cn(
-  'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ui-fg-muted',
+  'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-ui-sm text-ui-fg-muted',
   'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
   'data-hovered:text-ui-fg data-pressed:bg-ui-surface-muted',
   'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',

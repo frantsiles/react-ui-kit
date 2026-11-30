@@ -54,7 +54,7 @@ const toneIcons: Record<Tone, ReactNode> = {
 };
 
 const variantClasses = {
-  inline: 'rounded-md border',
+  inline: 'rounded-ui-md border',
   banner: 'border-y',
 } as const;
 

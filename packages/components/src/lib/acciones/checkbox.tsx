@@ -114,7 +114,7 @@ export function Checkbox({
             onChange={handleChange}
             className={cn(
               choiceInputClasses(size, invalid),
-              'rounded-sm',
+              'rounded-ui-sm',
               'checked:border-ui-primary checked:bg-ui-primary enabled:checked:hover:bg-ui-primary-hover',
               'indeterminate:border-ui-primary indeterminate:bg-ui-primary enabled:indeterminate:hover:bg-ui-primary-hover',
               'disabled:checked:bg-ui-fg-disabled disabled:indeterminate:bg-ui-fg-disabled',

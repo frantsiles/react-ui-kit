@@ -9,7 +9,7 @@ import { OverlayTrigger, type OverlayTriggerProps } from '../internal/overlay-tr
  * capa, borde, sombra y fundido de entrada y salida. Interna: no va al índice.
  */
 export const popoverSurfaceClasses = cn(
-  'z-(--ui-z-popover) rounded-lg border border-ui-border-subtle bg-ui-surface-raised text-ui-fg shadow-ui-overlay',
+  'z-(--ui-z-popover) rounded-ui-lg border border-ui-border-subtle bg-ui-surface-raised text-ui-fg shadow-ui-overlay',
   // Entra y sale con un fundido corto (sin movimiento con reduced motion: la duración es casi 0)
   'origin-(--trigger-anchor-point) transition-[opacity,scale] duration-(--ui-duration-normal) ease-ui-enter',
   'data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 data-exiting:ease-ui-exit',
@@ -99,7 +99,7 @@ export function Popover({
       <AriaDialog
         ref={ref}
         {...(ariaLabel ? { 'aria-label': ariaLabel } : { 'aria-labelledby': titleId })}
-        className={cn('flex flex-col gap-ui-sm rounded-lg p-ui-md text-ui-body-sm', focusRing)}
+        className={cn('flex flex-col gap-ui-sm rounded-ui-lg p-ui-md text-ui-body-sm', focusRing)}
       >
         {({ close }) => (
           <>

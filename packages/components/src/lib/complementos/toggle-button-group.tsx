@@ -134,7 +134,7 @@ export function ToggleButtonGroupItem({
       {...(disabled !== undefined && { isDisabled: disabled })}
       {...(props['aria-label'] && { 'aria-label': props['aria-label'] })}
       className={cn(
-        'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border select-none',
+        'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-ui-md border select-none',
         'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
         'border-ui-border bg-ui-surface text-ui-fg data-hovered:bg-ui-surface-muted',
         // Elegido: color pleno y texto en negrita, no solo color

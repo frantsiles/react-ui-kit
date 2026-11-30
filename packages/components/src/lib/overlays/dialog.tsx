@@ -87,11 +87,11 @@ function centeredLayout(size: DialogSize): DialogLayout {
   return {
     overlay: 'items-center justify-center p-ui-md',
     panel: cn(
-      'max-h-full w-full rounded-lg border',
+      'max-h-full w-full rounded-ui-lg border',
       'transition-[opacity,scale] data-entering:scale-95 data-exiting:scale-95',
       sizeClasses[size],
     ),
-    dialog: 'rounded-lg',
+    dialog: 'rounded-ui-lg',
   };
 }
 

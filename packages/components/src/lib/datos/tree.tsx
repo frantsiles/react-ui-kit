@@ -177,7 +177,7 @@ export function Tree(props: TreeProps) {
           // Guardamos el estado del render real para pasar 'all' a ids
           stateRef.current = state as unknown as TreeStateSnapshot;
           return cn(
-            'flex flex-col gap-px overflow-auto rounded-md border border-ui-border bg-ui-surface p-ui-xs text-ui-fg',
+            'flex flex-col gap-px overflow-auto rounded-ui-md border border-ui-border bg-ui-surface p-ui-xs text-ui-fg',
             'outline-hidden data-focus-visible:outline-solid data-focus-visible:outline-[length:var(--ui-focus-ring-width)] data-focus-visible:outline-offset-[var(--ui-focus-ring-offset)] data-focus-visible:outline-ui-focus',
             className,
           );
@@ -227,7 +227,7 @@ export function TreeItem({
       textValue={text}
       {...(disabled && { isDisabled: true })}
       className={cn(
-        'flex cursor-default items-center rounded-sm pe-ui-sm',
+        'flex cursor-default items-center rounded-ui-sm pe-ui-sm',
         'data-hovered:bg-ui-surface-muted data-selected:bg-ui-primary-soft',
         'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',
         // Anillo hacia adentro: las filas van pegadas
@@ -254,7 +254,7 @@ export function TreeItem({
                 }
                 // Área táctil de 24 px. Fuera del orden de tabulación: con
                 // teclado se abre con las flechas
-                className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ui-fg-muted data-hovered:text-ui-fg data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled"
+                className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-ui-sm text-ui-fg-muted data-hovered:text-ui-fg data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled"
               >
                 <IconChevronDown
                   className={cn(

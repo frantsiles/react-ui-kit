@@ -66,7 +66,7 @@ export function Tooltip({
         placement={placement}
         offset={8}
         className={cn(
-          'z-(--ui-z-tooltip) max-w-(--container-ui-xs) rounded-md border border-transparent bg-ui-fg px-ui-sm py-ui-xs text-ui-body-sm text-ui-surface shadow-ui-overlay',
+          'z-(--ui-z-tooltip) max-w-(--container-ui-xs) rounded-ui-md border border-transparent bg-ui-fg px-ui-sm py-ui-xs text-ui-body-sm text-ui-surface shadow-ui-overlay',
           'transition-opacity duration-(--ui-duration-fast) ease-ui-enter data-entering:opacity-0 data-exiting:opacity-0 data-exiting:ease-ui-exit',
           className,
         )}

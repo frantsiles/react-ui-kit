@@ -94,7 +94,7 @@ export function SideNav({ children, className, 'aria-label': ariaLabel, ref, ...
 }
 
 const itemClasses = cn(
-  'relative flex min-h-10 w-full items-center gap-ui-sm rounded-md px-ui-sm text-start text-ui-label font-ui-medium text-ui-fg',
+  'relative flex min-h-10 w-full items-center gap-ui-sm rounded-ui-md px-ui-sm text-start text-ui-label font-ui-medium text-ui-fg',
   'transition-colors duration-(--ui-duration-fast) ease-ui-standard hover:bg-ui-surface-muted',
   focusRing,
 );
