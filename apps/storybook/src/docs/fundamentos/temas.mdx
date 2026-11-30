@@ -34,6 +34,15 @@ applyTheme('dark'); // 'light' | 'dark' | 'high-contrast'
 toggleTheme();      // alterna claro ↔ oscuro
 ```
 
+`applyTheme` solo cambia el atributo `data-theme`: los colores de cada tema están en `tokens.css`. `themes` es la lista de temas e `isTheme` valida un valor leído, por ejemplo, de `localStorage`:
+
+```tsx
+import { applyTheme, isTheme } from '@frantsiles/core';
+
+const guardado = localStorage.getItem('tema');
+if (isTheme(guardado)) applyTheme(guardado);
+```
+
 ## Tema por sección
 
 `data-theme` funciona en cualquier contenedor, no solo en `<html>`. Los tokens se recalculan dentro de él (así se construyó el ejemplo de arriba):
