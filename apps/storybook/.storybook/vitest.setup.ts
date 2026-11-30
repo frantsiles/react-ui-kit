@@ -22,8 +22,32 @@ pauseAnimations.textContent =
 document.head.append(pauseAnimations);
 
 interface StoryContext {
-  story?: { parameters?: { visual?: { disable?: boolean } } };
+  story?: {
+    parameters?: { visual?: { disable?: boolean }; reflow?: boolean };
+  };
 }
+
+/*
+ * Reflow (WCAG 1.4.10): con `parameters: { reflow: true }` la historia se mide
+ * también a 320 px de ancho y falla si la página se desplaza en horizontal.
+ * axe no lo detecta. Tamaño por defecto del navegador de Vitest: 414 × 896.
+ */
+afterEach(async (context) => {
+  if (context.task.result?.state === 'fail') return;
+  const { story } = context as typeof context & StoryContext;
+  if (!story?.parameters?.reflow) return;
+  await page.viewport(320, 800);
+  try {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const { scrollWidth, clientWidth } = document.documentElement;
+    expect(
+      scrollWidth - clientWidth,
+      `A 320 px la página se desplaza ${scrollWidth - clientWidth} px en horizontal`,
+    ).toBeLessThanOrEqual(0);
+  } finally {
+    await page.viewport(414, 896);
+  }
+});
 
 /*
  * Regresión visual: después de render, play y axe, compara una captura de la

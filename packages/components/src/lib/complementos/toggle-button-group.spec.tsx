@@ -63,6 +63,27 @@ describe('ToggleButtonGroup', () => {
     expect(onChange).toHaveBeenLastCalledWith([]);
   });
 
+  it('lang llega al botón, para un selector de idioma (WCAG 3.1.2)', async () => {
+    const user = userEvent.setup();
+    render(
+      <ToggleButtonGroup aria-label="Idioma" defaultValue={['es']}>
+        <ToggleButtonGroupItem value="es" aria-label="Español">
+          ES
+        </ToggleButtonGroupItem>
+        <ToggleButtonGroupItem value="en" aria-label="English" lang="en">
+          EN
+        </ToggleButtonGroupItem>
+      </ToggleButtonGroup>,
+    );
+    expect(screen.getByRole('radio', { name: 'English' })).toHaveAttribute('lang', 'en');
+    expect(screen.getByRole('radio', { name: 'Español' })).not.toHaveAttribute('lang');
+    // Una sola parada de Tab para todo el grupo
+    await user.tab();
+    expect(screen.getByRole('radio', { name: 'Español' })).toHaveFocus();
+    await user.tab();
+    expect(document.body).toHaveFocus();
+  });
+
   it('el ícono es decorativo y disabled bloquea el grupo', () => {
     render(
       <ToggleButtonGroup aria-label="Vista" disabled>

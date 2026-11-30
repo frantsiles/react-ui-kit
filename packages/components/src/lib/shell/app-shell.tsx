@@ -17,6 +17,12 @@ export interface AppShellProps {
   footer?: ReactNode | undefined;
   /** Texto del enlace para saltar al contenido. Por defecto "Saltar al contenido". */
   skipLinkLabel?: string | undefined;
+  /**
+   * id de `<main>`, destino del enlace para saltar al contenido. Por defecto
+   * uno generado; pasa uno legible (`"contenido"`) si quieres que la URL
+   * `#contenido` sea estable.
+   */
+  mainId?: string | undefined;
   /** Clases de `<main>`. */
   mainClassName?: string | undefined;
   className?: string | undefined;
@@ -33,11 +39,13 @@ export function AppShell({
   sidebar,
   footer,
   skipLinkLabel,
+  mainId: mainIdProp,
   mainClassName,
   className,
 }: AppShellProps) {
   const messages = useMessages();
-  const mainId = useId();
+  const generatedId = useId();
+  const mainId = mainIdProp ?? generatedId;
 
   return (
     <AppShellContext value={{ sidebar: sidebar ?? null }}>
