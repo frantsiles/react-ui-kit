@@ -54,7 +54,7 @@ export function InputGroup({
       {start && (
         <span
           id={startId}
-          className={cn(addonClasses, 'rounded-s-md border-e-0')}
+          className={cn(addonClasses, 'rounded-s-ui-md border-e-0')}
         >
           {start}
         </span>
@@ -63,8 +63,8 @@ export function InputGroup({
       <div
         className={cn(
           'flex min-w-0 flex-1',
-          start && '[&_.rounded-md]:rounded-s-none',
-          end && '[&_.rounded-md]:rounded-e-none',
+          start && '[&_.rounded-ui-md]:rounded-s-none',
+          end && '[&_.rounded-ui-md]:rounded-e-none',
         )}
       >
         <ControlAddonContext value={addonIds}>{children}</ControlAddonContext>
@@ -72,7 +72,7 @@ export function InputGroup({
       {end && (
         <span
           id={endId}
-          className={cn(addonClasses, 'rounded-e-md border-s-0')}
+          className={cn(addonClasses, 'rounded-e-ui-md border-s-0')}
         >
           {end}
         </span>

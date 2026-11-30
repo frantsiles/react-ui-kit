@@ -12,5 +12,6 @@ Cada archivo registra una decisión importante: el contexto, qué se decidió, q
 | [0006](0006-regresion-visual.md) | Regresión visual con Vitest, capturas en el repositorio | Aceptado |
 | [0007](0007-capas.md) | Capas con dirección única, verificadas por el lint | Aceptado |
 | [0008](0008-publicacion-en-npm.md) | Publicación en npm con versión única y desde el CI | Aceptado |
+| [0009](0009-marcas.md) | Marcas: identidad visual separada de los temas | Aceptado |
 
 Plantilla: copia cualquiera de los existentes y numera con el siguiente número libre.

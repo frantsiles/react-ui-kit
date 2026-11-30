@@ -23,7 +23,11 @@ export const fontWeights = ['regular', 'medium', 'semibold', 'bold'] as const;
 export type FontWeight = (typeof fontWeights)[number];
 
 /** Familias tipográficas (`font-ui-<familia>`). */
-export const fontFamilies = ['sans', 'mono'] as const;
+export const fontFamilies = ['sans', 'mono', 'heading'] as const;
+
+/** Radios (`rounded-ui-<tamaño>`). Los define la marca (ADR 0009). */
+export const radii = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+export type Radius = (typeof radii)[number];
 
 /** Niveles de elevación (`shadow-ui-<nivel>`). */
 export const elevations = ['raised', 'overlay', 'modal'] as const;

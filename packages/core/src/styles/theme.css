@@ -54,6 +54,7 @@
   /* Tipografía: text-ui-body aplica tamaño, interlineado y peso a la vez */
   --font-ui-sans: var(--ui-font-sans);
   --font-ui-mono: var(--ui-font-mono);
+  --font-ui-heading: var(--ui-font-heading);
   --font-weight-ui-regular: var(--ui-font-weight-regular);
   --font-weight-ui-medium: var(--ui-font-weight-medium);
   --font-weight-ui-semibold: var(--ui-font-weight-semibold);
@@ -88,6 +89,13 @@
   --text-ui-display: var(--ui-text-display-size);
   --text-ui-display--line-height: var(--ui-text-display-line-height);
   --text-ui-display--font-weight: var(--ui-text-display-weight);
+
+  /* Radios: rounded-ui-md, rounded-s-ui-md… (los define la marca) */
+  --radius-ui-xs: var(--ui-radius-xs);
+  --radius-ui-sm: var(--ui-radius-sm);
+  --radius-ui-md: var(--ui-radius-md);
+  --radius-ui-lg: var(--ui-radius-lg);
+  --radius-ui-xl: var(--ui-radius-xl);
 
   /* Elevación */
   --shadow-ui-raised: var(--ui-shadow-raised);

@@ -246,7 +246,7 @@ export function FileUpload({
         {...dragHandlers}
         data-drag-over={dragOver || undefined}
         className={cn(
-          'flex w-full cursor-pointer flex-wrap items-center justify-center rounded-md border border-dashed bg-ui-surface text-center text-ui-fg-muted',
+          'flex w-full cursor-pointer flex-wrap items-center justify-center rounded-ui-md border border-dashed bg-ui-surface text-center text-ui-fg-muted',
           'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
           fieldFocusRing,
           invalid
@@ -285,7 +285,7 @@ export function FileUpload({
         */}
         <span
           className={cn(
-            'rounded-md border px-ui-sm py-1 font-ui-medium',
+            'rounded-ui-md border px-ui-sm py-1 font-ui-medium',
             disabled
               ? 'border-ui-border-subtle text-ui-fg-disabled'
               : 'border-ui-border bg-ui-surface text-ui-fg',
@@ -302,7 +302,7 @@ export function FileUpload({
           {files.map((file, index) => (
             <li
               key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
-              className="flex items-center gap-ui-sm rounded-md border border-ui-border-subtle bg-ui-surface px-ui-sm py-ui-xs text-ui-body-sm"
+              className="flex items-center gap-ui-sm rounded-ui-md border border-ui-border-subtle bg-ui-surface px-ui-sm py-ui-xs text-ui-body-sm"
             >
               <IconFile
                 aria-hidden="true"

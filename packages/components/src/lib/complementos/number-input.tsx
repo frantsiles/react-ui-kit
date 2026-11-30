@@ -70,7 +70,7 @@ const iconClasses: Record<ControlSize, string> = {
 };
 
 const stepButtonClasses = cn(
-  'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ui-fg-muted',
+  'inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-ui-sm text-ui-fg-muted',
   'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
   'data-hovered:text-ui-fg data-pressed:bg-ui-surface-muted',
   'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',

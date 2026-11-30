@@ -149,7 +149,7 @@ export function MenuItem({
       {...(onAction && { onAction })}
       className={cn(
         // 32 px de alto: área táctil cómoda (WCAG 2.5.8 pide 24)
-        'flex min-h-8 cursor-default items-center gap-ui-sm rounded-sm px-ui-sm py-ui-xs',
+        'flex min-h-8 cursor-default items-center gap-ui-sm rounded-ui-sm px-ui-sm py-ui-xs',
         'data-focused:bg-ui-surface-muted',
         tone === 'danger' && 'text-ui-danger data-focused:bg-ui-danger-soft',
         'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',

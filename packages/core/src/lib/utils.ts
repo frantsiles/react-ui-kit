@@ -6,6 +6,7 @@ import {
   elevations,
   fontFamilies,
   fontWeights,
+  radii,
   spaces,
   textStyles,
 } from './tokens.js';
@@ -23,6 +24,7 @@ const twMerge = extendTailwindMerge({
       font: ui(fontFamilies),
       'font-weight': ui(fontWeights),
       shadow: ui(elevations),
+      radius: ui(radii),
       ease: ui(easings),
       container: ui(Object.keys(containerSizes)),
       spacing: ui(spaces),

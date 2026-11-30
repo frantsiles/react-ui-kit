@@ -1,8 +1,9 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { LocaleProvider } from '@frantsiles/components';
+import { brands } from '@frantsiles/core';
 import '../src/storybook.css';
 
-/** Aplica el tema, la dirección y el idioma elegidos en la barra de herramientas. */
+/** Aplica el tema, la marca, la dirección y el idioma elegidos en la barra de herramientas. */
 const withTheme: Decorator = (Story, context) => {
   // En los tests de historias, cada proyecto de Vitest fija su tema (vitest.setup.ts)
   const theme =
@@ -10,6 +11,10 @@ const withTheme: Decorator = (Story, context) => {
   const root = document.documentElement;
   if (theme === 'light') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', theme);
+  // Los tests de historias corren con la marca por defecto (sin atributo)
+  const brand = globalThis.__UI_TEST_THEME__ ? 'base' : (context.globals['brand'] as string);
+  if (!brand || brand === 'base') root.removeAttribute('data-brand');
+  else root.setAttribute('data-brand', brand);
   root.dir = context.globals['direction'] as string;
   const locale = (context.globals['locale'] as string | undefined) ?? 'es';
   root.lang = locale;
@@ -45,6 +50,18 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    brand: {
+      description: 'Marca: paleta, fuentes y radios (ADR 0009)',
+      toolbar: {
+        title: 'Marca',
+        icon: 'starhollow',
+        items: [
+          { value: 'base', title: 'Por defecto' },
+          ...brands.map((brand) => ({ value: brand, title: brand })),
+        ],
+        dynamicTitle: true,
+      },
+    },
     locale: {
       description: 'Idioma de los textos internos',
       toolbar: {
@@ -70,7 +87,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: 'light', direction: 'ltr', locale: 'es' },
+  initialGlobals: { theme: 'light', brand: 'base', direction: 'ltr', locale: 'es' },
   parameters: {
     layout: 'padded',
     // 'error' hace fallar el test de la historia si axe encuentra violaciones
@@ -89,6 +106,7 @@ const preview: Preview = {
             'Movimiento',
             'Breakpoints y densidad',
             'Temas',
+            'Marcas',
             'Foco y teclado',
             'Iconografía',
           ],

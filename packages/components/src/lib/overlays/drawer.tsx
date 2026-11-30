@@ -47,10 +47,10 @@ function drawerLayout(placement: DrawerPlacement, size: DrawerSize): DialogLayou
       overlay: 'items-end',
       panel: cn(
         // Siempre queda a la vista una franja de la página: se entiende que es una capa
-        'max-h-[85dvh] w-full rounded-t-lg border-t',
+        'max-h-[85dvh] w-full rounded-t-ui-lg border-t',
         'transition-[translate] data-entering:translate-y-full data-exiting:translate-y-full',
       ),
-      dialog: 'rounded-t-lg',
+      dialog: 'rounded-t-ui-lg',
     };
   }
   return {

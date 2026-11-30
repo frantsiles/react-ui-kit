@@ -34,7 +34,7 @@ function Section({ title, children, headingLevel = 3, className }: Omit<SectionP
         <AriaButton
           slot="trigger"
           className={cn(
-            'flex min-h-11 w-full cursor-pointer items-center justify-between gap-ui-sm rounded-sm py-ui-sm text-start text-ui-fg',
+            'flex min-h-11 w-full cursor-pointer items-center justify-between gap-ui-sm rounded-ui-sm py-ui-sm text-start text-ui-fg',
             'hover:text-ui-fg-hover data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',
             focusRing,
           )}

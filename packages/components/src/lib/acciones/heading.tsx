@@ -41,7 +41,7 @@ export function Heading({ level, size, className, ...props }: HeadingProps) {
   return (
     <Element
       className={cn(
-        'm-0 text-ui-fg text-balance',
+        'm-0 font-ui-heading text-ui-fg text-balance',
         sizeClasses[size ?? sizeByLevel[level]],
         className,
       )}

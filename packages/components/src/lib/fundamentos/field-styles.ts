@@ -21,7 +21,7 @@ export function fieldBoxClasses({
   readOnly: boolean;
 }) {
   return cn(
-    'w-full rounded-md border bg-ui-surface text-ui-fg',
+    'w-full rounded-ui-md border bg-ui-surface text-ui-fg',
     'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
     fieldFocusRing,
     invalid ? 'border-ui-danger' : 'border-ui-border hover:border-ui-border-hover',

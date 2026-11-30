@@ -9,9 +9,11 @@ import {
   densities,
   easings,
   elevations,
+  fontFamilies,
   fontWeights,
   layers,
   mediaQuery,
+  radii,
   spaces,
   textStyles,
 } from './tokens.js';
@@ -29,6 +31,8 @@ describe('tokens', () => {
   it.each([
     ['font-weight-ui', '--ui-font-weight', fontWeights],
     ['shadow-ui', '--ui-shadow', elevations],
+    ['radius-ui', '--ui-radius', radii],
+    ['font-ui', '--ui-font', fontFamilies],
     ['ease-ui', '--ui-ease', easings],
   ] as const)('%s: los nombres de TS existen en el CSS', (tailwind, css, names) => {
     for (const name of names) {
@@ -92,6 +96,8 @@ describe('cn con tokens del kit', () => {
   it('resuelve conflictos entre tokens del mismo tipo', () => {
     expect(cn('text-ui-body', 'text-ui-caption')).toBe('text-ui-caption');
     expect(cn('shadow-ui-raised', 'shadow-ui-modal')).toBe('shadow-ui-modal');
+    expect(cn('rounded-ui-sm', 'rounded-ui-lg')).toBe('rounded-ui-lg');
+    expect(cn('rounded-ui-md', 'rounded-full')).toBe('rounded-full');
     expect(cn('text-ui-fg', 'text-ui-danger')).toBe('text-ui-danger');
   });
 

@@ -113,7 +113,7 @@ export function ToastRegion({ 'aria-label': ariaLabel, className }: ToastRegionP
       className={cn(
         'fixed inset-x-ui-md bottom-ui-md z-(--ui-z-toast) flex flex-col-reverse gap-ui-sm',
         'ui-sm:start-auto ui-sm:w-(--container-ui-sm)',
-        'rounded-lg',
+        'rounded-ui-lg',
         focusRing,
         className,
       )}
@@ -127,7 +127,7 @@ export function ToastRegion({ 'aria-label': ariaLabel, className }: ToastRegionP
           <AriaToast
             toast={item}
             className={cn(
-              'flex items-start gap-ui-sm rounded-lg border border-ui-border-subtle bg-ui-surface-raised p-ui-md text-ui-fg shadow-ui-overlay',
+              'flex items-start gap-ui-sm rounded-ui-lg border border-ui-border-subtle bg-ui-surface-raised p-ui-md text-ui-fg shadow-ui-overlay',
               // Entra con un fundido corto; con "reducir movimiento" la duración es 0
               'transition-[opacity,translate] duration-(--ui-duration-slow) ease-ui-enter starting:translate-y-2 starting:opacity-0',
               focusRing,

@@ -209,7 +209,7 @@ export function TableColumn({
           type="button"
           className={cn(
             // Área táctil de 24 px; el margen negativo compensa el padding
-            '-mx-ui-xs inline-flex min-h-6 cursor-pointer items-center gap-ui-xs rounded-sm px-ui-xs font-ui-semibold hover:text-ui-fg',
+            '-mx-ui-xs inline-flex min-h-6 cursor-pointer items-center gap-ui-xs rounded-ui-sm px-ui-xs font-ui-semibold hover:text-ui-fg',
             direction && 'text-ui-fg',
             align === 'end' && 'flex-row-reverse',
             focusRing,

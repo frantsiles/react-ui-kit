@@ -4,6 +4,9 @@ import './styles/tokens.css';
 // Export theme utilities
 export * from './lib/theme.js';
 
+// Marcas: presets y verificación de contraste (ADR 0009)
+export * from './lib/brand.js';
+
 // Export utility functions
 export * from './lib/utils.js';
 

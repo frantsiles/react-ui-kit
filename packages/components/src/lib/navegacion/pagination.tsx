@@ -56,7 +56,7 @@ export function paginationRange(page: number, totalPages: number, siblings = 1):
 const itemClasses = cn(
   // 40 px de alto (36 de ancho en pantallas angostas, para que entre en una fila):
   // área táctil cómoda; WCAG 2.5.8 pide 24
-  'inline-flex min-h-10 min-w-9 ui-sm:min-w-10 shrink-0 items-center justify-center gap-ui-xs rounded-md border px-ui-sm',
+  'inline-flex min-h-10 min-w-9 ui-sm:min-w-10 shrink-0 items-center justify-center gap-ui-xs rounded-ui-md border px-ui-sm',
   'text-ui-label font-ui-medium transition-colors duration-(--ui-duration-fast) ease-ui-standard',
   focusRing,
 );

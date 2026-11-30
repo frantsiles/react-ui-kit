@@ -68,7 +68,7 @@ export function dateConstraintProps({
 }
 
 const navButtonClasses = cn(
-  'inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-ui-fg-muted',
+  'inline-flex size-8 cursor-pointer items-center justify-center rounded-ui-md text-ui-fg-muted',
   'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
   'data-hovered:bg-ui-surface-muted data-hovered:text-ui-fg',
   'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled data-disabled:bg-transparent',
@@ -125,7 +125,7 @@ export function CalendarMonth({ range = false }: { range?: boolean }) {
               }) =>
                 cn(
                   // Área táctil de 36 px
-                  'relative flex size-9 cursor-pointer items-center justify-center rounded-md text-ui-body-sm tabular-nums',
+                  'relative flex size-9 cursor-pointer items-center justify-center rounded-ui-md text-ui-body-sm tabular-nums',
                   'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
                   'outline-hidden data-focus-visible:outline-solid data-focus-visible:outline-[length:var(--ui-focus-ring-width)] data-focus-visible:outline-offset-[var(--ui-focus-ring-offset)] data-focus-visible:outline-ui-focus',
                   isSelected && (!range || isSelectionStart || isSelectionEnd)
@@ -224,7 +224,7 @@ export function Calendar({
       {...(readOnly && { isReadOnly: true })}
       {...(autoFocus && { autoFocus: true })}
       className={cn(
-        'inline-flex flex-col rounded-lg border border-ui-border bg-ui-surface p-ui-sm text-ui-fg',
+        'inline-flex flex-col rounded-ui-lg border border-ui-border bg-ui-surface p-ui-sm text-ui-fg',
         className,
       )}
     >

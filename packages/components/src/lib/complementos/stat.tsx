@@ -71,7 +71,7 @@ export function Stat({
       className={cn(
         'flex min-w-0 flex-col gap-ui-xs',
         variant === 'card' &&
-          'rounded-lg border border-ui-border bg-ui-surface p-ui-md',
+          'rounded-ui-lg border border-ui-border bg-ui-surface p-ui-md',
         className,
       )}
       {...props}

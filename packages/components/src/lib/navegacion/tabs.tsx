@@ -141,7 +141,7 @@ export function Tab({ value, children, icon, disabled, className, ref }: TabProp
           ? 'after:inset-x-ui-xs after:bottom-0 after:h-0.5'
           : 'justify-start after:inset-y-ui-xs after:-end-px after:w-0.5',
         'data-disabled:cursor-not-allowed data-disabled:text-ui-fg-disabled',
-        'rounded-sm',
+        'rounded-ui-sm',
         focusRing,
         className,
       )}
@@ -172,7 +172,7 @@ export function TabPanel({ value, children, className }: TabPanelProps) {
   return (
     <AriaTabPanel
       id={value}
-      className={cn('min-w-0 flex-1 rounded-sm', orientation === 'horizontal' && 'pt-ui-md', focusRing, className)}
+      className={cn('min-w-0 flex-1 rounded-ui-sm', orientation === 'horizontal' && 'pt-ui-md', focusRing, className)}
     >
       {children}
     </AriaTabPanel>

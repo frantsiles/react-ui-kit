@@ -46,7 +46,7 @@ export function Link({
       target={external ? '_blank' : target}
       rel={external ? ['noopener', 'noreferrer', rel].filter(Boolean).join(' ') : rel}
       className={cn(
-        'cursor-pointer rounded-xs underline decoration-1 underline-offset-[0.2em]',
+        'cursor-pointer rounded-ui-xs underline decoration-1 underline-offset-[0.2em]',
         'transition-colors duration-(--ui-duration-fast) ease-ui-standard hover:decoration-2',
         toneClasses[tone],
         focusRing,

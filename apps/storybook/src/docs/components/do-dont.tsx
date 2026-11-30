@@ -63,8 +63,11 @@ export function DoDont({
   );
 }
 
-/** Muestra el mismo contenido en los tres temas a la vez (theming por contenedor). */
-export function ThemeShowcase({ children }: { children: ReactNode }) {
+/**
+ * Muestra el mismo contenido en los tres temas a la vez (theming por
+ * contenedor), opcionalmente con una marca (ADR 0009).
+ */
+export function ThemeShowcase({ children, brand }: { children: ReactNode; brand?: string }) {
   const themes = [
     ['light', 'Claro'],
     ['dark', 'Oscuro'],
@@ -72,7 +75,7 @@ export function ThemeShowcase({ children }: { children: ReactNode }) {
   ] as const;
   return (
     <Unstyled>
-      <div className="my-4 grid gap-3 md:grid-cols-3">
+      <div data-brand={brand} className="my-4 grid gap-3 md:grid-cols-3">
         {themes.map(([theme, label]) => (
           <section
             key={theme}
