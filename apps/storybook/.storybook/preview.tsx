@@ -1,7 +1,15 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { LocaleProvider } from '@frantsiles/components';
-import { brands } from '@frantsiles/core';
+import { brands, type Brand } from '@frantsiles/core';
 import '../src/storybook.css';
+
+const brandTitles: Record<Brand, string> = {
+  tecnologia: 'Tecnología',
+  restaurante: 'Restaurante',
+  corporativo: 'Corporativo',
+  salud: 'Salud',
+  creativo: 'Creativo',
+};
 
 /** Aplica el tema, la marca, la dirección y el idioma elegidos en la barra de herramientas. */
 const withTheme: Decorator = (Story, context) => {
@@ -57,7 +65,7 @@ const preview: Preview = {
         icon: 'starhollow',
         items: [
           { value: 'base', title: 'Por defecto' },
-          ...brands.map((brand) => ({ value: brand, title: brand })),
+          ...brands.map((brand) => ({ value: brand, title: brandTitles[brand] })),
         ],
         dynamicTitle: true,
       },

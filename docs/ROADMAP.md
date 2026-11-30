@@ -61,7 +61,7 @@ Sin componentes visibles: prepara todo lo que las fases siguientes necesitan.
 | Regresión visual por historia y tema ([ADR 0006](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0006-regresion-visual.md))                                                                                                         | Detectar cambios visuales no buscados                                                       | ✅     |
 | Proveedor de idioma (textos internos y RTL): `LocaleProvider`                                                                                                                                                                                     | Traducir "Mostrar contraseña", "Quitar…", etc. sin prop por prop                            | ✅     |
 | Reglas de capas con etiquetas de Nx ([ADR 0007](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0007-capas.md))                                                                                                                     | Hacer cumplir la dirección única de dependencias                                            | ✅     |
-| Marcas: `data-brand` con paleta, fuentes y radios; preset `tecnologia` y `checkBrandPalette` ([ADR 0009](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0009-marcas.md)) | Que cada sitio tenga su identidad sin tocar el contraste de los temas | ✅     |
+| Marcas: `data-brand` con paleta, fuentes y radios; presets `tecnologia`, `restaurante`, `corporativo`, `salud` y `creativo`, y `checkBrandPalette` ([ADR 0009](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0009-marcas.md)) | Que cada sitio tenga su identidad sin tocar el contraste de los temas | ✅     |
 
 ### Fase 1 · Acciones y selección simple
 

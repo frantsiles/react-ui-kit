@@ -81,7 +81,7 @@ export function ThemeShowcase({ children, brand }: { children: ReactNode; brand?
             key={theme}
             data-theme={theme}
             aria-label={`Tema ${label}`}
-            className="flex flex-col gap-3 rounded-lg border border-ui-border-subtle bg-ui-surface p-4 text-ui-fg"
+            className="flex flex-col gap-3 rounded-lg border border-ui-border-subtle bg-ui-surface p-4 font-ui-sans text-ui-fg"
           >
             <p className="m-0 text-sm font-semibold">{label}</p>
             {children}

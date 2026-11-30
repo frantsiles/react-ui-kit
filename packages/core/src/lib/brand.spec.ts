@@ -1,9 +1,19 @@
 /// <reference types="vite/client" />
 import tokensCss from '../styles/tokens.css?raw';
+import corporativoCss from '../styles/brands/corporativo.css?raw';
+import creativoCss from '../styles/brands/creativo.css?raw';
+import restauranteCss from '../styles/brands/restaurante.css?raw';
+import saludCss from '../styles/brands/salud.css?raw';
 import tecnologiaCss from '../styles/brands/tecnologia.css?raw';
 import { brands, checkBrandPalette, contrastRatio, readBrandPalette, type BrandPalette } from './brand.js';
 
-const presets: Record<(typeof brands)[number], string> = { tecnologia: tecnologiaCss };
+const presets: Record<(typeof brands)[number], string> = {
+  tecnologia: tecnologiaCss,
+  restaurante: restauranteCss,
+  corporativo: corporativoCss,
+  salud: saludCss,
+  creativo: creativoCss,
+};
 
 describe('marcas', () => {
   it('contrastRatio da los valores de referencia de WCAG', () => {

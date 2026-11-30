@@ -1,0 +1,42 @@
+/*
+ * Preset de marca "salud" (ADR 0009).
+ *
+ * Uso: importar DESPUÉS de tokens.css y poner data-brand en <html> o en una
+ * sección.
+ *
+ *   @import "@frantsiles/core/styles/tokens.css";
+ *   @import "@frantsiles/core/styles/brands/salud.css";
+ *
+ *   <html data-brand="salud">
+ *
+ * Carácter: verde azulado calmado, sans redondeada y esquinas suaves.
+ * Nunito no viene con el kit: cárgala tú. Sin ella se usa la sans del sistema.
+ *
+ * Para crear tu marca, copia este archivo, cambia el nombre del selector y los
+ * valores, y verifica la paleta con checkBrandPalette() de @frantsiles/core.
+ */
+[data-brand="salud"] {
+  /* Paleta principal, en canales RGB. El kit usa 700 para texto en claro,
+     300 en oscuro, 600 y 400 para el foco, 50 y 900 para fondos suaves. */
+  --color-primary-50: 240 253 250;
+  --color-primary-100: 204 251 241;
+  --color-primary-200: 153 246 228;
+  --color-primary-300: 94 234 212;
+  --color-primary-400: 45 212 191;
+  --color-primary-500: 20 184 166;
+  --color-primary-600: 13 148 136;
+  --color-primary-700: 15 118 110;
+  --color-primary-800: 17 94 89;
+  --color-primary-900: 19 78 74;
+
+  /* Fuentes */
+  --ui-font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Radios: suaves */
+  --ui-radius-xs: 0.25rem;   /* 4px */
+  --ui-radius-sm: 0.375rem;  /* 6px */
+  --ui-radius-md: 0.625rem;  /* 10px */
+  --ui-radius-lg: 0.875rem;  /* 14px */
+  --ui-radius-xl: 1.25rem;   /* 20px */
+}

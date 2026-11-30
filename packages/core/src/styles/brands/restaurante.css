@@ -1,0 +1,41 @@
+/*
+ * Preset de marca "restaurante" (ADR 0009).
+ *
+ * Uso: importar DESPUÉS de tokens.css y poner data-brand en <html> o en una
+ * sección.
+ *
+ *   @import "@frantsiles/core/styles/tokens.css";
+ *   @import "@frantsiles/core/styles/brands/restaurante.css";
+ *
+ *   <html data-brand="restaurante">
+ *
+ * Carácter: naranja tomate, títulos con serifa y esquinas redondeadas y amables.
+ * Playfair Display no viene con el kit: cárgala tú. Sin ella se usa Georgia o la serifa del sistema.
+ *
+ * Para crear tu marca, copia este archivo, cambia el nombre del selector y los
+ * valores, y verifica la paleta con checkBrandPalette() de @frantsiles/core.
+ */
+[data-brand="restaurante"] {
+  /* Paleta principal, en canales RGB. El kit usa 700 para texto en claro,
+     300 en oscuro, 600 y 400 para el foco, 50 y 900 para fondos suaves. */
+  --color-primary-50: 255 247 237;
+  --color-primary-100: 255 237 213;
+  --color-primary-200: 254 215 170;
+  --color-primary-300: 253 186 116;
+  --color-primary-400: 251 146 60;
+  --color-primary-500: 249 115 22;
+  --color-primary-600: 234 88 12;
+  --color-primary-700: 194 65 12;
+  --color-primary-800: 154 52 18;
+  --color-primary-900: 124 45 18;
+
+  /* Fuentes */
+  --ui-font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* Radios: redondeados */
+  --ui-radius-xs: 0.25rem;   /* 4px */
+  --ui-radius-sm: 0.5rem;    /* 8px */
+  --ui-radius-md: 0.75rem;   /* 12px */
+  --ui-radius-lg: 1rem;      /* 16px */
+  --ui-radius-xl: 1.5rem;    /* 24px */
+}

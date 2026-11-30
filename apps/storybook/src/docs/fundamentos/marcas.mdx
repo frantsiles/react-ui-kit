@@ -5,6 +5,21 @@ import { ThemeShowcase } from '../components/do-dont';
 
 <Meta title="Fundamentos/Marcas" />
 
+export const Muestra = ({ brand }) => (
+  <ThemeShowcase brand={brand}>
+    <Heading level={3} size="md">Panel de clientes</Heading>
+    <Field label="Correo electrónico">
+      <Input type="email" startIcon={<IconMail />} defaultValue="ana@ejemplo.com" />
+    </Field>
+    <div className="flex flex-wrap items-center gap-2">
+      <Button>Guardar</Button>
+      <Tag tone="primary" icon={<IconCheck />}>Activo</Tag>
+      <Link href="#">Ver detalle</Link>
+    </div>
+  </ThemeShowcase>
+);
+
+
 # Marcas
 
 Una **marca** es la identidad visual de un sitio: su paleta, sus fuentes y qué tan redondeadas son sus esquinas. Es independiente del **tema** (claro, oscuro, alto contraste): cada marca funciona en los tres sin que tengas que pensar en el contraste del oscuro. La decisión está en el [ADR 0009](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0009-marcas.md).
@@ -21,33 +36,37 @@ Prueba cualquier componente con el selector **Marca** de la barra de herramienta
 
 Sin atributo `data-brand`.
 
-<ThemeShowcase>
-  <Heading level={3} size="md">Panel de clientes</Heading>
-  <Field label="Correo electrónico">
-    <Input type="email" startIcon={<IconMail />} defaultValue="ana@ejemplo.com" />
-  </Field>
-  <div className="flex flex-wrap items-center gap-2">
-    <Button>Guardar</Button>
-    <Tag tone="primary" icon={<IconCheck />}>Activo</Tag>
-    <Link href="#">Ver detalle</Link>
-  </div>
-</ThemeShowcase>
+<Muestra />
 
 ### Tecnología
 
 `data-brand="tecnologia"`: cian sobre neutros, títulos en monoespaciada y esquinas casi rectas.
 
-<ThemeShowcase brand="tecnologia">
-  <Heading level={3} size="md">Panel de clientes</Heading>
-  <Field label="Correo electrónico">
-    <Input type="email" startIcon={<IconMail />} defaultValue="ana@ejemplo.com" />
-  </Field>
-  <div className="flex flex-wrap items-center gap-2">
-    <Button>Guardar</Button>
-    <Tag tone="primary" icon={<IconCheck />}>Activo</Tag>
-    <Link href="#">Ver detalle</Link>
-  </div>
-</ThemeShowcase>
+<Muestra brand="tecnologia" />
+
+### Restaurante
+
+`data-brand="restaurante"`: naranja tomate, títulos con serifa (Playfair Display) y esquinas redondeadas. Para pizzerías, cafés o panaderías.
+
+<Muestra brand="restaurante" />
+
+### Corporativo
+
+`data-brand="corporativo"`: índigo sobrio, todo en Inter y esquinas discretas. Para servicios profesionales, finanzas o herramientas internas.
+
+<Muestra brand="corporativo" />
+
+### Salud
+
+`data-brand="salud"`: verde azulado calmado, texto en Nunito y esquinas suaves. Para clínicas, bienestar o educación.
+
+<Muestra brand="salud" />
+
+### Creativo
+
+`data-brand="creativo"`: violeta intenso, títulos en Space Grotesk y esquinas muy redondeadas. Para estudios, portafolios o eventos.
+
+<Muestra brand="creativo" />
 
 En alto contraste la marca solo aporta fuentes y radios: los colores de ese tema son fijos porque existe por accesibilidad.
 
@@ -80,16 +99,16 @@ Copia esta plantilla, cambia el nombre y los valores. Solo estas variables forma
   /* Paleta principal en canales RGB (sin rgb()), del más claro al más oscuro.
      El kit usa: 700 texto en claro · 300 texto en oscuro ·
      600 y 400 anillo de foco · 50 y 900 fondos suaves. */
-  --color-primary-50: 255 247 237;
-  --color-primary-100: 255 237 213;
-  --color-primary-200: 254 215 170;
-  --color-primary-300: 253 186 116;
-  --color-primary-400: 251 146 60;
-  --color-primary-500: 249 115 22;
-  --color-primary-600: 234 88 12;
-  --color-primary-700: 194 65 12;
-  --color-primary-800: 154 52 18;
-  --color-primary-900: 124 45 18;
+  --color-primary-50: 255 241 242;
+  --color-primary-100: 255 228 230;
+  --color-primary-200: 254 205 211;
+  --color-primary-300: 253 164 175;
+  --color-primary-400: 251 113 133;
+  --color-primary-500: 244 63 94;
+  --color-primary-600: 225 29 72;
+  --color-primary-700: 190 18 60;
+  --color-primary-800: 159 18 57;
+  --color-primary-900: 136 19 55;
 
   /* Fuentes (opcional): siempre con alternativas del sistema al final */
   --ui-font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;

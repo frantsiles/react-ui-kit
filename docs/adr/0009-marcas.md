@@ -38,7 +38,7 @@ En **alto contraste** la marca solo aporta fuentes y radios: los colores de ese 
 
 ### Presets
 
-El kit trae marcas listas en `@frantsiles/core/styles/brands/`. Se importan solo si se usan y sirven de ejemplo para escribir una propia. La primera es `tecnologia`. La marca por defecto es la de siempre y no necesita atributo.
+El kit trae marcas listas en `@frantsiles/core/styles/brands/`. Se importan solo si se usan y sirven de ejemplo para escribir una propia. Hoy son `tecnologia`, `restaurante`, `corporativo`, `salud` y `creativo`. La marca por defecto es la de siempre y no necesita atributo.
 
 ### Verificación
 

@@ -5,7 +5,7 @@
  */
 
 /** Presets incluidos en `@frantsiles/core/styles/brands/<nombre>.css`. */
-export const brands = ['tecnologia'] as const;
+export const brands = ['tecnologia', 'restaurante', 'corporativo', 'salud', 'creativo'] as const;
 export type Brand = (typeof brands)[number];
 
 export const paletteSteps = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'] as const;
