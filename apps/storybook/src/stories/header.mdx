@@ -43,7 +43,8 @@ Encabezado del sitio o de la aplicación: logo, navegación principal y acciones
 ```
 
 - **`brand`:** logo o nombre, normalmente un enlace al inicio. Si es una imagen, con `alt` del nombre del sitio.
-- **`navigation`:** los `NavBarLink` y `NavBarMenu` de [`NavBar`](?path=/docs/navegación-navbar--docs). En pantallas anchas van en una barra horizontal; en angostas (menos de `ui-md`), en un [`Drawer`](?path=/docs/overlays-drawer--docs) que se abre con el botón "Menú". Elegir un enlace cierra el panel.
+- **`navigation`:** los `NavBarLink` y `NavBarMenu` de [`NavBar`](?path=/docs/navegación-navbar--docs). En pantallas anchas van en una barra horizontal; por debajo de `collapseBelow` (`ui-md` por defecto), en un [`Drawer`](?path=/docs/overlays-drawer--docs) que se abre con el botón "Menú". Elegir un enlace cierra el panel.
+- **`collapseBelow`:** el breakpoint desde el que se ve la navegación completa; por debajo pasa al botón "Menú". `md` (48rem, 768 px) por defecto. Con 6 o más secciones, o nombres largos, usa `lg` (64rem, 1024 px): si no, entre 768 y ~1000 px los enlaces no caben: tapan el logo o desbordan la página (WCAG 1.4.10). Prueba el ancho justo encima del breakpoint.
 - **`actions`:** siempre visibles, al final. Usa `IconButton` con nombre y, para la cuenta, un `Menu` con el nombre de la persona dentro.
 - **`Avatar` en el botón de la cuenta:** solo con foto (`src`). Con iniciales, el texto visible ("AS") no estaría en el nombre del botón ("Cuenta") y fallaría WCAG 2.5.3 (nombre visible en el nombre accesible). Si quieres iniciales, usa un `Button` con el nombre visible al lado.
 - **`sticky`:** queda fijo arriba al desplazarse (capa `--ui-z-sticky`).
@@ -52,6 +53,7 @@ Encabezado del sitio o de la aplicación: logo, navegación principal y acciones
 ### Hacer y evitar
 
 - **Hacer:** pocas acciones (2 o 3). Lo demás, en el menú de la cuenta.
+- **Hacer:** con muchas secciones, `collapseBelow="lg"` en vez de recortar el menú.
 - **Evitar:** dos `Header` en la misma página.
 - **Evitar:** un Header muy alto o fijo en pantallas pequeñas si tapa el contenido al hacer zoom (WCAG 1.4.10): prueba con zoom al 200 %.
 
@@ -61,7 +63,7 @@ No hay un patrón APG propio; usa regiones de [WAI-ARIA Landmarks](https://www.w
 
 - **Región:** `<header>` fuera de `<main>`, que el lector de pantalla anuncia como "banner". Dentro, la navegación es un `<nav>` con nombre.
 - **Pantallas angostas:** el botón "Menú" abre un `Drawer` modal: el foco queda dentro, `Escape` lo cierra y el foco vuelve al botón.
-- **Una sola navegación a la vez:** la barra horizontal está oculta en pantallas angostas (no la leen los lectores), y la del panel solo existe mientras está abierto.
+- **Una sola navegación a la vez:** la barra horizontal está oculta por debajo de `collapseBelow` (no la leen los lectores), y la del panel solo existe mientras está abierto.
 - **Acciones con solo ícono:** siempre con `label`.
 
 <Stories />

@@ -29,21 +29,48 @@ interface StoryContext {
 
 /*
  * Reflow (WCAG 1.4.10): con `parameters: { reflow: true }` la historia se mide
- * también a 320 px de ancho y falla si la página se desplaza en horizontal.
- * axe no lo detecta. Tamaño por defecto del navegador de Vitest: 414 × 896.
+ * también a 320 px (teléfono) y a 800 px (tableta, justo pasado `ui-md`) de
+ * ancho, y falla si en alguno la página se desplaza en horizontal o si un
+ * elemento no cabe en su caja y su contenido se sale encima de otro (p. ej. un
+ * logo encogido bajo la navegación). axe no lo detecta. Tamaño por defecto del
+ * navegador de Vitest: 414 × 896.
  */
+const reflowWidths = [320, 800];
+
+/** Elementos cuyo contenido se sale de su caja en horizontal, sin recorte ni desplazamiento. */
+function spilledElements(root: Element) {
+  return Array.from(root.querySelectorAll('*'))
+    .filter(
+      (element) =>
+        element.clientWidth > 0 &&
+        element.scrollWidth > element.clientWidth + 1 &&
+        getComputedStyle(element).overflowX === 'visible',
+    )
+    .map((element) => {
+      const text = element.textContent?.trim().slice(0, 30) ?? '';
+      return `<${element.tagName.toLowerCase()}> "${text}" (${element.scrollWidth - element.clientWidth} px)`;
+    });
+}
+
 afterEach(async (context) => {
   if (context.task.result?.state === 'fail') return;
   const { story } = context as typeof context & StoryContext;
   if (!story?.parameters?.reflow) return;
-  await page.viewport(320, 800);
   try {
-    await new Promise((resolve) => requestAnimationFrame(resolve));
-    const { scrollWidth, clientWidth } = document.documentElement;
-    expect(
-      scrollWidth - clientWidth,
-      `A 320 px la página se desplaza ${scrollWidth - clientWidth} px en horizontal`,
-    ).toBeLessThanOrEqual(0);
+    for (const width of reflowWidths) {
+      await page.viewport(width, 800);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      const { scrollWidth, clientWidth } = document.documentElement;
+      expect(
+        scrollWidth - clientWidth,
+        `A ${width} px la página se desplaza ${scrollWidth - clientWidth} px en horizontal`,
+      ).toBeLessThanOrEqual(0);
+      const root = document.querySelector('[data-story-root]') ?? document.body;
+      expect(
+        spilledElements(root),
+        `A ${width} px hay contenido que se sale de su caja`,
+      ).toEqual([]);
+    }
   } finally {
     await page.viewport(414, 896);
   }

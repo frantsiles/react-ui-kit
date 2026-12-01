@@ -8,6 +8,12 @@ import { DialogBody } from '../overlays/dialog';
 import { Drawer } from '../overlays/drawer';
 import { AppShellContext } from './app-shell-context';
 
+// Tailwind solo genera clases que aparecen completas en el código
+const collapseClasses = {
+  md: { button: 'ui-md:hidden', navigation: 'hidden ui-md:flex' },
+  lg: { button: 'ui-lg:hidden', navigation: 'hidden ui-lg:flex' },
+} as const;
+
 export interface HeaderProps extends Omit<
   ComponentProps<'header'>,
   'children'
@@ -28,6 +34,12 @@ export interface HeaderProps extends Omit<
    * sin encogerse: si no caben, el logo pasa a dos líneas. Que sean pocas.
    */
   actions?: ReactNode | undefined;
+  /**
+   * Por debajo de este breakpoint la navegación pasa al botón "Menú"; desde
+   * él se ve completa. `md` (48rem) por defecto; con muchas secciones (6 o
+   * más) usa `lg` (64rem) para que no se desborde en tabletas.
+   */
+  collapseBelow?: 'md' | 'lg' | undefined;
   /** Queda fijo arriba al desplazarse. */
   sticky?: boolean | undefined;
   /** Nombre del botón y del panel de pantallas angostas. Por defecto "Menú". */
@@ -44,6 +56,7 @@ export function Header({
   navigation,
   navigationLabel,
   actions,
+  collapseBelow = 'md',
   sticky = false,
   menuLabel,
   className,
@@ -55,6 +68,7 @@ export function Header({
   // Dentro de un AppShell con barra lateral, el Drawer también la muestra
   const sidebar = use(AppShellContext)?.sidebar;
   const hasDrawer = Boolean(navigation || sidebar);
+  const collapse = collapseClasses[collapseBelow];
 
   return (
     <header
@@ -72,7 +86,7 @@ export function Header({
           <>
             <IconButton
               label={label}
-              className="ui-md:hidden"
+              className={collapse.button}
               onClick={() => setDrawerOpen(true)}
             >
               <IconMenu />
@@ -104,13 +118,14 @@ export function Header({
             </Drawer>
           </>
         )}
-        <div className="flex min-w-0 items-center">{brand}</div>
+        {/* Si una palabra del logo no cabe ni sola en su línea, se parte */}
+        <div className="flex min-w-0 items-center wrap-anywhere">{brand}</div>
         {navigation && (
           // En angostas está en el Drawer
           <NavBar
             aria-label={navigationLabel}
             collapsible={false}
-            className="hidden ui-md:flex"
+            className={collapse.navigation}
           >
             {navigation}
           </NavBar>

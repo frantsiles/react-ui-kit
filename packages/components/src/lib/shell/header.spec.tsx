@@ -5,10 +5,11 @@ import { LocaleProvider } from '../fundamentos/locale-provider';
 import { NavBarLink, NavBarMenu } from '../navegacion/navbar';
 import { Header } from './header';
 
-function Example(props: { sticky?: boolean }) {
+function Example(props: { sticky?: boolean; collapseBelow?: 'md' | 'lg' }) {
   return (
     <Header
       sticky={props.sticky}
+      collapseBelow={props.collapseBelow}
       brand={<a href="#inicio">Ferretería El Clavo</a>}
       navigation={
         <>
@@ -60,6 +61,24 @@ describe('Header', () => {
   it('sticky lo fija arriba', () => {
     render(<Example sticky />);
     expect(screen.getByRole('banner')).toHaveClass('sticky', 'top-0');
+  });
+
+  it('collapseBelow elige desde qué breakpoint se ve la navegación completa', () => {
+    const { rerender } = render(<Example />);
+    expect(screen.getByRole('button', { name: 'Menú' })).toHaveClass(
+      'ui-md:hidden',
+    );
+    expect(screen.getByRole('navigation', { name: 'Principal' })).toHaveClass(
+      'hidden',
+      'ui-md:flex',
+    );
+    rerender(<Example collapseBelow="lg" />);
+    const button = screen.getByRole('button', { name: 'Menú' });
+    expect(button).toHaveClass('ui-lg:hidden');
+    expect(button).not.toHaveClass('ui-md:hidden');
+    const nav = screen.getByRole('navigation', { name: 'Principal' });
+    expect(nav).toHaveClass('hidden', 'ui-lg:flex');
+    expect(nav).not.toHaveClass('ui-md:flex');
   });
 
   it('sin navegación no hay botón "Menú"', () => {
