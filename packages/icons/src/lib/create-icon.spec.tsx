@@ -1,5 +1,14 @@
 import { render, screen } from '@testing-library/react';
-import { IconArrowRight, IconCheck, IconSearch } from '../index';
+import {
+  IconArrowRight,
+  IconCheck,
+  IconNetwork,
+  IconScanLine,
+  IconSearch,
+  IconServerCog,
+  IconShieldCheck,
+  IconSparkles,
+} from '../index';
 
 describe('Icon', () => {
   it('es decorativo por defecto: oculto a lectores de pantalla y no enfocable', () => {
@@ -64,6 +73,25 @@ describe('Icon', () => {
     const [arrow, check] = Array.from(container.querySelectorAll('svg'));
     expect(arrow).toHaveClass('rtl:-scale-x-100');
     expect(check).not.toHaveClass('rtl:-scale-x-100');
+  });
+
+  it('incluye los íconos para describir servicios (servidor, seguridad, IA, red, análisis)', () => {
+    const { container } = render(
+      <>
+        <IconServerCog />
+        <IconShieldCheck />
+        <IconSparkles />
+        <IconNetwork />
+        <IconScanLine />
+      </>,
+    );
+    const svgs = Array.from(container.querySelectorAll('svg'));
+    expect(svgs).toHaveLength(5);
+    for (const svg of svgs) {
+      expect(svg).toHaveAttribute('aria-hidden', 'true');
+      expect(svg.children.length).toBeGreaterThan(0);
+      expect(svg).not.toHaveClass('rtl:-scale-x-100');
+    }
   });
 
   it('pasa className, ref y otros atributos al <svg>', () => {
