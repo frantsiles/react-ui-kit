@@ -38,6 +38,37 @@ describe('Stat', () => {
     expect(screen.getByText('5 menos')).toHaveClass('text-ui-success');
   });
 
+  it('ruled: sin tarjeta, con línea superior y la cifra en la fuente de los títulos', () => {
+    render(
+      <Stat
+        variant="ruled"
+        label="Años de experiencia"
+        value="12"
+        description="En banca y retail"
+      />,
+    );
+    const group = screen.getByRole('group', { name: 'Años de experiencia' });
+    expect(group).toHaveClass('border-t', 'pt-ui-md');
+    expect(group).not.toHaveClass('rounded-ui-lg', 'bg-ui-surface');
+    expect(screen.getByText('12')).toHaveClass(
+      'font-ui-heading',
+      'text-ui-heading-xl',
+    );
+  });
+
+  it('ruled no tiene violaciones de accesibilidad', async () => {
+    const { container } = render(
+      <Stat
+        variant="ruled"
+        label="Proyectos"
+        value="40+"
+        change="8 este año"
+        trend="up"
+      />,
+    );
+    await expect(container).toHaveNoAxeViolations();
+  });
+
   it('no tiene violaciones de accesibilidad', async () => {
     const { container } = render(
       <Stat label="Clientes activos" value="1.284" change="Sin cambios" />,

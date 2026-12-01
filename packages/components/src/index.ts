@@ -272,6 +272,7 @@ export {
   Stat,
   type StatProps,
   type StatTrend,
+  type StatVariant,
 } from './lib/complementos/stat';
 export {
   Step,

@@ -3,6 +3,7 @@ import { cn } from '@frantsiles/core';
 import { IconArrowDown, IconArrowRight, IconArrowUp } from '@frantsiles/icons';
 
 export type StatTrend = 'up' | 'down' | 'neutral';
+export type StatVariant = 'card' | 'plain' | 'ruled';
 
 export interface StatProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Qué se mide: "Ventas del mes". */
@@ -24,8 +25,13 @@ export interface StatProps extends Omit<ComponentProps<'div'>, 'children'> {
   trendTone?: 'success' | 'danger' | 'neutral' | undefined;
   /** Contexto bajo la cifra: "Del 1 al 28 de noviembre". */
   description?: ReactNode | undefined;
-  /** `card` con borde y fondo; `plain` sin contenedor, para ponerlo en una `Card`. */
-  variant?: 'card' | 'plain' | undefined;
+  /**
+   * `card` con borde y fondo; `plain` sin contenedor, para ponerlo en una
+   * `Card`; `ruled` sin contenedor, con una línea arriba y la cifra más
+   * grande en la fuente de los títulos, para una franja de cifras en una
+   * portada o un resumen.
+   */
+  variant?: StatVariant | undefined;
 }
 
 const trendIcons: Record<StatTrend, ReactNode> = {
@@ -64,6 +70,7 @@ export function Stat({
 }: StatProps) {
   const labelId = useId();
   const tone = trendTone ?? defaultTone[trend];
+  const ruled = variant === 'ruled';
   return (
     <div
       role="group"
@@ -72,14 +79,30 @@ export function Stat({
         'flex min-w-0 flex-col gap-ui-xs',
         variant === 'card' &&
           'rounded-ui-lg border border-ui-border bg-ui-surface p-ui-md',
+        ruled && 'border-t border-ui-border pt-ui-md',
         className,
       )}
       {...props}
     >
-      <p id={labelId} className="text-ui-body-sm text-ui-fg-muted">
+      <p
+        id={labelId}
+        className={cn(
+          'text-ui-fg-muted',
+          ruled
+            ? 'text-ui-caption font-ui-medium uppercase'
+            : 'text-ui-body-sm',
+        )}
+      >
         {label}
       </p>
-      <p className="text-ui-heading-lg font-ui-semibold text-ui-fg tabular-nums">
+      <p
+        className={cn(
+          'text-ui-fg tabular-nums',
+          ruled
+            ? 'font-ui-heading text-ui-heading-xl'
+            : 'text-ui-heading-lg font-ui-semibold',
+        )}
+      >
         {value}
       </p>
       {change && (
