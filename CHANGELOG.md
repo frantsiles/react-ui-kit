@@ -1,3 +1,14 @@
+## 0.1.0-beta.4 (2026-12-01)
+
+### 🚀 Features
+
+- **components:** collapseBelow en Header para elegir cuándo pasa a "Menú" ([e0cb8fe](https://github.com/frantsiles/react-ui-kit/commit/e0cb8fe))
+
+### 🩹 Fixes
+
+- **components:** Header sin desborde a 320 px, lang en ToggleButtonGroupItem y mainId en AppShell ([a2b95f9](https://github.com/frantsiles/react-ui-kit/commit/a2b95f9))
+- **components:** la marca del Header parte palabras que no caben ([290cd53](https://github.com/frantsiles/react-ui-kit/commit/290cd53))
+
 ## 0.1.0-beta.3 (2026-11-30)
 
 ### 🚀 Features
