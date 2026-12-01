@@ -118,7 +118,8 @@ export function Header({
             </Drawer>
           </>
         )}
-        <div className="flex min-w-0 items-center">{brand}</div>
+        {/* Si una palabra del logo no cabe ni sola en su línea, se parte */}
+        <div className="flex min-w-0 items-center wrap-anywhere">{brand}</div>
         {navigation && (
           // En angostas está en el Drawer
           <NavBar
