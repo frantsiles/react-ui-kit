@@ -61,7 +61,7 @@ Sin componentes visibles: prepara todo lo que las fases siguientes necesitan.
 | Regresión visual por historia y tema ([ADR 0006](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0006-regresion-visual.md))                                                                                                         | Detectar cambios visuales no buscados                                                       | ✅     |
 | Proveedor de idioma (textos internos y RTL): `LocaleProvider`                                                                                                                                                                                     | Traducir "Mostrar contraseña", "Quitar…", etc. sin prop por prop                            | ✅     |
 | Reglas de capas con etiquetas de Nx ([ADR 0007](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0007-capas.md))                                                                                                                     | Hacer cumplir la dirección única de dependencias                                            | ✅     |
-| Marcas: `data-brand` con paleta, fuentes y radios; presets `tecnologia`, `restaurante`, `corporativo`, `salud` y `creativo`, y `checkBrandPalette` ([ADR 0009](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0009-marcas.md)) | Que cada sitio tenga su identidad sin tocar el contraste de los temas | ✅     |
+| Marcas: `data-brand` con paleta, fuentes y radios; presets `tecnologia`, `restaurante`, `corporativo`, `salud` y `creativo`, y `checkBrandPalette` ([ADR 0009](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0009-marcas.md))     | Que cada sitio tenga su identidad sin tocar el contraste de los temas                       | ✅     |
 
 ### Fase 1 · Acciones y selección simple
 
@@ -168,6 +168,17 @@ Sale de armar pantallas reales con el kit publicado en la [demo](https://frantsi
 | Timeline / ActivityFeed                                              | —                   | Avatar, Text, Badge     | Baja      | 🚧     |
 | TimeField                                                            | Spinbutton          | Field (como DatePicker) | Baja      | 🚧     |
 | FilterChip                                                           | Button (toggle)     | Tag                     | Baja      | 🚧     |
+
+#### Lo que pidió el portafolio
+
+Patrones que el [portafolio](https://frantsiles.github.io/) resolvió por su cuenta sobre la marca `tecnologia` y que conviene tener en el kit.
+
+| Pieza                                                                    | Depende de | Estado                                                                                                                           |
+| ------------------------------------------------------------------------ | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Íconos: `server-cog`, `shield-check`, `sparkles`, `network`, `scan-line` | Icon       | ✅                                                                                                                               |
+| `Stat` con `variant="ruled"` (franja de cifras sin tarjeta)              | Stat       | ✅                                                                                                                               |
+| Antetítulo (`eyebrow`) en `PageHeader`                                   | PageHeader | Propuesto en [ADR 0010](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0010-antetitulo-y-fuente-de-subtitulos.md) |
+| Token de marca `--ui-font-subheading` (subtítulos en la sans)            | Heading    | Propuesto en [ADR 0010](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0010-antetitulo-y-fuente-de-subtitulos.md) |
 
 Descartado: PinInput/OTP. Un solo `Input` con `autoComplete="one-time-code"` es más accesible y el sistema autocompleta el código.
 
