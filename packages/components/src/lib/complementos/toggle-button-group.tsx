@@ -42,6 +42,12 @@ export interface ToggleButtonGroupItemProps {
   icon?: ReactNode | undefined;
   /** Nombre accesible, para botones de solo ícono. */
   'aria-label'?: string | undefined;
+  /**
+   * Idioma del botón si no es el de la página, para que el lector de
+   * pantalla lo pronuncie bien: `lang="en"` en el "EN" de un selector de
+   * idioma (WCAG 3.1.2).
+   */
+  lang?: string | undefined;
   disabled?: boolean | undefined;
   className?: string | undefined;
   ref?: Ref<HTMLButtonElement> | undefined;
@@ -133,6 +139,7 @@ export function ToggleButtonGroupItem({
       id={value}
       {...(disabled !== undefined && { isDisabled: disabled })}
       {...(props['aria-label'] && { 'aria-label': props['aria-label'] })}
+      {...(props.lang && { lang: props.lang })}
       className={cn(
         'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-ui-md border select-none',
         'transition-colors duration-(--ui-duration-fast) ease-ui-standard',

@@ -23,7 +23,10 @@ export interface HeaderProps extends Omit<
   navigation?: ReactNode | undefined;
   /** Nombre de la navegación. Por defecto el de `NavBar` ("Principal"). */
   navigationLabel?: string | undefined;
-  /** Al final: búsqueda, notificaciones, menú de la cuenta. Siempre visibles. */
+  /**
+   * Al final: búsqueda, notificaciones, menú de la cuenta. Siempre visibles y
+   * sin encogerse: si no caben, el logo pasa a dos líneas. Que sean pocas.
+   */
   actions?: ReactNode | undefined;
   /** Queda fijo arriba al desplazarse. */
   sticky?: boolean | undefined;
@@ -62,7 +65,9 @@ export function Header({
       )}
       {...props}
     >
-      <div className="flex min-h-16 items-center gap-ui-md px-ui-md">
+      {/* En pantallas de 320 px (WCAG 1.4.10) el logo puede partirse en dos líneas;
+          las acciones nunca se encogen ni se cortan */}
+      <div className="flex min-h-16 items-center gap-ui-sm px-ui-md py-ui-xs ui-sm:gap-ui-md">
         {hasDrawer && (
           <>
             <IconButton
@@ -99,7 +104,7 @@ export function Header({
             </Drawer>
           </>
         )}
-        <div className="flex shrink-0 items-center">{brand}</div>
+        <div className="flex min-w-0 items-center">{brand}</div>
         {navigation && (
           // En angostas está en el Drawer
           <NavBar
@@ -111,7 +116,7 @@ export function Header({
           </NavBar>
         )}
         {actions && (
-          <div className="ms-auto flex items-center gap-ui-xs">{actions}</div>
+          <div className="ms-auto flex shrink-0 items-center gap-ui-xs">{actions}</div>
         )}
       </div>
     </header>

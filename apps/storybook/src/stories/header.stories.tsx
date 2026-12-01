@@ -9,9 +9,11 @@ import {
   MenuTrigger,
   NavBarLink,
   NavBarMenu,
+  ToggleButtonGroup,
+  ToggleButtonGroupItem,
 } from '@frantsiles/components';
 import { cn, focusRing } from '@frantsiles/core';
-import { IconSearch, IconUser } from '@frantsiles/icons';
+import { IconMoon, IconSearch, IconUser } from '@frantsiles/icons';
 
 function Brand() {
   return (
@@ -88,4 +90,35 @@ export const Basico: Story = {
 /** Solo logo y acciones, como en una aplicación cuya navegación está en un `SideNav`. */
 export const SinNavegacion: Story = {
   args: { navigation: undefined },
+};
+
+/**
+ * Con un nombre largo y varias acciones, en un teléfono de 320 px el nombre
+ * pasa a dos líneas y las acciones siguen enteras: nada queda cortado ni
+ * obliga a desplazarse en horizontal (WCAG 1.4.10).
+ */
+export const Angosto: Story = {
+  parameters: { reflow: true },
+  args: {
+    brand: (
+      <a href="#" className={cn('rounded-ui-sm text-ui-body font-ui-semibold text-ui-fg', focusRing)}>
+        Ferretería y Materiales El Clavo
+      </a>
+    ),
+    actions: (
+      <>
+        <ToggleButtonGroup aria-label="Idioma" size="sm" defaultValue={['es']}>
+          <ToggleButtonGroupItem value="es" aria-label="Español">
+            ES
+          </ToggleButtonGroupItem>
+          <ToggleButtonGroupItem value="en" aria-label="English" lang="en">
+            EN
+          </ToggleButtonGroupItem>
+        </ToggleButtonGroup>
+        <IconButton label="Tema oscuro" size="sm" variant="ghost">
+          <IconMoon />
+        </IconButton>
+      </>
+    ),
+  },
 };

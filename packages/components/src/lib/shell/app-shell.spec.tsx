@@ -69,6 +69,18 @@ describe('AppShell', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('mainId da un destino estable al enlace para saltar', () => {
+    render(
+      <AppShell mainId="contenido">
+        <p>Contenido</p>
+      </AppShell>,
+    );
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'contenido');
+    expect(
+      screen.getByRole('link', { name: 'Saltar al contenido' }),
+    ).toHaveAttribute('href', '#contenido');
+  });
+
   it('texto del enlace en inglés y sobrescribible', () => {
     const { rerender } = render(
       <LocaleProvider locale="en">
