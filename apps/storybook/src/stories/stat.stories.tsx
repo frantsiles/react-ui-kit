@@ -17,7 +17,7 @@ const meta = {
       control: 'inline-radio',
       options: [undefined, 'success', 'danger', 'neutral'],
     },
-    variant: { control: 'inline-radio', options: ['card', 'plain'] },
+    variant: { control: 'inline-radio', options: ['card', 'plain', 'ruled'] },
   },
   render: (args) => (
     <div className="max-w-(--container-ui-xs)">
@@ -83,5 +83,42 @@ export const EnTarjeta: Story = {
         </Grid>
       </CardBody>
     </Card>
+  ),
+};
+
+/**
+ * `ruled`: una franja de cifras sin tarjetas, con una línea arriba de cada
+ * una. Para la portada de un sitio o el resumen de un informe.
+ */
+export const Franja: Story = {
+  render: () => (
+    <Grid columns={{ base: 1, sm: 2, lg: 4 }} gap="lg">
+      <Stat
+        variant="ruled"
+        label="Años de experiencia"
+        value="12"
+        description="En banca, retail y logística"
+      />
+      <Stat
+        variant="ruled"
+        label="Proyectos entregados"
+        value="40+"
+        description="Web, móvil y APIs"
+      />
+      <Stat
+        variant="ruled"
+        label="Disponibilidad"
+        value="99,9 %"
+        description="Promedio de los últimos 12 meses"
+      />
+      <Stat
+        variant="ruled"
+        label="Tiempo de respuesta"
+        value="120 ms"
+        change="40 % menos que el año pasado"
+        trend="down"
+        trendTone="success"
+      />
+    </Grid>
   ),
 };
