@@ -1,3 +1,10 @@
+## 0.1.0-beta.5 (2026-12-01)
+
+### 🚀 Features
+
+- **components:** agrega la variante ruled de Stat ([7691a02](https://github.com/frantsiles/react-ui-kit/commit/7691a02))
+- **icons:** agrega server-cog, shield-check, sparkles, network y scan-line ([89cb633](https://github.com/frantsiles/react-ui-kit/commit/89cb633))
+
 ## 0.1.0-beta.4 (2026-12-01)
 
 ### 🚀 Features
