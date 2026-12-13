@@ -26,7 +26,10 @@ const meta = {
     ),
   },
   argTypes: {
-    orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+    orientation: {
+      control: 'inline-radio',
+      options: ['vertical', 'horizontal'],
+    },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     error: { control: 'text' },
     children: { control: false },
@@ -61,6 +64,19 @@ export const ConError: Story = {
     await expect(canvas.getByRole('group')).toHaveAccessibleDescription(
       /Elige al menos un canal\./,
     );
+  },
+};
+
+/** Obligatorio: asterisco visual y "(obligatorio)" oculto en el nombre del grupo. */
+export const Obligatorio: Story = {
+  args: { required: true, defaultValue: [] },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole('group', {
+        name: '¿Por dónde quieres recibir avisos? (obligatorio)',
+      }),
+    ).toBeInTheDocument();
   },
 };
 

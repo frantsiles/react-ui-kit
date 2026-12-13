@@ -2,6 +2,7 @@ import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn, focusRing } from '@frantsiles/core';
 import { ErrorMessage } from '../fundamentos/error-message';
 import { HelpText } from '../fundamentos/help-text';
+import { VisuallyHidden } from '../fundamentos/visually-hidden';
 import type { ControlSize } from '../fundamentos/types';
 
 /*
@@ -10,10 +11,17 @@ import type { ControlSize } from '../fundamentos/types';
  * fieldset del grupo. No se exporta desde el paquete.
  */
 
-const sizeClasses: Record<ControlSize, { text: string; box: string; indent: string }> = {
+const sizeClasses: Record<
+  ControlSize,
+  { text: string; box: string; indent: string }
+> = {
   // indent = ancho de la caja + gap-2: la ayuda y el error se alinean con el texto
   sm: { text: 'text-ui-body-sm', box: 'size-4', indent: 'ps-6' },
-  md: { text: 'text-ui-body ui-sm:text-ui-body-sm', box: 'size-4.5', indent: 'ps-6.5' },
+  md: {
+    text: 'text-ui-body ui-sm:text-ui-body-sm',
+    box: 'size-4.5',
+    indent: 'ps-6.5',
+  },
   lg: { text: 'text-ui-body', box: 'size-5', indent: 'ps-7' },
 };
 
@@ -29,19 +37,28 @@ export function useChoiceIds(
     description,
     error,
     describedBy,
-  }: { id?: string | undefined; description?: ReactNode; error?: ReactNode; describedBy?: string | undefined },
+  }: {
+    id?: string | undefined;
+    description?: ReactNode;
+    error?: ReactNode;
+    describedBy?: string | undefined;
+  },
 ) {
   const generatedId = useId();
   const controlId = id ?? `${prefix}-${generatedId}`;
   const hasError = hasContent(error);
-  const descriptionId = hasContent(description) ? `${controlId}-description` : undefined;
+  const descriptionId = hasContent(description)
+    ? `${controlId}-description`
+    : undefined;
   const errorId = hasError ? `${controlId}-error` : undefined;
   return {
     id: controlId,
     hasError,
     descriptionId,
     errorId,
-    describedBy: [describedBy, descriptionId, errorId].filter(Boolean).join(' ') || undefined,
+    describedBy:
+      [describedBy, descriptionId, errorId].filter(Boolean).join(' ') ||
+      undefined,
   };
 }
 
@@ -51,7 +68,9 @@ export function choiceInputClasses(size: ControlSize, invalid: boolean) {
     'peer m-0 shrink-0 cursor-[inherit] appearance-none border bg-ui-surface',
     'transition-colors duration-(--ui-duration-fast) ease-ui-standard',
     sizeClasses[size].box,
-    invalid ? 'border-ui-danger' : 'border-ui-border enabled:hover:border-ui-border-hover',
+    invalid
+      ? 'border-ui-danger'
+      : 'border-ui-border enabled:hover:border-ui-border-hover',
     'disabled:border-ui-border-subtle disabled:bg-ui-surface-disabled',
     focusRing,
   );
@@ -86,7 +105,9 @@ export function ChoiceLayout({
 }: ChoiceLayoutProps) {
   const indent = indentClassName ?? sizeClasses[size].indent;
   return (
-    <div className={cn('flex flex-col gap-1', sizeClasses[size].text, className)}>
+    <div
+      className={cn('flex flex-col gap-1', sizeClasses[size].text, className)}
+    >
       <label
         htmlFor={id}
         className={cn(
@@ -96,7 +117,9 @@ export function ChoiceLayout({
         )}
       >
         {/* La caja mide una línea de texto de alto para quedar centrada con la primera línea */}
-        <span className="relative inline-flex h-[1lh] shrink-0 items-center">{control}</span>
+        <span className="relative inline-flex h-[1lh] shrink-0 items-center">
+          {control}
+        </span>
         <span>{children}</span>
       </label>
       {descriptionId && (
@@ -113,8 +136,10 @@ export function ChoiceLayout({
   );
 }
 
-export interface ChoiceGroupBaseProps
-  extends Omit<ComponentProps<'fieldset'>, 'children' | 'onChange' | 'defaultValue'> {
+export interface ChoiceGroupBaseProps extends Omit<
+  ComponentProps<'fieldset'>,
+  'children' | 'onChange' | 'defaultValue'
+> {
   /** Pregunta o título del grupo. Es el `<legend>`, que da nombre al grupo. */
   label: ReactNode;
   /** Oculta la etiqueta visualmente pero la mantiene para lectores de pantalla. */
@@ -130,11 +155,18 @@ export interface ChoiceGroupBaseProps
   children: ReactNode;
 }
 
-interface ChoiceFieldsetProps
-  extends Omit<ChoiceGroupBaseProps, 'name' | 'size' | 'id' | 'aria-describedby'> {
+interface ChoiceFieldsetProps extends Omit<
+  ChoiceGroupBaseProps,
+  'name' | 'size' | 'id' | 'aria-describedby'
+> {
   ids: ReturnType<typeof useChoiceIds>;
   /** Asterisco visual junto a la etiqueta. */
   required?: boolean | undefined;
+  /**
+   * Texto oculto que anuncia el requisito cuando el rol del grupo no admite
+   * `aria-required` (p. ej. `group`). Sin él, el asterisco es solo visual.
+   */
+  requiredText?: string | undefined;
 }
 
 /** `<fieldset>` + `<legend>` con ayuda, opciones y error. */
@@ -145,6 +177,7 @@ export function ChoiceFieldset({
   description,
   error,
   required = false,
+  requiredText,
   orientation = 'vertical',
   className,
   children,
@@ -168,10 +201,11 @@ export function ChoiceFieldset({
         {required && (
           <>
             {' '}
-            {/* Solo visual: el requisito lo anuncia aria-required del grupo */}
+            {/* Solo visual: el requisito lo anuncia aria-required del grupo o requiredText */}
             <span aria-hidden="true" className="text-ui-danger">
               *
             </span>
+            {requiredText && <VisuallyHidden>{requiredText}</VisuallyHidden>}
           </>
         )}
       </legend>
@@ -183,7 +217,9 @@ export function ChoiceFieldset({
       <div
         className={cn(
           'flex',
-          orientation === 'vertical' ? 'flex-col gap-2' : 'flex-row flex-wrap gap-x-6 gap-y-2',
+          orientation === 'vertical'
+            ? 'flex-col gap-2'
+            : 'flex-row flex-wrap gap-x-6 gap-y-2',
         )}
       >
         {children}

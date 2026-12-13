@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Checkbox } from './checkbox';
 import { CheckboxGroup } from './checkbox-group';
+import { LocaleProvider } from '../fundamentos/locale-provider';
 
 describe('Checkbox', () => {
   it('es un checkbox nativo con su texto como nombre', () => {
@@ -26,7 +27,10 @@ describe('Checkbox', () => {
     function Controlled() {
       const [checked, setChecked] = useState(true);
       return (
-        <Checkbox checked={checked} onChange={(event) => setChecked(event.target.checked)}>
+        <Checkbox
+          checked={checked}
+          onChange={(event) => setChecked(event.target.checked)}
+        >
           Avisos
         </Checkbox>
       );
@@ -49,11 +53,17 @@ describe('Checkbox', () => {
 
   it('conecta ayuda y error, y marca inválido', () => {
     render(
-      <Checkbox description="Puedes cambiarlo luego." error="Debes aceptar para continuar." required>
+      <Checkbox
+        description="Puedes cambiarlo luego."
+        error="Debes aceptar para continuar."
+        required
+      >
         Acepto los términos
       </Checkbox>,
     );
-    const checkbox = screen.getByRole('checkbox', { name: 'Acepto los términos' });
+    const checkbox = screen.getByRole('checkbox', {
+      name: 'Acepto los términos',
+    });
     expect(checkbox).toHaveAccessibleDescription(
       'Puedes cambiarlo luego. Debes aceptar para continuar.',
     );
@@ -136,7 +146,11 @@ describe('CheckboxGroup', () => {
   it('no controlado: defaultValue y onChange con los valores marcados', async () => {
     const onChange = vi.fn();
     render(
-      <CheckboxGroup label="Canales" defaultValue={['correo']} onChange={onChange}>
+      <CheckboxGroup
+        label="Canales"
+        defaultValue={['correo']}
+        onChange={onChange}
+      >
         {options}
       </CheckboxGroup>,
     );
@@ -163,7 +177,12 @@ describe('CheckboxGroup', () => {
 
   it('pasa name, error y disabled a las casillas', () => {
     render(
-      <CheckboxGroup label="Canales" name="canales" error="Elige al menos uno." disabled>
+      <CheckboxGroup
+        label="Canales"
+        name="canales"
+        error="Elige al menos uno."
+        disabled
+      >
         {options}
       </CheckboxGroup>,
     );
@@ -172,7 +191,50 @@ describe('CheckboxGroup', () => {
       expect(checkbox).toBeInvalid();
       expect(checkbox).toBeDisabled();
     }
-    expect(screen.getByRole('group')).toHaveAccessibleDescription('Elige al menos uno.');
+    expect(screen.getByRole('group')).toHaveAccessibleDescription(
+      'Elige al menos uno.',
+    );
+  });
+
+  it('required: asterisco visual y el requisito en el nombre del grupo, no en cada casilla', () => {
+    render(
+      <CheckboxGroup label="Operaciones" required>
+        {options}
+      </CheckboxGroup>,
+    );
+    const group = screen.getByRole('group', {
+      name: 'Operaciones (obligatorio)',
+    });
+    expect(group).not.toHaveAttribute('aria-required');
+    expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true');
+    for (const checkbox of screen.getAllByRole('checkbox')) {
+      expect(checkbox).not.toBeRequired();
+    }
+  });
+
+  it('required: el texto oculto sigue el idioma y se puede cambiar', () => {
+    const { rerender } = render(
+      <LocaleProvider locale="en">
+        <CheckboxGroup label="Channels" required>
+          {options}
+        </CheckboxGroup>
+      </LocaleProvider>,
+    );
+    expect(
+      screen.getByRole('group', { name: 'Channels (required)' }),
+    ).toBeInTheDocument();
+    rerender(
+      <CheckboxGroup
+        label="Canales"
+        required
+        requiredText="(elige al menos uno)"
+      >
+        {options}
+      </CheckboxGroup>,
+    );
+    expect(
+      screen.getByRole('group', { name: 'Canales (elige al menos uno)' }),
+    ).toBeInTheDocument();
   });
 
   it('cada casilla es una parada de Tab', async () => {
@@ -185,7 +247,7 @@ describe('CheckboxGroup', () => {
 
   it('sin violaciones de axe', async () => {
     const { container } = render(
-      <CheckboxGroup label="Canales" description="Ayuda" error="Error">
+      <CheckboxGroup label="Canales" description="Ayuda" error="Error" required>
         {options}
       </CheckboxGroup>,
     );
