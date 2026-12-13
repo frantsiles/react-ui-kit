@@ -180,6 +180,16 @@ Patrones que el [portafolio](https://frantsiles.github.io/) resolvió por su cue
 | Antetítulo (`eyebrow`) en `PageHeader`                                   | PageHeader | Propuesto en [ADR 0010](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0010-antetitulo-y-fuente-de-subtitulos.md) |
 | Token de marca `--ui-font-subheading` (subtítulos en la sans)            | Heading    | Propuesto en [ADR 0010](https://github.com/frantsiles/react-ui-kit/blob/main/docs/adr/0010-antetitulo-y-fuente-de-subtitulos.md) |
 
+#### Lo que pidió BBRR
+
+Piezas genéricas que necesitó la plataforma BBRR (bienes raíces) en el alta del administrador con app autenticadora y en sus formularios.
+
+| Pieza                                                                   | Patrón APG | Depende de | Estado |
+| ----------------------------------------------------------------------- | ---------- | ---------- | ------ |
+| CopyButton (copiar al portapapeles con aviso)                           | Button     | Button     | 🚧     |
+| QrCode (código QR en SVG, siempre oscuro sobre claro)                   | —          | —          | 🚧     |
+| `required` en `CheckboxGroup` (asterisco y texto oculto en el `legend`) | Checkbox   | —          | 🚧     |
+
 Descartado: PinInput/OTP. Un solo `Input` con `autoComplete="one-time-code"` es más accesible y el sistema autocompleta el código.
 
 ## Cómo se actualiza
