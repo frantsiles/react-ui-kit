@@ -1,0 +1,54 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import { QrCode } from '@frantsiles/components';
+import { DoDont } from '../docs/components/do-dont';
+import * as QrCodeStories from './qr-code.stories';
+
+<Meta of={QrCodeStories} />
+
+# QrCode
+
+Código QR en SVG para pasar algo de la pantalla al teléfono: el alta en una app autenticadora (`otpauth://`), un enlace para compartir.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** cuando la persona está en una computadora y lo que sigue pasa en su teléfono.
+- **No:**
+  - **Como única forma de obtener el contenido:** un QR no se puede leer con lector de pantalla ni escanear desde el mismo teléfono. Muestra siempre el contenido en texto al lado, con [`CopyButton`](?path=/docs/acciones-copybutton--docs) si hay que pegarlo.
+  - **Para textos muy largos:** cuanto más contenido, más módulos y más difícil de leer. Usa un enlace corto.
+
+## Uso
+
+```tsx
+<QrCode value={otpauthUri} label="Código QR para la app autenticadora" />
+<code>{secretKey}</code>
+<CopyButton value={secretKey}>Copiar llave</CopyButton>
+```
+
+- `value` es lo que codifica; `label` es su nombre accesible y es obligatorio: di para qué sirve, no lo que contiene.
+- `size` fija el ancho máximo (`sm` 128 px, `md` 192 px, `lg` 256 px). En pantallas angostas se achica.
+- `errorCorrection` (por defecto `M`) sube la tolerancia a daños a costa de módulos más pequeños.
+- Se genera en el navegador con [`uqr`](https://github.com/unjs/uqr): el valor no sale del dispositivo.
+
+<DoDont
+  doContent={
+    <QrCode
+      value="https://ejemplo.test"
+      label="Código QR del enlace a la propiedad"
+      size="sm"
+    />
+  }
+  doCaption='label dice para qué sirve: "Código QR del enlace a la propiedad".'
+  dontContent={<QrCode value="https://ejemplo.test" label="QR" size="sm" />}
+  dontCaption='label="QR" no dice nada. Y sin el contenido en texto al lado, quien no puede escanear se queda sin él.'
+/>
+
+## Accesibilidad
+
+- Es una imagen (`role="img"`) con `label` como nombre (WCAG 1.1.1). El contenido del código no se anuncia: ponlo en texto al lado.
+- Siempre oscuro sobre claro (fija `data-theme="light"`), también en el tema oscuro y en alto contraste, con el margen de 4 módulos que pide la norma: así lo leen todas las cámaras.
+- `data-version` expone la versión del QR para las pruebas.
+
+<Stories />

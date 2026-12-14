@@ -1,0 +1,56 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import { CopyButton } from '@frantsiles/components';
+import { DoDont } from '../docs/components/do-dont';
+import * as CopyButtonStories from './copy-button.stories';
+
+<Meta of={CopyButtonStories} />
+
+# CopyButton
+
+Botón que copia un texto al portapapeles: una llave, un código de respaldo, un enlace para compartir. Tras copiar muestra "Copiado" con una marca durante dos segundos y lo anuncia al lector de pantalla.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** textos que la persona tiene que pegar en otro lado y que cuesta escribir sin errores (llaves de una app autenticadora, códigos, enlaces largos).
+- **No:**
+  - **Para textos que se leen y no se pegan**, no hace falta: el sistema ya deja seleccionar y copiar.
+  - **Como única forma de obtener el texto:** el navegador puede no dejar copiar (sin permiso o fuera de HTTPS). Deja el texto a la vista.
+
+## Uso
+
+```tsx
+<code>{secretKey}</code>
+<CopyButton value={secretKey}>Copiar llave</CopyButton>
+```
+
+- `value` es lo que se copia; el texto del botón es `children` (por defecto "Copiar", del idioma).
+- `copiedLabel` y `errorLabel` cambian el texto tras copiar y el aviso de error; por defecto salen del idioma (`LocaleProvider`).
+- `onCopied` y `onCopyError` avisan el resultado. El botón no guarda ni registra el texto.
+- Acepta las props de [`Button`](?path=/docs/acciones-button--docs) (`variant`, `tone`, `size`, `disabled`), salvo `loading` e íconos: el ícono lo pone el componente.
+
+<DoDont
+  doContent={
+    <div className="flex items-center gap-ui-sm">
+      <code>JBSW Y3DP</code>
+      <CopyButton value="JBSWY3DP" size="sm">
+        Copiar llave
+      </CopyButton>
+    </div>
+  }
+  doCaption="El texto a la vista y un nombre que dice qué se copia cuando hay varios en la página."
+  dontContent={<CopyButton value="JBSWY3DP" size="sm" />}
+  dontCaption="Sin el texto a la vista, si el navegador no deja copiar no queda forma de obtenerlo."
+/>
+
+## Accesibilidad
+
+- `<button>` nativo (patrón [ARIA APG: Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)): `Enter` y `Espacio` copian.
+- El resultado ("Copiado" o el error) se anuncia en una región `role="status"`, sin mover el foco (WCAG 4.1.3).
+- "Copiar" y "Copiado" ocupan la misma celda: el botón no cambia de ancho y su nombre accesible es siempre el texto visible (WCAG 2.5.3). El texto oculto lleva `aria-hidden`.
+- El cambio se ve con texto y con ícono, no solo con color.
+- `data-state="idle|copied|error"` para las pruebas.
+
+<Stories />

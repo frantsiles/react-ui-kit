@@ -61,6 +61,7 @@ export {
   ContextMenuTrigger,
   type ContextMenuTriggerProps,
 } from './lib/colecciones/menu';
+export { CopyButton, type CopyButtonProps } from './lib/acciones/copy-button';
 export {
   DataGrid,
   DataGridBody,
@@ -234,6 +235,7 @@ export {
   type PopoverProps,
   type PopoverTriggerProps,
 } from './lib/overlays/popover';
+export { QrCode, type QrCodeProps } from './lib/complementos/qr-code';
 export { Radio, type RadioProps } from './lib/acciones/radio';
 export { RadioGroup, type RadioGroupProps } from './lib/acciones/radio-group';
 export {

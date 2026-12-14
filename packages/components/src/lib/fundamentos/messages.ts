@@ -28,6 +28,12 @@ export interface Messages {
   'combobox.empty': string;
   /** Botón de `Combobox` que muestra todas las opciones. */
   'combobox.showOptions': string;
+  /** Aviso de `CopyButton` y su texto tras copiar. */
+  'copyButton.copied': string;
+  /** Texto por defecto de `CopyButton`. */
+  'copyButton.copy': string;
+  /** Aviso de `CopyButton` si el navegador no deja copiar. */
+  'copyButton.error': string;
   /** Botón que descarta lo escrito en una celda editable de `DataGrid`. */
   'dataGrid.cancel': string;
   /** Pista (oculta) de una celda editable de `DataGrid`. */
@@ -136,6 +142,9 @@ const es: Messages = {
   'checkboxGroup.required': '(obligatorio)',
   'combobox.empty': 'Sin resultados',
   'combobox.showOptions': 'Mostrar opciones',
+  'copyButton.copied': 'Copiado',
+  'copyButton.copy': 'Copiar',
+  'copyButton.error': 'No se pudo copiar. Selecciona el texto y cópialo a mano.',
   'dataGrid.cancel': 'Cancelar',
   'dataGrid.editHint': 'Enter para editar',
   'dataGrid.empty': 'Sin datos',
@@ -213,6 +222,9 @@ const en: Messages = {
   'checkboxGroup.required': '(required)',
   'combobox.empty': 'No results',
   'combobox.showOptions': 'Show options',
+  'copyButton.copied': 'Copied',
+  'copyButton.copy': 'Copy',
+  'copyButton.error': "Couldn't copy. Select the text and copy it manually.",
   'dataGrid.cancel': 'Cancel',
   'dataGrid.editHint': 'Press Enter to edit',
   'dataGrid.empty': 'No data',
