@@ -51,6 +51,7 @@ export {
   CheckboxGroup,
   type CheckboxGroupProps,
 } from './lib/acciones/checkbox-group';
+export { Code, type CodeProps } from './lib/acciones/code';
 export { Combobox, type ComboboxProps } from './lib/colecciones/combobox';
 export {
   Container,
