@@ -1,11 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useMessages } from '../fundamentos/locale-provider';
 import { CheckboxGroupContext } from './checkbox';
-import {
-  ChoiceFieldset,
-  useChoiceIds,
-  type ChoiceGroupBaseProps,
-} from './choice';
+import { ChoiceFieldset, useChoiceIds, type ChoiceGroupBaseProps } from './choice';
 
 export interface CheckboxGroupProps extends ChoiceGroupBaseProps {
   /** Valores marcados (controlado). */
@@ -47,15 +43,8 @@ export function CheckboxGroup({
   ...props
 }: CheckboxGroupProps) {
   const messages = useMessages();
-  const ids = useChoiceIds('checkbox-group', {
-    id,
-    description,
-    error,
-    describedBy,
-  });
-  const [internalValue, setInternalValue] = useState<readonly string[]>(
-    defaultValue ?? [],
-  );
+  const ids = useChoiceIds('checkbox-group', { id, description, error, describedBy });
+  const [internalValue, setInternalValue] = useState<readonly string[]>(defaultValue ?? []);
   const value = valueProp ?? internalValue;
 
   const context = useMemo(
@@ -80,11 +69,7 @@ export function CheckboxGroup({
       <ChoiceFieldset
         ids={ids}
         required={required}
-        requiredText={
-          required
-            ? (requiredText ?? messages['checkboxGroup.required'])
-            : undefined
-        }
+        requiredText={required ? (requiredText ?? messages['checkboxGroup.required']) : undefined}
         description={description}
         error={error}
         {...props}
