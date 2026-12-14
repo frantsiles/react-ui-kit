@@ -22,6 +22,8 @@ export interface Messages {
   'calendar.next': string;
   /** Botón del calendario que vuelve al mes anterior. */
   'calendar.previous': string;
+  /** Texto oculto junto a la etiqueta de un `CheckboxGroup` obligatorio (el grupo no admite `aria-required`). */
+  'checkboxGroup.required': string;
   /** Texto de `Combobox` cuando lo escrito no coincide con ninguna opción. */
   'combobox.empty': string;
   /** Botón de `Combobox` que muestra todas las opciones. */
@@ -131,6 +133,7 @@ const es: Messages = {
   'breadcrumbs.label': 'Ruta de navegación',
   'calendar.next': 'Mes siguiente',
   'calendar.previous': 'Mes anterior',
+  'checkboxGroup.required': '(obligatorio)',
   'combobox.empty': 'Sin resultados',
   'combobox.showOptions': 'Mostrar opciones',
   'dataGrid.cancel': 'Cancelar',
@@ -207,6 +210,7 @@ const en: Messages = {
   'breadcrumbs.label': 'Breadcrumb',
   'calendar.next': 'Next month',
   'calendar.previous': 'Previous month',
+  'checkboxGroup.required': '(required)',
   'combobox.empty': 'No results',
   'combobox.showOptions': 'Show options',
   'dataGrid.cancel': 'Cancel',

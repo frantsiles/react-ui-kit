@@ -64,6 +64,17 @@ export const ConError: Story = {
   },
 };
 
+/** Obligatorio: asterisco visual y "(obligatorio)" oculto en el nombre del grupo. */
+export const Obligatorio: Story = {
+  args: { required: true, defaultValue: [] },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole('group', { name: '¿Por dónde quieres recibir avisos? (obligatorio)' }),
+    ).toBeInTheDocument();
+  },
+};
+
 export const Deshabilitado: Story = {
   args: { disabled: true },
   play: async ({ canvasElement }) => {

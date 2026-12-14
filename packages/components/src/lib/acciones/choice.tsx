@@ -2,6 +2,7 @@ import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn, focusRing } from '@frantsiles/core';
 import { ErrorMessage } from '../fundamentos/error-message';
 import { HelpText } from '../fundamentos/help-text';
+import { VisuallyHidden } from '../fundamentos/visually-hidden';
 import type { ControlSize } from '../fundamentos/types';
 
 /*
@@ -135,6 +136,11 @@ interface ChoiceFieldsetProps
   ids: ReturnType<typeof useChoiceIds>;
   /** Asterisco visual junto a la etiqueta. */
   required?: boolean | undefined;
+  /**
+   * Texto oculto que anuncia el requisito cuando el rol del grupo no admite
+   * `aria-required` (p. ej. `group`). Sin él, el asterisco es solo visual.
+   */
+  requiredText?: string | undefined;
 }
 
 /** `<fieldset>` + `<legend>` con ayuda, opciones y error. */
@@ -145,6 +151,7 @@ export function ChoiceFieldset({
   description,
   error,
   required = false,
+  requiredText,
   orientation = 'vertical',
   className,
   children,
@@ -168,10 +175,11 @@ export function ChoiceFieldset({
         {required && (
           <>
             {' '}
-            {/* Solo visual: el requisito lo anuncia aria-required del grupo */}
+            {/* Solo visual: el requisito lo anuncia aria-required del grupo o requiredText */}
             <span aria-hidden="true" className="text-ui-danger">
               *
             </span>
+            {requiredText && <VisuallyHidden>{requiredText}</VisuallyHidden>}
           </>
         )}
       </legend>
