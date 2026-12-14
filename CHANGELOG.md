@@ -1,3 +1,10 @@
+## 0.1.0-beta.6 (2026-12-14)
+
+### 🚀 Features
+
+- **components:** required en CheckboxGroup ([9579bb3](https://github.com/frantsiles/react-ui-kit/commit/9579bb3))
+- **components:** agrega CopyButton y QrCode ([97b5d48](https://github.com/frantsiles/react-ui-kit/commit/97b5d48))
+
 ## 0.1.0-beta.5 (2026-12-01)
 
 ### 🚀 Features
