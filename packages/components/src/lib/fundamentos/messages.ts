@@ -141,8 +141,7 @@ const es: Messages = {
   'combobox.showOptions': 'Mostrar opciones',
   'copyButton.copied': 'Copiado',
   'copyButton.copy': 'Copiar',
-  'copyButton.error':
-    'No se pudo copiar. Selecciona el texto y cópialo a mano.',
+  'copyButton.error': 'No se pudo copiar. Selecciona el texto y cópialo a mano.',
   'dataGrid.cancel': 'Cancelar',
   'dataGrid.editHint': 'Enter para editar',
   'dataGrid.empty': 'Sin datos',
