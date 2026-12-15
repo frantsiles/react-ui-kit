@@ -10,6 +10,9 @@
 // https://on.cypress.io/custom-commands
 // ***********************************************
 
+// `declare global` solo vale dentro de un módulo: sin esta línea, TypeScript no ve `cy.login`.
+export {};
+
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Cypress {
