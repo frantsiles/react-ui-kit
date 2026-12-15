@@ -7,11 +7,14 @@ export interface DescriptionListProps extends ComponentProps<'dl'> {
   /**
    * `stacked`: la etiqueta arriba del valor. `inline`: la etiqueta a la
    * izquierda (al inicio) y el valor al lado, desde un ancho mediano.
+   * `compact`: la etiqueta al lado del valor a cualquier ancho, con poco
+   * espacio entre pares; para tarjetas y valores cortos.
    */
-  layout?: 'stacked' | 'inline' | undefined;
+  layout?: 'stacked' | 'inline' | 'compact' | undefined;
   /**
    * Columnas de pares, según el ancho del contenedor (no de la pantalla):
-   * con 2 o 3, en un contenedor angosto queda en una sola.
+   * con 2 o 3, en un contenedor angosto queda en una sola. `compact` usa
+   * siempre una.
    */
   columns?: 1 | 2 | 3 | undefined;
   /** Los `DescriptionListItem`. */
@@ -55,8 +58,11 @@ export function DescriptionList({
       <dl
         data-layout={layout}
         className={cn(
-          'group/dl grid grid-cols-1 gap-x-ui-lg gap-y-ui-md text-ui-body-sm',
-          columnClasses[columns],
+          'group/dl grid text-ui-body-sm',
+          layout === 'compact'
+            ? // Las etiquetas comparten columna: los valores quedan alineados
+              'grid-cols-[auto_minmax(0,1fr)] gap-x-ui-sm gap-y-ui-xs'
+            : ['grid-cols-1 gap-x-ui-lg gap-y-ui-md', columnClasses[columns]],
           className,
         )}
         {...props}
@@ -83,6 +89,8 @@ export function DescriptionListItem({
       className={cn(
         'flex min-w-0 flex-col gap-0.5',
         'group-data-[layout=inline]/dl:@ui-md:grid group-data-[layout=inline]/dl:@ui-md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] group-data-[layout=inline]/dl:@ui-md:gap-ui-md',
+        // Cada par usa las dos columnas de la lista (subgrid)
+        'group-data-[layout=compact]/dl:col-span-2 group-data-[layout=compact]/dl:grid group-data-[layout=compact]/dl:grid-cols-subgrid',
         fullWidth && 'col-span-full',
         className,
       )}

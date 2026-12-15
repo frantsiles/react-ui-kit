@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import {
   Badge,
   Card,
@@ -15,7 +16,10 @@ const meta = {
   args: { columns: 2, layout: 'stacked', children: null },
   argTypes: {
     columns: { control: 'inline-radio', options: [1, 2, 3] },
-    layout: { control: 'inline-radio', options: ['stacked', 'inline'] },
+    layout: {
+      control: 'inline-radio',
+      options: ['stacked', 'inline', 'compact'],
+    },
     children: { control: false },
   },
   render: ({ children: _children, ...args }) => (
@@ -70,4 +74,35 @@ export const EnTarjeta: Story = {
       </CardBody>
     </Card>
   ),
+};
+
+/**
+ * `compact`: la etiqueta al lado del valor a cualquier ancho, con los
+ * valores alineados. Para tarjetas angostas con valores cortos.
+ */
+export const Compacta: Story = {
+  render: () => (
+    <Card className="max-w-[17rem]">
+      <CardBody>
+        <DescriptionList layout="compact">
+          <DescriptionListItem term="Estado">Borrador</DescriptionListItem>
+          <DescriptionListItem term="Visibilidad">Privada</DescriptionListItem>
+        </DescriptionList>
+      </CardBody>
+    </Card>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const estado = canvas.getByText('Estado');
+    const visibilidad = canvas.getByText('Visibilidad');
+    const borrador = canvas.getByText('Borrador');
+    const privada = canvas.getByText('Privada');
+    const top = (el: HTMLElement) => el.getBoundingClientRect().top;
+    const left = (el: HTMLElement) => el.getBoundingClientRect().left;
+    // Cada valor en la misma línea que su etiqueta, aun en 17rem
+    await expect(Math.abs(top(estado) - top(borrador))).toBeLessThan(2);
+    await expect(Math.abs(top(visibilidad) - top(privada))).toBeLessThan(2);
+    // Los valores alineados aunque las etiquetas midan distinto
+    await expect(Math.abs(left(borrador) - left(privada))).toBeLessThan(1);
+  },
 };

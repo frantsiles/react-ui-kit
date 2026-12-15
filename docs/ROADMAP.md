@@ -190,6 +190,7 @@ Piezas genéricas que necesitó la plataforma BBRR (bienes raíces) en el alta d
 | QrCode (código QR en SVG, siempre oscuro sobre claro)                   | —          | —          | 🚧     |
 | `required` en `CheckboxGroup` (asterisco y texto oculto en el `legend`) | Checkbox   | —          | 🚧     |
 | Code (valor técnico dentro del texto: llaves, códigos, comandos)        | —          | Text       | ✅     |
+| `layout="compact"` en `DescriptionList` (pares en línea en tarjetas)    | —          | —          | ✅     |
 
 Descartado: PinInput/OTP. Un solo `Input` con `autoComplete="one-time-code"` es más accesible y el sistema autocompleta el código.
 
