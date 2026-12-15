@@ -1,0 +1,45 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import { Code, Text } from '@frantsiles/components';
+import { DoDont } from '../docs/components/do-dont';
+import * as CodeStories from './code.stories';
+
+<Meta of={CodeStories} />
+
+# Code
+
+Un valor técnico dentro del texto: una llave, un código de respaldo, un comando, un nombre de archivo.
+
+<Primary />
+<Controls />
+
+## Cuándo usarlo
+
+- **Sí:** valores que la persona copia o escribe tal cual: llaves de una app autenticadora, códigos de respaldo, comandos, rutas.
+- **No:**
+  - **Para destacar una palabra**, usa `<strong>` o `<em>`: la fuente monoespaciada dice "esto es un código".
+  - **Para un bloque de varias líneas**, todavía no hay componente: usa `<pre>` con los tokens.
+  - **Para que la persona copie el valor**, acompáñalo de [`CopyButton`](?path=/docs/acciones-copybutton--docs): no le pidas que lo seleccione a mano.
+
+<DoDont
+  doContent={
+    <Text>
+      Escribe la llave <Code>JBSW Y3DP</Code> en tu app.
+    </Text>
+  }
+  doCaption="Un valor que se escribe tal cual."
+  dontContent={
+    <Text>
+      Tu cuenta está <Code>activa</Code>.
+    </Text>
+  }
+  dontCaption="Un estado no es un código: usa un Badge o el texto normal."
+/>
+
+## Accesibilidad
+
+- Sin patrón de la ARIA APG: es texto con el elemento `<code>`. El contraste del texto sobre `surface-muted` cumple 4.5:1 en los tres temas (lo comprueba axe en las historias).
+- **`translate="no"` por defecto:** el traductor del navegador no cambia el valor. Pasa `translate="yes"` si el contenido sí es lenguaje.
+- **Valores largos:** se cortan en cualquier carácter para no forzar desplazamiento horizontal a 320 px (WCAG 1.4.10).
+- **Lectores de pantalla:** leen el valor como texto. Si importa que se lea carácter por carácter (una llave), agrupa en bloques con espacios, como en el ejemplo.
+
+<Stories />
