@@ -46,6 +46,31 @@ describe('DescriptionList', () => {
     expect(screen.getByRole('definition')).toHaveTextContent('No indicado');
   });
 
+  it('compact: una sola cuadrícula de dos columnas, con cada par en subgrid', () => {
+    const { container } = render(
+      <DescriptionList layout="compact" columns={3}>
+        <DescriptionListItem term="Estado">Borrador</DescriptionListItem>
+        <DescriptionListItem term="Visibilidad">Privada</DescriptionListItem>
+      </DescriptionList>,
+    );
+    const dl = container.querySelector('dl') as HTMLElement;
+    expect(dl).toHaveAttribute('data-layout', 'compact');
+    expect(dl).toHaveClass('grid-cols-[auto_minmax(0,1fr)]');
+    // Ignora columns: los pares van uno debajo del otro
+    expect(dl.className).not.toMatch(/@ui-md:grid-cols-2/);
+    expect(within(dl).getAllByRole('term')).toHaveLength(2);
+  });
+
+  it('compact no tiene violaciones de accesibilidad', async () => {
+    const { container } = render(
+      <DescriptionList layout="compact">
+        <DescriptionListItem term="Estado">Borrador</DescriptionListItem>
+        <DescriptionListItem term="Teléfono" />
+      </DescriptionList>,
+    );
+    await expect(container).toHaveNoAxeViolations();
+  });
+
   it('no tiene violaciones de accesibilidad', async () => {
     const { container } = render(
       <DescriptionList layout="inline" columns={2}>
