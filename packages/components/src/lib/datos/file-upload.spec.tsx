@@ -65,6 +65,22 @@ describe('FileUpload', () => {
     expect(screen.getByRole('status')).toHaveTextContent('2 archivos elegidos');
   });
 
+  it('no anuncia nada al cargar ni cuando el padre vacía el valor; sí lo que elige la persona', async () => {
+    const user = userEvent.setup();
+    // Como una subida inmediata: el padre usa los archivos y deja el valor vacío
+    render(
+      <Field label="Adjuntos">
+        <FileUpload value={[]} onChange={() => undefined} />
+      </Field>,
+    );
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    await user.upload(
+      screen.getByLabelText(/Adjuntos/),
+      makeFile('a.pdf', 'application/pdf'),
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('1 archivo elegido');
+  });
+
   it('con multiple, cada elección se suma a la anterior', async () => {
     const user = userEvent.setup();
     render(<Controlled multiple />);
