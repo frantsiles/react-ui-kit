@@ -162,7 +162,11 @@ export function FileUpload({
     syncInputFiles(inputRef.current, files);
   }, [files]);
 
+  // Solo se anuncia lo que hizo la persona (elegir, soltar, quitar): ni el estado inicial ni un
+  // `value` que el componente padre vacía después de usar los archivos
+  const [announcement, setAnnouncement] = useState('');
   const update = (next: File[]) => {
+    setAnnouncement(messages['fileUpload.selected'](next.length));
     if (value === undefined) setInternal(next);
     onChange?.(next);
   };
@@ -328,7 +332,7 @@ export function FileUpload({
       )}
       {/* Anuncia cuántos archivos quedaron al elegir, soltar o quitar */}
       <span role="status" className="sr-only">
-        {messages['fileUpload.selected'](files.length)}
+        {announcement}
       </span>
     </div>
   );
