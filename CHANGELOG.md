@@ -1,3 +1,9 @@
+## 0.1.0-beta.8 (2026-12-18)
+
+### 🩹 Fixes
+
+- **components:** FileUpload solo anuncia lo que hace la persona ([ca91468](https://github.com/frantsiles/react-ui-kit/commit/ca91468))
+
 ## 0.1.0-beta.7 (2026-12-18)
 
 ### 🚀 Features
