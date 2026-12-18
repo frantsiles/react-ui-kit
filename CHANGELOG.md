@@ -1,3 +1,14 @@
+## 0.1.0-beta.7 (2026-12-18)
+
+### 🚀 Features
+
+- **components:** Code para valores técnicos dentro del texto ([4fecabf](https://github.com/frantsiles/react-ui-kit/commit/4fecabf))
+- **components:** layout="compact" en DescriptionList ([0320ef1](https://github.com/frantsiles/react-ui-kit/commit/0320ef1))
+
+### 🩹 Fixes
+
+- **e2e:** typecheck del proyecto de Cypress ([d1e9b4d](https://github.com/frantsiles/react-ui-kit/commit/d1e9b4d))
+
 ## 0.1.0-beta.6 (2026-12-14)
 
 ### 🚀 Features
